@@ -93,25 +93,19 @@ main, .footer { position: relative; }
   font-family: var(--display); font-size: 1.495rem; line-height: 0.95; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text);
 }
 .logo span:first-child { color: var(--accent); }
-.nav__links { margin-left: auto; display: flex; gap: clamp(20px, 2.6vw, 44px); }
-.nav__links a {
-  font-size: clamp(1.125rem, 1.35vw, 1.375rem); font-weight: 500; letter-spacing: 0.01em;
-}
 .eyebrow-text {
   font-size: 0.975rem; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase;
 }
-.nav__links a { position: relative; color: var(--muted); padding: 8px 0; transition: color 0.3s ease; }
-.nav__links a::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: var(--accent);
-  transform: scaleX(0); transform-origin: left; transition: transform 0.4s var(--ease);
-}
-.nav__links a:hover, .nav__links a.is-active { color: var(--text); }
-.nav__links a.is-active::after { transform: scaleX(1); }
+.nav__actions { margin-left: auto; display: flex; align-items: center; gap: clamp(10px, 1.2vw, 18px); }
 .nav__cta {
-  padding: 9px 24px; border-radius: 4px; background: var(--accent); color: #fff;
-  font-size: 1.125rem; font-weight: 500; white-space: nowrap; transition: background 0.3s ease, transform 0.3s ease;
+  padding: 9px 24px; border: 1px solid transparent; border-radius: 4px; background: var(--accent); color: #fff;
+  font-size: 1.125rem; font-weight: 500; white-space: nowrap;
+  transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
 }
 .nav__cta:hover { background: var(--accent-hover); transform: translateY(-1px); }
+/* Connexion : même gabarit que l'inscription, mais en retrait */
+.nav__cta--ghost { background: none; border-color: var(--line-strong); color: var(--text); }
+.nav__cta--ghost:hover { background: none; border-color: var(--accent); color: var(--accent); }
 .menu-btn {
   width: 44px; height: 44px; display: none; place-items: center; margin-right: -10px;
   background: none; border: 0; color: var(--text); cursor: pointer;
@@ -122,8 +116,18 @@ main, .footer { position: relative; }
   .menu-btn { display: grid; }
 }
 @media (max-width: 699px) {
-  .nav__links { display: none; }
-  .nav__cta { margin-left: auto; }
+  /* Logo + deux boutons + menu sur une seule ligne : tout se resserre */
+  .nav { padding-inline: 14px; gap: 10px; }
+  .nav__actions { gap: 8px; }
+  .nav__cta { padding: 7px 12px; font-size: 0.95rem; }
+  .menu-btn { width: 36px; margin-right: -6px; }
+}
+@media (max-width: 479px) {
+  /* Petits écrans : le logo et les deux boutons se réduisent encore pour tenir */
+  .nav > .logo { font-size: 1.2rem; }
+  .nav__cta { padding: 6px 10px; font-size: 0.875rem; }
+  .menu-btn { width: 30px; }
+  .menu-btn svg { width: 19px; height: 19px; }
 }
 
 /* ---------- Indicateur de section (gauche) ---------- */
@@ -221,12 +225,76 @@ main, .footer { position: relative; }
 }
 .hero__ring { position: absolute; inset: 9%; scale: calc(1 + var(--p) * 0.45); opacity: calc(1 - var(--p) * 1.4); }
 .hero__ring circle { animation: draw 2.2s var(--ease) 0.5s both; }
-.hero__bird { position: absolute; inset: 0; translate: 0 calc(var(--p) * 20vh); filter: drop-shadow(0 24px 34px rgba(0, 0, 0, 0.28)); }
+.hero__bird { position: absolute; inset: 0; filter: drop-shadow(0 24px 34px rgba(0, 0, 0, 0.28)); }
 .hero__phoenix {
+  position: relative;
   width: 100%;
   -webkit-mask-image: linear-gradient(to bottom, #000 48%, rgba(0, 0, 0, 0.3) 96%);
           mask-image: linear-gradient(to bottom, #000 48%, rgba(0, 0, 0, 0.3) 96%);
-  animation: phoenixIn 1.8s var(--ease) 0.9s both, float 8s ease-in-out 2.7s infinite;
+  animation: phoenixIn 1.8s var(--ease) 0.9s both, burnChar 3s ease-in-out 2.7s infinite;
+}
+
+/* ---------- Embrasement du phénix, sur place, toutes les 3 s ---------- */
+/* Lueur de braise derrière l'oiseau */
+.hero__blaze {
+  position: absolute; inset: -6% -10% -14%; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(42% 46% at 50% 62%, rgb(255 196 92 / 0.55), transparent 70%),
+    radial-gradient(62% 66% at 50% 56%, rgb(var(--accent-rgb) / 0.42), transparent 72%),
+    radial-gradient(86% 84% at 50% 50%, rgb(188 58 12 / 0.3), transparent 76%);
+  filter: blur(18px);
+  opacity: 0;
+  animation: blazeGlow 3s ease-in-out 2.7s infinite;
+}
+/* Calque de flammes : le même phénix, teinté de feu, révélé de bas en haut */
+.hero__flames {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  mix-blend-mode: screen;
+  filter: sepia(1) saturate(8) hue-rotate(-26deg) brightness(1.02) contrast(1.35);
+  -webkit-mask-image: linear-gradient(to top, #000 0 26%, rgba(0, 0, 0, 0.55) 46%, rgba(0, 0, 0, 0.18) 62%, transparent 78%);
+          mask-image: linear-gradient(to top, #000 0 26%, rgba(0, 0, 0, 0.55) 46%, rgba(0, 0, 0, 0.18) 62%, transparent 78%);
+  -webkit-mask-size: 100% 260%;
+          mask-size: 100% 260%;
+  -webkit-mask-repeat: no-repeat;
+          mask-repeat: no-repeat;
+  opacity: 0;
+  animation: blazeRise 3s ease-in-out 2.7s infinite;
+}
+/* Langues de feu qui lèchent la silhouette : le flou et le fondu sont portés par
+   le conteneur, les enfants ne font que monter et vaciller */
+.hero__fire {
+  position: absolute; inset: 0 0 5%; z-index: 3; pointer-events: none;
+  mix-blend-mode: screen;
+  filter: blur(4.5px) saturate(1.2);
+  -webkit-mask-image: radial-gradient(80% 70% at 50% 74%, #000 48%, rgba(0, 0, 0, 0.4) 78%, transparent 100%);
+          mask-image: radial-gradient(80% 70% at 50% 74%, #000 48%, rgba(0, 0, 0, 0.4) 78%, transparent 100%);
+  opacity: 0;
+  animation: burnWindow 3s ease-in-out 2.7s infinite;
+}
+.hero__fire span {
+  position: absolute; left: var(--x); bottom: var(--y);
+  width: calc(var(--stage) * var(--s) * 0.72);
+  height: calc(var(--stage) * var(--s) * 2.1);
+  margin-left: calc(var(--stage) * var(--s) * -0.36);
+  border-radius: 50% 50% 44% 44% / 74% 74% 26% 26%;
+  background: radial-gradient(58% 48% at 50% 74%,
+    #fffdf0 0%, #fff0b4 11%, #ffc657 26%, #ff9220 46%,
+    rgb(var(--accent-rgb) / 0.8) 62%, rgb(186 40 4 / 0.42) 82%, transparent 100%);
+  transform-origin: 50% 100%;
+  animation: lick 1.25s ease-out var(--d, 0s) infinite;
+}
+
+/* Étincelles qui montent pendant l'embrasement */
+.hero__embers {
+  position: absolute; inset: 4% 16% -6%; z-index: 3; pointer-events: none;
+  background:
+    radial-gradient(2.5px 2.5px at 22% 92%, rgb(255 214 140 / 0.95), transparent 60%),
+    radial-gradient(2px 2px at 38% 96%, rgb(var(--accent-rgb) / 0.9), transparent 60%),
+    radial-gradient(3px 3px at 54% 90%, rgb(255 236 190 / 0.9), transparent 60%),
+    radial-gradient(2px 2px at 68% 97%, rgb(var(--accent-rgb) / 0.85), transparent 60%),
+    radial-gradient(2.5px 2.5px at 82% 93%, rgb(255 200 120 / 0.9), transparent 60%);
+  opacity: 0;
+  animation: emberRise 3s linear 2.9s infinite;
 }
 .hero__copy {
   position: absolute; left: var(--hero-x); top: 50%; z-index: 2;
@@ -238,7 +306,7 @@ main, .footer { position: relative; }
   background: radial-gradient(closest-side, rgba(12, 9, 7, 0.7), transparent);
 }
 .hero__title {
-  font-family: var(--display); font-weight: 400; font-size: clamp(2.968rem, min(6.36vw, 11.13vh), 7.155rem);
+  font-family: var(--display); font-weight: 400; font-size: clamp(1.75rem, min(4.15vw, 7.2vh), 4.15rem);
   line-height: 1; letter-spacing: 0.02em; text-transform: uppercase; color: var(--title);
   translate: 0 calc(var(--p) * -12vh);
 }
@@ -272,37 +340,6 @@ main, .footer { position: relative; }
 .pager__arrow { display: grid; place-items: center; }
 .pager__arrow svg { width: 28px; height: 28px; }
 
-/* Bande sombre en diagonale sur le phénix (au-dessus du phénix volant, qui reste dessous) */
-.hero__band {
-  position: absolute; z-index: 2; pointer-events: none;
-  right: -6vw; width: calc(var(--stage) * 1.05); height: calc(var(--stage) * 0.06);
-  top: calc(50% + var(--stage) * 0.13);
-  transform: rotate(-14deg); transform-origin: right center;
-  background: linear-gradient(180deg, #1f1915 0%, #0f0c0a 100%);
-  border-top: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
-  opacity: calc(0.92 - var(--p) * 1.5);
-  animation: bandIn 1.4s var(--ease) 1.6s backwards;
-}
-
-/* Bouton rond « Revoir l'intro », comme « Watch the trailer » */
-.hero__play {
-  position: absolute; z-index: 3; right: calc(2vw + var(--stage) * 0.62); top: calc(50% + var(--stage) * 0.25);
-  transform: translate(50%, -50%);
-  display: flex; flex-direction: column; align-items: center; gap: 10px;
-  padding: 0; border: 0; background: none; color: var(--text); cursor: pointer;
-  font-family: var(--sans); font-size: 1.05rem; font-weight: 600; line-height: 1.25; text-align: center;
-  text-shadow: 0 0 12px var(--bg);
-  opacity: calc(1 - var(--p) * 2.5);
-  animation: fadeIn 1s ease 2.1s backwards;
-}
-.hero__play-icon {
-  width: 58px; height: 58px; border-radius: 50%; background: #fff; display: grid; place-items: center;
-  transition: transform 0.3s var(--ease); animation: playPulse 2.4s ease-out 3s infinite;
-}
-.hero__play-icon svg { width: 24px; height: 24px; margin-left: 3px; fill: var(--accent); }
-.hero__play:hover .hero__play-icon { transform: scale(1.08); }
-
 @media (max-width: 899px) {
   .hero { height: auto; min-height: 100svh; display: flex; flex-direction: column; padding: calc(var(--nav-h) + 8px) 20px 32px; }
   .hero::before {
@@ -312,14 +349,10 @@ main, .footer { position: relative; }
   }
   .hero__stage { position: relative; right: auto; top: auto; transform: none; width: min(92vw, 52vh); align-self: flex-end; margin-right: -10vw; }
   .hero__copy { position: relative; left: auto; top: auto; transform: none; max-width: none; margin-top: -8vw; }
-  .hero__title { font-size: clamp(2.544rem, 13.25vw, 4.77rem); }
+  .hero__title { font-size: clamp(1.5rem, 9vw, 3.4rem); }
   .hero__aside { margin-top: 20px; }
   .hero__aside > div > p { margin-bottom: 28px; }
-  .hero__band { top: calc(var(--nav-h) + min(92vw, 52vh) * 0.5); right: -12vw; width: 112vw; height: 26px; }
-  /* Mobile : le bouton rond passe en bas à droite, face aux réseaux sociaux ; la pagination laisse la place au menu */
-  .hero__play { top: auto; bottom: 26px; right: 20px; transform: none; flex-direction: row; gap: 10px; text-align: left; }
-  .hero__play-icon { width: 44px; height: 44px; }
-  .hero__play-icon svg { width: 20px; height: 20px; }
+  /* Mobile : la pagination laisse la place au menu */
   .hero__bottom { position: relative; bottom: auto; padding: 0; margin-top: auto; padding-top: 32px; }
   .pager { display: none; }
 }
@@ -542,22 +575,6 @@ main, .footer { position: relative; }
 .cta__actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 16px 28px; margin-top: 40px; }
 .cta__meta { font-size: 0.975rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--faint); }
 
-/* ---------- Phénix volant ---------- */
-/* Un seul phénix visible à la fois : celui du hero, celui de l'inscription, ou le phénix en vol */
-.flyer {
-  position: fixed; left: 0; top: 0; z-index: 1; width: 849px; pointer-events: none;
-  visibility: hidden; will-change: transform, opacity;
-  filter: drop-shadow(0 24px 34px rgba(0, 0, 0, 0.28));
-}
-.flyer img {
-  width: 100%;
-  -webkit-mask-image: linear-gradient(to bottom, #000 48%, rgba(0, 0, 0, 0.3) 96%);
-          mask-image: linear-gradient(to bottom, #000 48%, rgba(0, 0, 0, 0.3) 96%);
-}
-.flyer-flying .flyer { visibility: visible; }
-.has-flyer:not(.flyer-at-hero) .hero__phoenix,
-.has-flyer:not(.flyer-at-cta) .cta__stage img { visibility: hidden; }
-
 /* ---------- Pied de page ---------- */
 .footer { border-top: 1px solid var(--line); padding: 48px 0; }
 .footer .row { align-items: center; row-gap: 24px; }
@@ -605,14 +622,50 @@ html.is-intro { overflow: hidden; }
 @keyframes lineGrow { from { transform: scaleY(0); } }
 @keyframes fadeIn { from { opacity: 0; } }
 @keyframes gradIn { from { opacity: 0; transform: translateX(10%); } }
-@keyframes bandIn { from { opacity: 0; clip-path: inset(0 0 0 100%); } }
 @keyframes livePulse { 0% { box-shadow: 0 0 0 0 rgb(var(--accent-rgb) / 0.6); } 100% { box-shadow: 0 0 0 12px rgb(var(--accent-rgb) / 0); } }
-@keyframes playPulse { 0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.45); } 100% { box-shadow: 0 0 0 18px rgba(255, 255, 255, 0); } }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } }
 @keyframes lineUp { from { transform: translateY(110%); } }
 @keyframes draw { from { stroke-dashoffset: 1106; } }
 @keyframes phoenixIn { from { opacity: 0; transform: translateY(40px) scale(0.92); } }
-@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+/* Embrasement sur place : la flamme monte le long du phénix, puis retombe en braise */
+@keyframes blazeRise {
+  0%, 10% { opacity: 0; -webkit-mask-position: 50% 0%; mask-position: 50% 0%; }
+  30% { opacity: 0.55; }
+  40% { opacity: 0.4; }
+  52% { opacity: 0.7; }
+  64% { opacity: 0.52; }
+  78% { opacity: 0.66; -webkit-mask-position: 50% 100%; mask-position: 50% 100%; }
+  90% { opacity: 0.28; }
+  100% { opacity: 0; -webkit-mask-position: 50% 100%; mask-position: 50% 100%; }
+}
+@keyframes blazeGlow {
+  0%, 12% { opacity: 0; transform: scale(0.94); }
+  40% { opacity: 0.75; }
+  64% { opacity: 1; transform: scale(1.04); }
+  100% { opacity: 0; transform: scale(1.08); }
+}
+@keyframes burnWindow {
+  0%, 8% { opacity: 0; }
+  26%, 72% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes lick {
+  0% { opacity: 0; transform: translateY(12%) scale(0.5, 0.4); }
+  16% { opacity: 1; }
+  46% { transform: translateY(-26%) scale(0.9, 1.05) skewX(-5deg); }
+  74% { opacity: 0.75; transform: translateY(-58%) scale(0.62, 1.3) skewX(6deg); }
+  100% { opacity: 0; transform: translateY(-92%) scale(0.3, 1.55) skewX(-4deg); }
+}
+@keyframes burnChar {
+  0%, 12% { filter: none; }
+  46%, 70% { filter: brightness(0.74) sepia(0.45) saturate(1.6) hue-rotate(-14deg); }
+  100% { filter: none; }
+}
+@keyframes emberRise {
+  0% { opacity: 0; transform: translateY(0) scale(1); }
+  25% { opacity: 0.9; }
+  100% { opacity: 0; transform: translateY(-42%) scale(0.7); }
+}
 @keyframes scrollDrop { 0% { top: -40%; } 100% { top: 100%; } }
 
 /* ---------- Animations au défilement ---------- */

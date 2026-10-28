@@ -14,7 +14,6 @@
 
   <!-- Doit rester dans <head>, sans defer : prépare l'intro avant le premier affichage -->
 
-    <!-- changer les coleur en dorer annuler l'animation de phenix a la place le laisser a sa place initial et l'enflamer tous les 3 second--> 
   <script src="js/init.js"></script>
 
   <link rel="stylesheet" href="css/style.css">
@@ -35,11 +34,10 @@
   <!-- ===== Navigation ===== -->
   <header class="nav" id="nav">
     <a class="logo" href="#top" aria-label="DevSquad, retour en haut"><span>Dev</span><span>Squad</span></a>
-    <nav class="nav__links" aria-label="Navigation principale">
-      <a href="classement.php">Classement</a>
-      <a href="jeux.php">Jeux</a>
+    <nav class="nav__actions" aria-label="Navigation principale">
+      <a class="nav__cta nav__cta--ghost" href="connexion.php">Connexion</a>
+      <a class="nav__cta" href="inscription.php">Inscription</a>
     </nav>
-    <a class="nav__cta" href="inscription.php">Inscription</a>
     <button class="menu-btn" id="menu-btn" type="button" aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu">
       <svg viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
         <circle cx="2" cy="2" r="1.6"/><circle cx="9" cy="2" r="1.6"/><circle cx="16" cy="2" r="1.6"/>
@@ -87,25 +85,37 @@
         <div class="hero__ring">
           <svg class="ring ring--glow" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="176"/></svg>
         </div>
+        <!-- Le phénix reste à sa place : seules les flammes s'animent, en boucle toutes les 3 s -->
         <div class="hero__bird">
+          <div class="hero__blaze" aria-hidden="true"></div>
           <img class="hero__phoenix" src="assets/phoenix.webp" alt="Logo DevSquad : un phénix argenté aux ailes déployées" width="849" height="804">
+          <img class="hero__phoenix hero__flames" src="assets/phoenix.webp" alt="" aria-hidden="true" width="849" height="804">
+          <div class="hero__fire" aria-hidden="true">
+            <span style="--x:50%;--y:0%;--s:0.30;--d:-0.00s"></span>
+            <span style="--x:43%;--y:6%;--s:0.22;--d:-0.62s"></span>
+            <span style="--x:57%;--y:6%;--s:0.22;--d:-0.31s"></span>
+            <span style="--x:50%;--y:16%;--s:0.26;--d:-0.93s"></span>
+            <span style="--x:36%;--y:14%;--s:0.20;--d:-0.46s"></span>
+            <span style="--x:64%;--y:14%;--s:0.20;--d:-1.08s"></span>
+            <span style="--x:45%;--y:30%;--s:0.19;--d:-0.78s"></span>
+            <span style="--x:55%;--y:34%;--s:0.17;--d:-0.16s"></span>
+            <span style="--x:27%;--y:28%;--s:0.21;--d:-1.00s"></span>
+            <span style="--x:73%;--y:28%;--s:0.21;--d:-0.54s"></span>
+            <span style="--x:18%;--y:38%;--s:0.18;--d:-0.23s"></span>
+            <span style="--x:82%;--y:38%;--s:0.18;--d:-0.85s"></span>
+            <span style="--x:10%;--y:48%;--s:0.15;--d:-1.15s"></span>
+            <span style="--x:90%;--y:48%;--s:0.15;--d:-0.39s"></span>
+          </div>
+          <div class="hero__embers" aria-hidden="true"></div>
         </div>
       </div>
 
-      <!-- Bande sombre en diagonale sur le phénix, comme dans le modèle -->
-      <div class="hero__band" aria-hidden="true"></div>
-
-      <button class="hero__play" id="replay-intro" type="button">
-        <span class="hero__play-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>
-        </span>
-        <span class="hero__play-label">Revoir<br>l'intro</span>
-      </button>
-
       <div class="hero__copy">
         <h1 class="hero__title">
-          <span class="line" style="--i:0"><span>DevSquad</span></span>
-          <span class="line" style="--i:1"><span>Hackathon</span></span>
+          <span class="line" style="--i:0"><span>Nous vous</span></span>
+          <span class="line" style="--i:1"><span>presentons</span></span>
+          <span class="line" style="--i:2"><span>la bienvenue a</span></span>
+          <span class="line" style="--i:3"><span>l'Hackathon IGL</span></span>
         </h1>
 
         <div class="hero__aside">
@@ -464,9 +474,6 @@
       <p class="footer__copy">© 2026 DevSquad Hackathon</p>
     </div>
   </footer>
-
-  <!-- Phénix volant : quitte le hero au défilement et se pose dans l'anneau de l'inscription -->
-  <div class="flyer" id="flyer" aria-hidden="true"><img src="assets/phoenix.webp" alt="" width="849" height="804"></div>
 
   <script src="js/main.js"></script>
 </body>
