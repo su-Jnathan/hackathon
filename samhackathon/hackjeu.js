@@ -1,69 +1,80 @@
 /* ============================================================
-   QCM ULTIME — Dev Edition
-   10 questions d'informatique · 3 secondes chacune
+   QCM EASY— Dev Edition
+   10 questions d'informatique 
    ============================================================ */
 'use strict';
 
 /* `a[0]` est toujours la bonne réponse : l'ordre est mélangé à chaque partie. */
 const QUESTIONS = [
   {
-    cat: 'JavaScript',
-    q: "Que renvoie cette expression ?",
-    code: "typeof null",
-    a: ['"object"', '"null"', '"undefined"', '"number"']
+    cat: 'JavaScript — Coercition',
+    q: "Quel est le résultat exact de ces trois instructions ?",
+    code: `console.log(typeof NaN);
+console.log(NaN === NaN);
+console.log(Object.is(NaN, NaN));`,
+    a: ['number, false, true', 'NaN, true, true', 'number, true, false', 'undefined, false, false']
   },
   {
-    cat: 'Python',
-    q: "Que vaut cette expression ?",
-    code: "-5 // 2",
-    a: ['-3', '-2', '-2.5', '2']
+    cat: 'Python — Mutabilité',
+    q: "Quel sera le résultat exact de ce programme ?",
+    code: `def modifier(liste, valeur=[]):
+    valeur.append(liste[0])
+    return valeur
+
+a = modifier([10])
+b = modifier([20])
+c = modifier([30], [])
+print(a, b, c)`,
+    a: ['[10] [20] [30]', '[10, 20] [10, 20] [30]', '[10] [10, 20] [30]', '[10, 20, 30] [10, 20, 30] [30]']
   },
   {
-    cat: 'Algorithmique',
-    q: "Complexité de la construction d'un tas binaire (heapify) à partir de n éléments ?",
-    a: ['O(n)', 'O(n log n)', 'O(log n)', 'O(n²)']
+    cat: 'Algorithmique — Complexité amortie',
+    q: "Un tableau dynamique double sa capacité chaque fois qu'il est plein. Quelle est la complexité amortie totale de n insertions successives, en partant d'un tableau vide ?",
+    a: ['O(n²)', 'O(n log n)', 'O(n)', 'O(log n)']
   },
   {
-    cat: 'Réseau / HTTP',
-    q: "Quel code HTTP signifie « Too Many Requests » ?",
-    a: ['429', '408', '503', '418']
+    cat: 'Réseaux — TCP',
+    q: "Un récepteur TCP reçoit des segments dans le désordre. Quel mécanisme permet de reconstituer le flux d'octets dans le bon ordre ?",
+    a: ['Les tables ARP', 'Les numéros de séquence TCP et la mise en tampon', 'La résolution DNS', 'La traduction d’adresses NAT']
   },
   {
-    cat: 'Complexité',
-    q: "Lequel de ces problèmes est NP-complet ?",
-    a: ['3-SAT', '2-SAT', "Plus court chemin (Dijkstra)", 'Tri de n entiers']
+    cat: 'Théorie de la complexité — NP',
+    q: "Si un seul problème NP-complet possède un algorithme déterministe en temps polynomial, quelle conséquence théorique s'ensuit ?",
+    a: ['P ≠ NP', 'P = NP', 'Tous les problèmes NP deviennent indécidables', 'La classe NP disparaît']
   },
   {
-    cat: 'Java',
-    q: "Que vaut cette expression (int 32 bits signé) ?",
-    code: "1 << 31",
-    a: ['-2147483648', '2147483648', '0', '2147483647']
+    cat: 'Java — Gestion mémoire',
+    q: "En Java, que peut-il arriver à un objet qui n'est plus accessible depuis aucune référence vivante ?",
+    a: ['Il est détruit immédiatement', 'Il devient éligible à la récupération par le Garbage Collector', 'Il est automatiquement déplacé dans la pile', 'Il est conservé définitivement dans le tas']
   },
   {
-    cat: 'JavaScript',
-    q: "Que renvoie cette expression ?",
-    code: "[] + {}",
-    a: ['"[object Object]"', '0', 'NaN', '"{}"']
+    cat: 'JavaScript — Event Loop',
+    q: "Quel est l'ordre exact d'affichage de ce programme ?",
+    code: `console.log('A - hackjeu.js:53');
+setTimeout(() => console.log('B - hackjeu.js:54'), 0);
+Promise.resolve().then(() => console.log('C - hackjeu.js:55'));
+console.log('D - hackjeu.js:56');`,
+    a: ['A, B, C, D', 'A, C, D, B', 'A, D, C, B', 'A, D, B, C']
   },
   {
-    cat: 'Bases de données',
-    q: "Quel niveau d'isolation SQL standard empêche aussi les lectures fantômes ?",
-    a: ['SERIALIZABLE', 'REPEATABLE READ', 'READ COMMITTED', 'READ UNCOMMITTED']
+    cat: 'Bases de données — Transactions',
+    q: "Quel niveau d'isolation SQL vise à garantir un résultat équivalent à une exécution séquentielle des transactions concurrentes ?",
+    a: ['READ UNCOMMITTED', 'READ COMMITTED', 'REPEATABLE READ', 'SERIALIZABLE']
   },
   {
-    cat: 'Algorithmique',
-    q: "Complexité de Dijkstra avec un tas binaire ?",
-    a: ['O((V + E) log V)', 'O(V²)', 'O(V · E)', 'O(E + V)']
+    cat: 'Algorithmique — Graphes',
+    q: "Dans un graphe pondéré contenant des arêtes de poids négatif, quelle affirmation décrit correctement l'algorithme de Dijkstra ?",
+    a: ['Il garantit toujours les plus courts chemins', 'Il fonctionne uniquement sur les graphes orientés', 'Il ne garantit généralement plus les plus courts chemins', 'Il devient équivalent à Bellman-Ford']
   },
   {
-    cat: 'Théorie',
-    q: "Le problème de l'arrêt (halting problem) est :",
-    a: ['Indécidable', 'NP-complet', 'Décidable en O(n²)', 'Décidable mais exponentiel']
+    cat: 'Sécurité — Cryptographie',
+    q: "Quelle propriété distingue fondamentalement une fonction de hachage cryptographique d'un chiffrement symétrique ?",
+    a: ['Le hachage est conçu pour être non réversible, tandis que le chiffrement peut être inversé avec la clé appropriée', 'Le hachage nécessite toujours deux clés', 'Le chiffrement symétrique ne nécessite aucune clé', 'Le hachage permet de retrouver le texte original avec une clé privée']
   }
 ];
 
 const POINTS_PER_Q = 10;   // points gagnés par bonne réponse (10 questions = 100 points)
-const TIMER_MS = 3000;
+const TIMER_MS = 2000;
 const FEEDBACK_DELAY = 800;
 const WARNING_MS = 1000;
 const RING_R = 35;
@@ -236,7 +247,7 @@ $('#answers').addEventListener('pointermove', (e) => {
 /* ---------- Log de démarrage ---------- */
 function bootText() {
   const el = $('#boot');
-  const lines = ['> chargement du noyau…', '> 10 modules détectés', '> chrono armé : 3.0 s'];
+  const lines = ['> chargement du noyau…', '> 10 modules détectés', '> chrono armé : 2.0 s'];
   let l = 0, c = 0;
   (function type() {
     if (l >= lines.length) return;
@@ -477,7 +488,7 @@ document.addEventListener('keydown', (e) => {
 $('#start-btn').addEventListener('click', startGame);
 $('#home-btn').addEventListener('click', () => {
   runId++;                        // annule tout ce qui est en attente
-  window.location.href = '../index.html';
+  window.location.href = '../hackathon/index.html';
 });
 renderBest();
 initFx();
