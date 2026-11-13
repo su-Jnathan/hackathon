@@ -15,7 +15,7 @@ const DB_PASS = '';
 
 // IMPORTANT : remplace 1 par l'id_jeu réel déjà présent dans la table `jeux`.
 // Cette constante ne crée et ne modifie aucune donnée de structure.
-const ID_JEU = 1;
+const ID_JEU = 0;
 
 function getPDO(): PDO
 {
