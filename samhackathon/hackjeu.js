@@ -1,10 +1,9 @@
 /* ============================================================
-   QCM EASY— Dev Edition
-   10 questions d'informatique 
+   QCM EASY — Dev Edition
+   JavaScript reconstruit et vérifié
    ============================================================ */
 'use strict';
 
-/* `a[0]` est toujours la bonne réponse : l'ordre est mélangé à chaque partie. */
 const QUESTIONS = [
   {
     cat: 'JavaScript — Coercition',
@@ -25,471 +24,842 @@ a = modifier([10])
 b = modifier([20])
 c = modifier([30], [])
 print(a, b, c)`,
-    a: ['[10] [20] [30]', '[10, 20] [10, 20] [30]', '[10] [10, 20] [30]', '[10, 20, 30] [10, 20, 30] [30]']
+    a: ['[10, 20] [10, 20] [30]', '[10] [20] [30]', '[10] [10, 20] [30]', '[10, 20, 30] [10, 20, 30] [30]']
   },
   {
     cat: 'Algorithmique — Complexité amortie',
     q: "Un tableau dynamique double sa capacité chaque fois qu'il est plein. Quelle est la complexité amortie totale de n insertions successives, en partant d'un tableau vide ?",
-    a: ['O(n²)', 'O(n log n)', 'O(n)', 'O(log n)']
+    a: ['O(n)', 'O(n²)', 'O(n log n)', 'O(log n)']
   },
   {
     cat: 'Réseaux — TCP',
     q: "Un récepteur TCP reçoit des segments dans le désordre. Quel mécanisme permet de reconstituer le flux d'octets dans le bon ordre ?",
-    a: ['Les tables ARP', 'Les numéros de séquence TCP et la mise en tampon', 'La résolution DNS', 'La traduction d’adresses NAT']
+    a: ['Les numéros de séquence TCP et la mise en tampon', 'Les tables ARP', 'La résolution DNS', 'La traduction d’adresses NAT']
   },
   {
     cat: 'Théorie de la complexité — NP',
     q: "Si un seul problème NP-complet possède un algorithme déterministe en temps polynomial, quelle conséquence théorique s'ensuit ?",
-    a: ['P ≠ NP', 'P = NP', 'Tous les problèmes NP deviennent indécidables', 'La classe NP disparaît']
+    a: ['P = NP', 'P ≠ NP', 'Tous les problèmes NP deviennent indécidables', 'La classe NP disparaît']
   },
   {
     cat: 'Java — Gestion mémoire',
     q: "En Java, que peut-il arriver à un objet qui n'est plus accessible depuis aucune référence vivante ?",
-    a: ['Il est détruit immédiatement', 'Il devient éligible à la récupération par le Garbage Collector', 'Il est automatiquement déplacé dans la pile', 'Il est conservé définitivement dans le tas']
+    a: ['Il devient éligible à la récupération par le Garbage Collector', 'Il est détruit immédiatement', 'Il est automatiquement déplacé dans la pile', 'Il est conservé définitivement dans le tas']
   },
   {
-    cat: 'JavaScript — Event Loop',
-    q: "Quel est l'ordre exact d'affichage de ce programme ?",
-    code: `console.log('A - hackjeu.js:53');
-setTimeout(() => console.log('B - hackjeu.js:54'), 0);
-Promise.resolve().then(() => console.log('C - hackjeu.js:55'));
-console.log('D - hackjeu.js:56');`,
-    a: ['A, B, C, D', 'A, C, D, B', 'A, D, C, B', 'A, D, B, C']
+    cat: 'Git — Rebase avancé',
+    q: "Que fait exactement la commande `git rebase --onto origin/main feature~3 feature` ?",
+    code: `git rebase --onto origin/main feature~3 feature`,
+    a: [
+      'Rejoue sur origin/main les commits de feature situés après feature~3, puis déplace feature sur le nouvel historique',
+      'Fusionne origin/main dans feature en créant systématiquement un commit de merge',
+      'Supprime les trois derniers commits de feature sans modifier origin/main',
+      'Rejoue tous les commits de origin/main sur feature'
+    ]
   },
   {
     cat: 'Bases de données — Transactions',
     q: "Quel niveau d'isolation SQL vise à garantir un résultat équivalent à une exécution séquentielle des transactions concurrentes ?",
-    a: ['READ UNCOMMITTED', 'READ COMMITTED', 'REPEATABLE READ', 'SERIALIZABLE']
+    a: ['SERIALIZABLE', 'READ UNCOMMITTED', 'READ COMMITTED', 'REPEATABLE READ']
   },
   {
     cat: 'Algorithmique — Graphes',
     q: "Dans un graphe pondéré contenant des arêtes de poids négatif, quelle affirmation décrit correctement l'algorithme de Dijkstra ?",
-    a: ['Il garantit toujours les plus courts chemins', 'Il fonctionne uniquement sur les graphes orientés', 'Il ne garantit généralement plus les plus courts chemins', 'Il devient équivalent à Bellman-Ford']
+    a: ['Il ne garantit généralement plus les plus courts chemins', 'Il garantit toujours les plus courts chemins', 'Il fonctionne uniquement sur les graphes orientés', 'Il devient équivalent à Bellman-Ford']
   },
   {
-    cat: 'Sécurité — Cryptographie',
-    q: "Quelle propriété distingue fondamentalement une fonction de hachage cryptographique d'un chiffrement symétrique ?",
-    a: ['Le hachage est conçu pour être non réversible, tandis que le chiffrement peut être inversé avec la clé appropriée', 'Le hachage nécessite toujours deux clés', 'Le chiffrement symétrique ne nécessite aucune clé', 'Le hachage permet de retrouver le texte original avec une clé privée']
+    cat: 'Systèmes distribués — Théorème FLP',
+    q: "Dans un système distribué entièrement asynchrone, que démontre le théorème FLP pour un algorithme déterministe de consensus lorsqu'une seule panne par arrêt est possible ?",
+    a: ['Il est impossible de garantir la terminaison dans tous les cas, même si au plus un processus tombe en panne', 'Il est impossible de garantir que deux processus décident des valeurs différentes', 'Le consensus devient toujours possible dès que trois processus sont disponibles', 'Chaque message doit être reçu dans un délai maximal connu']
   }
 ];
 
-const POINTS_PER_Q = 10;   // points gagnés par bonne réponse (10 questions = 100 points)
-const TIMER_MS = 2000;
+const TIMER_MS = 7000;
 const FEEDBACK_DELAY = 800;
 const WARNING_MS = 1000;
-const RING_R = 35;
-const RING_LEN = 2 * Math.PI * RING_R;
-const STORAGE_KEY = 'qcm-ultime-dev-best';
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const RING_RADIUS = 35;
+const RING_LENGTH = 2 * Math.PI * RING_RADIUS;
+const STORAGE_KEY = 'qcm-ultime-dev-best-v2';
+const reduceMotion = window.matchMedia
+  ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  : false;
 
-/* ---------- État ---------- */
-let order = [];
+/* ---------- Récupération des éléments HTML ---------- */
+const $ = (selector) => document.querySelector(selector);
+
+const screens = {
+  home: $('#home-screen'),
+  game: $('#game-screen'),
+  score: $('#score-screen')
+};
+
+const requiredElements = [
+  '#fx', '#glow', '#answers', '#boot', '#start-btn', '#home-btn',
+  '#best-value', '#progress-fill', '#timer', '#time-ring',
+  '#timer-wrap', '#streak-num', '#streak', '#q-num',
+  '#q-category', '#question-text', '#code-block', '#code-text',
+  '#question-container', '#countdown', '#cd-num', '#feedback',
+  '#meter', '#rank', '#score-message', '#score-value'
+];
+
+const missingElements = requiredElements.filter((selector) => !$(selector));
+if (missingElements.length) {
+  console.error('Éléments HTML manquants :', missingElements.join(', '));
+}
+
+let questionOrder = [];
 let currentIndex = 0;
 let score = 0;
 let streak = 0;
-let answered = true;     // true tant qu'aucune question n'est active (bloque le clavier)
-let rafId = null;
+let answered = true;
+let animationFrameId = null;
+let nextQuestionTimeout = null;
+let feedbackTimeout = null;
 let deadline = 0;
-let nextTimeout = null;
-let runId = 0;           // invalide les actions en attente si on quitte la partie
-
-/* ---------- DOM ---------- */
-const $ = (s) => document.querySelector(s);
-const screens = { home: $('#home-screen'), game: $('#game-screen'), score: $('#score-screen') };
-
-function showScreen(name) {
-  Object.entries(screens).forEach(([k, el]) => el.classList.toggle('active', k === name));
-}
-function currentScreen() {
-  return Object.keys(screens).find((k) => screens[k].classList.contains('active'));
-}
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-function retrigger(el, cls) {
-  el.classList.remove(cls);
-  void el.offsetWidth;
-  el.classList.add(cls);
-}
+let gameRunId = 0;
 
 /* ---------- Utilitaires ---------- */
-function shuffle(arr) {
-  const a = arr.slice();
-  for (let i = a.length - 1; i > 0; i--) {
+function showScreen(name) {
+  Object.entries(screens).forEach(([screenName, element]) => {
+    if (element) element.classList.toggle('active', screenName === name);
+  });
+}
+
+function getCurrentScreen() {
+  return Object.keys(screens).find((name) =>
+    screens[name] && screens[name].classList.contains('active')
+  );
+}
+
+function shuffle(items) {
+  const result = items.slice();
+  for (let i = result.length - 1; i > 0; i -= 1) {
     const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
+    [result[i], result[j]] = [result[j], result[i]];
   }
-  return a;
-}
-function getBest() {
-  try { const v = localStorage.getItem(STORAGE_KEY); return v === null ? null : Number(v); }
-  catch { return null; }
-}
-function setBest(v) {
-  try { localStorage.setItem(STORAGE_KEY, String(v)); } catch { /* stockage indisponible */ }
-}
-function renderBest() {
-  const b = getBest();
-  $('#best-value').textContent = b === null ? '–' : `${b}/10`;
+  return result;
 }
 
-/* ============================================================
-   FX : réseau de particules (canvas) + halo + parallaxe
-   Une seule boucle requestAnimationFrame, en pause si l'onglet est caché.
-   ============================================================ */
-function initFx() {
-  const cv = $('#fx');
-  const ctx = cv.getContext('2d');
+function restartAnimation(element, className) {
+  if (!element) return;
+  element.classList.remove(className);
+  void element.offsetWidth;
+  element.classList.add(className);
+}
+
+function cancelPendingActions() {
+  if (nextQuestionTimeout !== null) {
+    clearTimeout(nextQuestionTimeout);
+    nextQuestionTimeout = null;
+  }
+  if (feedbackTimeout !== null) {
+    clearTimeout(feedbackTimeout);
+    feedbackTimeout = null;
+  }
+  if (animationFrameId !== null) {
+    cancelAnimationFrame(animationFrameId);
+    animationFrameId = null;
+  }
+}
+
+function getBestScore() {
+  try {
+    const value = localStorage.getItem(STORAGE_KEY);
+    return value === null ? null : Number(value);
+  } catch (error) {
+    return null;
+  }
+}
+
+function saveBestScore(value) {
+  try {
+    localStorage.setItem(STORAGE_KEY, String(value));
+  } catch (error) {
+    // Le jeu continue même si le stockage local est indisponible.
+  }
+}
+
+function renderBestScore() {
+  const best = getBestScore();
+  const element = $('#best-value');
+  if (element) element.textContent = best === null ? '–' : `${best}/10`;
+}
+
+function sleep(milliseconds) {
+  return new Promise((resolve) => window.setTimeout(resolve, milliseconds));
+}
+
+/* ---------- Animation de fond ---------- */
+function initBackgroundEffects() {
+  const canvas = $('#fx');
   const glow = $('#glow');
+  if (!canvas || !glow) return;
+
+  const context = canvas.getContext('2d');
+  if (!context) return;
+
   const root = document.documentElement;
-  const ptr = { x: 0, y: 0, active: false };
-  const g = { x: 0, y: 0 };      // position lissée du halo
-  let w = 0, h = 0, pts = [], running = false, last = 0, lastPx = 0, lastPy = 0;
+  const pointer = { x: 0, y: 0, active: false };
+  const halo = { x: 0, y: 0 };
+  let width = 0;
+  let height = 0;
+  let particles = [];
+  let animationRunning = false;
+  let previousFrame = 0;
+  let previousParallaxX = 0;
+  let previousParallaxY = 0;
 
-  function resize() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    w = window.innerWidth; h = window.innerHeight;
-    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const n = Math.round(Math.min(70, Math.max(22, (w * h) / 24000)));
-    pts = Array.from({ length: n }, () => ({
-      x: Math.random() * w, y: Math.random() * h,
-      vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35,
-      r: 0.7 + Math.random() * 1.3
+  function resizeCanvas() {
+    const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth;
+    height = window.innerHeight;
+
+    canvas.width = Math.round(width * pixelRatio);
+    canvas.height = Math.round(height * pixelRatio);
+    context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+
+    const particleCount = Math.round(
+      Math.min(70, Math.max(22, (width * height) / 24000))
+    );
+
+    particles = Array.from({ length: particleCount }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      vx: (Math.random() - 0.5) * 0.35,
+      vy: (Math.random() - 0.5) * 0.35,
+      radius: 0.7 + Math.random() * 1.3
     }));
-    g.x = ptr.x = w / 2; g.y = ptr.y = h / 2;
-    if (!running) draw(0);
+
+    pointer.x = halo.x = width / 2;
+    pointer.y = halo.y = height / 2;
+
+    if (!animationRunning) drawFrame(0);
   }
 
-  function draw(dt) {
-    ctx.clearRect(0, 0, w, h);
-    const link = Math.min(160, Math.max(90, w / 9));
-    const step = Math.min(dt, 50) / 16.7;
+  function drawFrame(deltaTime) {
+    context.clearRect(0, 0, width, height);
+    const linkDistance = Math.min(160, Math.max(90, width / 9));
+    const step = Math.min(deltaTime, 50) / 16.7;
 
-    for (const p of pts) {
-      p.x += p.vx * step; p.y += p.vy * step;
-      if (p.x < -10) p.x = w + 10; else if (p.x > w + 10) p.x = -10;
-      if (p.y < -10) p.y = h + 10; else if (p.y > h + 10) p.y = -10;
-      // légère attraction vers le pointeur
-      if (ptr.active) {
-        const dx = ptr.x - p.x, dy = ptr.y - p.y, d2 = dx * dx + dy * dy;
-        if (d2 < 22000 && d2 > 1) { const f = 0.012 * step; p.x += dx * f; p.y += dy * f; }
-      }
-    }
+    particles.forEach((particle) => {
+      particle.x += particle.vx * step;
+      particle.y += particle.vy * step;
 
-    ctx.lineWidth = 1;
-    for (let i = 0; i < pts.length; i++) {
-      const a = pts[i];
-      for (let j = i + 1; j < pts.length; j++) {
-        const b = pts[j], dx = a.x - b.x, dy = a.y - b.y, d = Math.hypot(dx, dy);
-        if (d < link) {
-          ctx.strokeStyle = `rgba(255,102,0,${(1 - d / link) * 0.28})`;
-          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      if (particle.x < -10) particle.x = width + 10;
+      else if (particle.x > width + 10) particle.x = -10;
+
+      if (particle.y < -10) particle.y = height + 10;
+      else if (particle.y > height + 10) particle.y = -10;
+
+      if (pointer.active) {
+        const dx = pointer.x - particle.x;
+        const dy = pointer.y - particle.y;
+        const distanceSquared = dx * dx + dy * dy;
+
+        if (distanceSquared < 22000 && distanceSquared > 1) {
+          const force = 0.012 * step;
+          particle.x += dx * force;
+          particle.y += dy * force;
         }
       }
-      if (ptr.active) {
-        const dx = a.x - ptr.x, dy = a.y - ptr.y, d = Math.hypot(dx, dy);
-        if (d < link * 1.4) {
-          ctx.strokeStyle = `rgba(255,180,110,${(1 - d / (link * 1.4)) * 0.5})`;
-          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(ptr.x, ptr.y); ctx.stroke();
+    });
+
+    context.lineWidth = 1;
+
+    for (let i = 0; i < particles.length; i += 1) {
+      const first = particles[i];
+
+      for (let j = i + 1; j < particles.length; j += 1) {
+        const second = particles[j];
+        const dx = first.x - second.x;
+        const dy = first.y - second.y;
+        const distance = Math.hypot(dx, dy);
+
+        if (distance < linkDistance) {
+          context.strokeStyle =
+            `rgba(255,102,0,${(1 - distance / linkDistance) * 0.28})`;
+          context.beginPath();
+          context.moveTo(first.x, first.y);
+          context.lineTo(second.x, second.y);
+          context.stroke();
         }
       }
-      ctx.fillStyle = 'rgba(255,140,40,.9)';
-      ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2); ctx.fill();
+
+      if (pointer.active) {
+        const dx = first.x - pointer.x;
+        const dy = first.y - pointer.y;
+        const distance = Math.hypot(dx, dy);
+
+        if (distance < linkDistance * 1.4) {
+          context.strokeStyle =
+            `rgba(255,180,110,${(1 - distance / (linkDistance * 1.4)) * 0.5})`;
+          context.beginPath();
+          context.moveTo(first.x, first.y);
+          context.lineTo(pointer.x, pointer.y);
+          context.stroke();
+        }
+      }
+
+      context.fillStyle = 'rgba(255,140,40,.9)';
+      context.beginPath();
+      context.arc(first.x, first.y, first.radius, 0, Math.PI * 2);
+      context.fill();
     }
 
-    // halo lissé + parallaxe
-    g.x += (ptr.x - g.x) * 0.14; g.y += (ptr.y - g.y) * 0.14;
-    glow.style.transform = `translate3d(${g.x}px, ${g.y}px, 0)`;
-    const px = +(((g.x / w) - 0.5) * 2).toFixed(2), py = +(((g.y / h) - 0.5) * 2).toFixed(2);
-    if (px !== lastPx || py !== lastPy) {
-      root.style.setProperty('--px', px); root.style.setProperty('--py', py);
-      lastPx = px; lastPy = py;
+    halo.x += (pointer.x - halo.x) * 0.14;
+    halo.y += (pointer.y - halo.y) * 0.14;
+    glow.style.transform = `translate3d(${halo.x}px, ${halo.y}px, 0)`;
+
+    const parallaxX = +(((halo.x / width) - 0.5) * 2).toFixed(2);
+    const parallaxY = +(((halo.y / height) - 0.5) * 2).toFixed(2);
+
+    if (parallaxX !== previousParallaxX || parallaxY !== previousParallaxY) {
+      root.style.setProperty('--px', parallaxX);
+      root.style.setProperty('--py', parallaxY);
+      previousParallaxX = parallaxX;
+      previousParallaxY = parallaxY;
     }
   }
 
-  function loop(t) {
-    if (!running) return;
-    draw(t - last); last = t;
-    requestAnimationFrame(loop);
+  function animationLoop(timestamp) {
+    if (!animationRunning) return;
+    drawFrame(timestamp - previousFrame);
+    previousFrame = timestamp;
+    requestAnimationFrame(animationLoop);
   }
-  function start() {
-    if (running || reduceMotion) return;
-    running = true; last = performance.now();
-    requestAnimationFrame(loop);
-  }
-  function stop() { running = false; }
 
-  window.addEventListener('pointermove', (e) => {
-    ptr.x = e.clientX; ptr.y = e.clientY; ptr.active = true;
+  function startAnimation() {
+    if (animationRunning || reduceMotion || document.hidden) return;
+    animationRunning = true;
+    previousFrame = performance.now();
+    requestAnimationFrame(animationLoop);
+  }
+
+  function stopAnimation() {
+    animationRunning = false;
+  }
+
+  window.addEventListener('pointermove', (event) => {
+    pointer.x = event.clientX;
+    pointer.y = event.clientY;
+    pointer.active = true;
     glow.classList.add('on');
-    if (reduceMotion) glow.style.transform = `translate3d(${ptr.x}px, ${ptr.y}px, 0)`;
+
+    if (reduceMotion) {
+      glow.style.transform =
+        `translate3d(${pointer.x}px, ${pointer.y}px, 0)`;
+    }
   }, { passive: true });
-  const leave = () => { ptr.active = false; glow.classList.remove('on'); };
-  document.addEventListener('pointerleave', leave);
-  window.addEventListener('pointercancel', leave);
-  window.addEventListener('pointerup', (e) => { if (e.pointerType !== 'mouse') leave(); });
 
-  window.addEventListener('resize', resize);
-  document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+  const pointerLeave = () => {
+    pointer.active = false;
+    glow.classList.remove('on');
+  };
 
-  resize();
-  start();
+  document.addEventListener('pointerleave', pointerLeave);
+  window.addEventListener('pointercancel', pointerLeave);
+  window.addEventListener('pointerup', (event) => {
+    if (event.pointerType !== 'mouse') pointerLeave();
+  });
+
+  window.addEventListener('resize', resizeCanvas);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopAnimation();
+    else startAnimation();
+  });
+
+  resizeCanvas();
+  startAnimation();
 }
 
-/* Projecteur lumineux qui suit le doigt sur chaque réponse */
-$('#answers').addEventListener('pointermove', (e) => {
-  const b = e.target.closest('.answer-btn');
-  if (!b) return;
-  const r = b.getBoundingClientRect();
-  b.style.setProperty('--x', (e.clientX - r.left) + 'px');
-  b.style.setProperty('--y', (e.clientY - r.top) + 'px');
-}, { passive: true });
+/* ---------- Effets sur les boutons de réponse ---------- */
+const answersContainer = $('#answers');
+if (answersContainer) {
+  answersContainer.addEventListener('pointermove', (event) => {
+    const button = event.target.closest('.answer-btn');
+    if (!button) return;
 
-/* ---------- Log de démarrage ---------- */
-function bootText() {
-  const el = $('#boot');
-  const lines = ['> chargement du noyau…', '> 10 modules détectés', '> chrono armé : 2.0 s'];
-  let l = 0, c = 0;
-  (function type() {
-    if (l >= lines.length) return;
-    el.textContent = lines[l].slice(0, ++c);
-    if (c >= lines[l].length) { l++; c = 0; setTimeout(type, 600); }
-    else setTimeout(type, 28);
-  })();
+    const bounds = button.getBoundingClientRect();
+    button.style.setProperty('--x', `${event.clientX - bounds.left}px`);
+    button.style.setProperty('--y', `${event.clientY - bounds.top}px`);
+  }, { passive: true });
 }
 
-/* ============================================================
-   Partie
-   ============================================================ */
-async function countdown(id) {
-  const box = $('#countdown');
-  const num = $('#cd-num');
-  box.classList.add('on');
-  for (const s of ['3', '2', '1', 'GO']) {
-    if (id !== runId) break;
-    num.textContent = s;
-    num.classList.toggle('go', s === 'GO');
-    retrigger(num, 'pop');
-    await sleep(s === 'GO' ? 420 : 560);
+/* ---------- Texte de démarrage ---------- */
+function animateBootText() {
+  const element = $('#boot');
+  if (!element) return;
+
+  const lines = [
+    '> chargement du noyau…',
+    '> 10 modules détectés',
+    '> chrono armé : 7.0 s'
+  ];
+
+  let lineIndex = 0;
+  let characterIndex = 0;
+
+  function typeNextCharacter() {
+    if (lineIndex >= lines.length) return;
+
+    element.textContent =
+      lines[lineIndex].slice(0, characterIndex + 1);
+    characterIndex += 1;
+
+    if (characterIndex >= lines[lineIndex].length) {
+      lineIndex += 1;
+      characterIndex = 0;
+      window.setTimeout(typeNextCharacter, 600);
+    } else {
+      window.setTimeout(typeNextCharacter, 28);
+    }
   }
+
+  typeNextCharacter();
+}
+
+/* ---------- Décompte avant la partie ---------- */
+async function runCountdown(runId) {
+  const box = $('#countdown');
+  const number = $('#cd-num');
+  if (!box || !number) return;
+
+  box.classList.add('on');
+
+  for (const value of ['3', '2', '1', 'GO']) {
+    if (runId !== gameRunId) break;
+
+    number.textContent = value;
+    number.classList.toggle('go', value === 'GO');
+    restartAnimation(number, 'pop');
+    await sleep(value === 'GO' ? 420 : 560);
+  }
+
   box.classList.remove('on');
 }
 
+/* ---------- Démarrer une partie ---------- */
 async function startGame() {
-  const id = ++runId;
-  clearTimeout(nextTimeout);
-  cancelAnimationFrame(rafId);
+  const runId = ++gameRunId;
+  cancelPendingActions();
 
-  order = shuffle(QUESTIONS).map((item) => {
-    const answers = item.a.map((text, i) => ({ text, good: i === 0 }));
-    return { ...item, answers: shuffle(answers) };
+  questionOrder = shuffle(QUESTIONS).map((question) => {
+    const answers = question.a.map((answerText, index) => ({
+      text: answerText,
+      isCorrect: index === 0
+    }));
+
+    return {
+      ...question,
+      answers: shuffle(answers)
+    };
   });
-  currentIndex = 0; score = 0; streak = 0; answered = true;
+
+  currentIndex = 0;
+  score = 0;
+  streak = 0;
+  answered = true;
+
   updateStreak();
   $('#progress-fill').style.width = '0%';
   $('#timer').textContent = (TIMER_MS / 1000).toFixed(1);
   $('#time-ring').style.strokeDashoffset = 0;
   $('#timer-wrap').classList.remove('warning');
 
+  if (!screens.game || !$('#progress-fill') || !$('#timer') || !$('#time-ring') || !$('#timer-wrap')) {
+    console.error('Impossible de démarrer : la structure HTML du jeu est incomplète.');
+    return;
+  }
+
   screens.game.classList.add('pre');
   showScreen('game');
+
   await sleep(450);
-  await countdown(id);
-  if (id !== runId) return;
+  if (runId !== gameRunId) return;
+
+  await runCountdown(runId);
+  if (runId !== gameRunId) return;
+
   screens.game.classList.remove('pre');
-  showQuestion();
+  displayQuestion();
 }
 
-function showQuestion() {
-  answered = false;
-  const item = order[currentIndex];
+/* ---------- Afficher une question ---------- */
+function displayQuestion() {
+  if (currentIndex >= questionOrder.length) {
+    displayFinalScore();
+    return;
+  }
 
-  $('#q-num').textContent = currentIndex + 1;
-  $('#progress-fill').style.width = (currentIndex / order.length * 100) + '%';
-  $('#q-category').textContent = item.cat;
-  $('#question-text').textContent = item.q;
+  answered = false;
+  const question = questionOrder[currentIndex];
+
+  $('#q-num').textContent = String(currentIndex + 1);
+  $('#progress-fill').style.width =
+    `${(currentIndex / questionOrder.length) * 100}%`;
+  $('#q-category').textContent = question.cat;
+  $('#question-text').textContent = question.q;
 
   const codeBlock = $('#code-block');
-  codeBlock.hidden = !item.code;
-  $('#code-text').textContent = item.code || '';
+  codeBlock.hidden = !question.code;
+  $('#code-text').textContent = question.code || '';
 
-  const answersEl = $('#answers');
-  answersEl.replaceChildren();
-  item.answers.forEach((ans, i) => {
-    const btn = document.createElement('button');
-    btn.className = 'answer-btn';
-    btn.type = 'button';
+  const container = $('#answers');
+  container.replaceChildren();
+
+  question.answers.forEach((answer, index) => {
+    const button = document.createElement('button');
+    button.className = 'answer-btn';
+    button.type = 'button';
 
     const letter = document.createElement('span');
     letter.className = 'answer-letter';
-    letter.textContent = String.fromCharCode(65 + i);
+    letter.textContent = String.fromCharCode(65 + index);
 
-    const text = document.createElement('span');
-    text.className = 'answer-text';
-    text.textContent = ans.text;
+    const answerText = document.createElement('span');
+    answerText.className = 'answer-text';
+    answerText.textContent = answer.text;
 
-    btn.append(letter, text);
-    btn.addEventListener('click', () => selectAnswer(i));
-    answersEl.appendChild(btn);
+    button.append(letter, answerText);
+    button.addEventListener('click', () => chooseAnswer(index));
+    container.appendChild(button);
   });
 
-  retrigger($('#question-container'), 'enter');
-  startTimer();
+  restartAnimation($('#question-container'), 'enter');
+  startQuestionTimer();
 }
 
-/* Minuteur précis (performance.now) + anneau fluide */
-function startTimer() {
-  cancelAnimationFrame(rafId);
+/* ---------- Minuteur de 7 secondes ---------- */
+function startQuestionTimer() {
+  if (animationFrameId !== null) {
+    cancelAnimationFrame(animationFrameId);
+  }
+
   deadline = performance.now() + TIMER_MS;
-  const timerEl = $('#timer');
-  const wrap = $('#timer-wrap');
+
+  const timerElement = $('#timer');
+  const timerWrap = $('#timer-wrap');
   const ring = $('#time-ring');
-  ring.style.strokeDasharray = RING_LEN;
-  wrap.classList.remove('warning');
 
-  const tick = (now) => {
-    const left = Math.max(0, deadline - now);
-    timerEl.textContent = (left / 1000).toFixed(1);
-    ring.style.strokeDashoffset = RING_LEN * (1 - left / TIMER_MS);
-    wrap.classList.toggle('warning', left <= WARNING_MS);
+  ring.style.strokeDasharray = String(RING_LENGTH);
+  timerWrap.classList.remove('warning');
 
-    if (left <= 0) {
-      if (!answered) selectAnswer(-1);
+  function updateTimer(now) {
+    const remaining = Math.max(0, deadline - now);
+
+    timerElement.textContent = (remaining / 1000).toFixed(1);
+    ring.style.strokeDashoffset =
+      String(RING_LENGTH * (1 - remaining / TIMER_MS));
+    timerWrap.classList.toggle('warning', remaining <= WARNING_MS);
+
+    if (remaining <= 0) {
+      animationFrameId = null;
+      if (!answered) chooseAnswer(-1);
       return;
     }
-    rafId = requestAnimationFrame(tick);
-  };
-  rafId = requestAnimationFrame(tick);
+
+    animationFrameId = requestAnimationFrame(updateTimer);
+  }
+
+  animationFrameId = requestAnimationFrame(updateTimer);
 }
 
-function selectAnswer(index) {
-  if (answered) return;
+/* ---------- Valider une réponse ---------- */
+function chooseAnswer(answerIndex) {
+  if (answered || !questionOrder[currentIndex]) return;
+  if (!Number.isInteger(answerIndex) || answerIndex < -1 || answerIndex > 3) return;
+
   answered = true;
-  cancelAnimationFrame(rafId);
-  const id = runId;
 
-  const item = order[currentIndex];
-  const buttons = document.querySelectorAll('.answer-btn');
-  buttons.forEach((b) => { b.disabled = true; });
+  if (animationFrameId !== null) {
+    cancelAnimationFrame(animationFrameId);
+    animationFrameId = null;
+  }
 
-  // Aucune correction : on ne révèle jamais la bonne réponse
-  const goodIndex = item.answers.findIndex((a) => a.good);
-  const ok = index === goodIndex;
-  if (index >= 0) buttons[index].classList.add('picked');
-  if (ok) { score++; streak++; } else { streak = 0; }
+  const activeRunId = gameRunId;
+  const question = questionOrder[currentIndex];
+  const buttons = Array.from(document.querySelectorAll('.answer-btn'));
+  const correctIndex = question.answers.findIndex(
+    (answer) => answer.isCorrect
+  );
+  const isCorrect = answerIndex === correctIndex;
+
+  buttons.forEach((button) => {
+    button.disabled = true;
+  });
+
+  if (answerIndex >= 0 && buttons[answerIndex]) {
+    buttons[answerIndex].classList.add('picked');
+  }
+
+  if (isCorrect) {
+    score += 1;
+    streak += 1;
+  } else {
+    streak = 0;
+  }
+
   updateStreak();
+  displayFeedback(isCorrect, answerIndex === -1);
 
-  showFeedback(ok, index === -1);
-  if (navigator.vibrate) { try { navigator.vibrate(ok ? 12 : [30, 40, 30]); } catch { /* ignoré */ } }
+  if (navigator.vibrate) {
+    try {
+      navigator.vibrate(isCorrect ? 12 : [30, 40, 30]);
+    } catch (error) {
+      // La vibration est facultative.
+    }
+  }
 
-  nextTimeout = setTimeout(() => {
-    if (id !== runId) return;
-    currentIndex++;
-    if (currentIndex < order.length) showQuestion();
-    else showScore();
+  nextQuestionTimeout = window.setTimeout(() => {
+    nextQuestionTimeout = null;
+    if (activeRunId !== gameRunId) return;
+
+    currentIndex += 1;
+    if (currentIndex < questionOrder.length) {
+      displayQuestion();
+    } else {
+      displayFinalScore();
+    }
   }, FEEDBACK_DELAY);
 }
 
 function updateStreak() {
-  $('#streak-num').textContent = streak;
+  $('#streak-num').textContent = String(streak);
   $('#streak').classList.toggle('hot', streak >= 3);
 }
 
-function showFeedback(ok, timeout) {
-  const fb = $('#feedback');
-  fb.className = 'feedback';
-  fb.textContent = timeout ? '⏱ TIMEOUT' : (ok ? '✓ CORRECT' : '✗ FAUX');
-  fb.classList.add(ok ? 'correct' : 'wrong');
-  void fb.offsetWidth; // relance l'animation
-  fb.classList.add('show');
-  setTimeout(() => fb.classList.remove('show'), 800);
+function displayFeedback(isCorrect, timedOut) {
+  const feedback = $('#feedback');
+  feedback.className = 'feedback';
+
+  if (timedOut) {
+    feedback.textContent = '⏱ TIMEOUT';
+  } else {
+    feedback.textContent = isCorrect ? '✓ CORRECT' : '✗ FAUX';
+  }
+
+  feedback.classList.add(isCorrect ? 'correct' : 'wrong');
+  void feedback.offsetWidth;
+  feedback.classList.add('show');
+
+  if (feedbackTimeout !== null) clearTimeout(feedbackTimeout);
+  feedbackTimeout = window.setTimeout(() => {
+    feedback.classList.remove('show');
+    feedbackTimeout = null;
+  }, FEEDBACK_DELAY);
 }
 
-/* ---------- Score ---------- */
+/* ---------- Rapport final sur 10 ---------- */
 const RANKS = [
-  { max: 2,  rank: 'Stagiaire',            msg: "Le <strong>compilateur</strong> n'a pas encore tout dit. Retourne lire la doc." },
-  { max: 4,  rank: 'Développeur junior',   msg: "Pas encore ça. Les <strong>seniors</strong> vont bien plus vite." },
-  { max: 6,  rank: 'Développeur confirmé', msg: "Solide. Tu connais ton <strong>métier</strong>." },
-  { max: 8,  rank: 'Ingénieur senior',     msg: "Impressionnant. Tu fais partie de <strong>l'élite</strong>." },
-  { max: 9,  rank: 'Architecte',           msg: "Exceptionnel. Presque <strong>parfait</strong>." },
-  { max: 10, rank: 'Légende du kernel',    msg: "Score <strong>légendaire</strong>. Zéro bug. 🏆" }
+  {
+    max: 2,
+    rank: 'Stagiaire',
+    message: "Le <strong>compilateur</strong> n'a pas encore tout dit. Retourne lire la doc."
+  },
+  {
+    max: 4,
+    rank: 'Développeur junior',
+    message: "Pas encore ça. Les <strong>seniors</strong> vont bien plus vite."
+  },
+  {
+    max: 6,
+    rank: 'Développeur confirmé',
+    message: "Solide. Tu connais ton <strong>métier</strong>."
+  },
+  {
+    max: 8,
+    rank: 'Ingénieur senior',
+    message: "Impressionnant. Tu fais partie de <strong>l'élite</strong>."
+  },
+  {
+    max: 9,
+    rank: 'Architecte',
+    message: "Exceptionnel. Presque <strong>parfait</strong>."
+  },
+  {
+    max: 10,
+    rank: 'Légende du kernel',
+    message: "Score <strong>légendaire</strong>. Zéro bug. 🏆"
+  }
 ];
 
-function countUp(el, target) {
-  if (reduceMotion || target === 0) { el.textContent = target; return; }
-  el.textContent = 0;
-  const t0 = performance.now(), dur = 900;
-  const f = (now) => {
-    const p = Math.min(1, (now - t0) / dur);
-    el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
-    if (p < 1) requestAnimationFrame(f);
-  };
-  requestAnimationFrame(f);
+function animateScore(element, target) {
+  if (reduceMotion || target === 0) {
+    element.textContent = String(target);
+    return;
+  }
+
+  const startTime = performance.now();
+  const duration = 900;
+
+  function animate(now) {
+    const progress = Math.min(1, (now - startTime) / duration);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    element.textContent = String(Math.round(target * eased));
+
+    if (progress < 1) requestAnimationFrame(animate);
+  }
+
+  requestAnimationFrame(animate);
 }
 
-function showScore() {
+function displayFinalScore() {
   answered = true;
+
+  if (animationFrameId !== null) {
+    cancelAnimationFrame(animationFrameId);
+    animationFrameId = null;
+  }
+
   $('#progress-fill').style.width = '100%';
 
-  const r = RANKS.find((x) => score <= x.max);
-  $('#rank').textContent = r.rank;
+  const rank = RANKS.find((item) => score <= item.max) || RANKS[RANKS.length - 1];
+  $('#rank').textContent = rank.rank;
 
   const meter = $('#meter');
   meter.replaceChildren();
-  for (let i = 0; i < order.length; i++) {
+
+  for (let index = 0; index < questionOrder.length; index += 1) {
     const cell = document.createElement('i');
-    if (i < score) {
+
+    if (index < score) {
       cell.className = 'on';
-      cell.style.animationDelay = (0.5 + i * 0.07) + 's';
+      cell.style.animationDelay = `${0.5 + index * 0.07}s`;
     }
+
     meter.appendChild(cell);
   }
 
-  const prevBest = getBest();
-  let msg = r.msg;
-  if (prevBest === null || score > prevBest) {
-    setBest(score);
-    if (prevBest !== null) msg += ' <br>Nouveau <strong>record personnel</strong> !';
+  const previousBest = getBestScore();
+  let message = rank.message;
+
+  if (previousBest === null || score > previousBest) {
+    saveBestScore(score);
+    if (previousBest !== null) {
+      message += ' <br>Nouveau <strong>record personnel</strong> !';
+    }
   }
-  $('#score-message').innerHTML = msg; // contenu statique maîtrisé
-  renderBest();
+
+  $('#score-message').innerHTML = message;
+  renderBestScore();
 
   showScreen('score');
-  countUp($('#score-value'), score);
-  countUp($('#points-value'), score * POINTS_PER_Q);
+  animateScore($('#score-value'), score);
 }
 
+/* ---------- Retour à l'accueil ---------- */
 function goHome() {
-  runId++;                       // annule compte à rebours et timers en attente
-  clearTimeout(nextTimeout);
-  cancelAnimationFrame(rafId);
+  gameRunId += 1;
+  cancelPendingActions();
   answered = true;
   $('#countdown').classList.remove('on');
   showScreen('home');
 }
 
-/* ---------- Clavier ---------- */
-document.addEventListener('keydown', (e) => {
-  if (e.ctrlKey || e.metaKey || e.altKey) return;
-  const screen = currentScreen();
+/* ---------- Raccourcis clavier ---------- */
+document.addEventListener('keydown', (event) => {
+  const key = event.key.toLowerCase();
+  const commandKey = event.ctrlKey || event.metaKey;
 
-  if (screen === 'home' && e.key === 'Enter') {
-    e.preventDefault();
+  // Dissuasion limitée des raccourcis d'impression et d'enregistrement.
+  if (
+    (commandKey && ['p', 's'].includes(key)) ||
+    key === 'printscreen'
+  ) {
+    event.preventDefault();
+    event.stopPropagation();
+    return;
+  }
+
+  if (event.ctrlKey || event.metaKey || event.altKey) return;
+
+  const activeScreen = getCurrentScreen();
+
+  if (activeScreen === 'home' && event.key === 'Enter') {
+    event.preventDefault();
     startGame();
     return;
   }
-  if (screen === 'game' && !answered) {
-    const k = e.key.toLowerCase();
-    const map = { a: 0, b: 1, c: 2, d: 3, 1: 0, 2: 1, 3: 2, 4: 3 };
-    if (k in map) selectAnswer(map[k]);
+
+  if (activeScreen === 'game' && !answered) {
+    const answerMap = {
+      a: 0, b: 1, c: 2, d: 3,
+      '1': 0, '2': 1, '3': 2, '4': 3
+    };
+
+    if (Object.prototype.hasOwnProperty.call(answerMap, key)) {
+      chooseAnswer(answerMap[key]);
+    }
   }
 });
 
-/* ---------- Init ---------- */
-$('#start-btn').addEventListener('click', startGame);
-$('#home-btn').addEventListener('click', () => {
-  runId++;                        // annule tout ce qui est en attente
- window.location.href = '../hackathon/index.html#classement';
+/* ---------- Protection visuelle / dissuasion ---------- */
+/*
+  Limite certaines actions dans le navigateur. Une page web ne peut PAS
+  bloquer une capture faite par le système (Win+Shift+S, téléphone,
+  logiciel externe ou photo d'un écran). Ne pas présenter ceci comme
+  une protection absolue.
+*/
+const captureShield = document.createElement('div');
+captureShield.id = 'capture-shield';
+captureShield.setAttribute('aria-hidden', 'true');
+captureShield.textContent = 'CONTENU MASQUÉ';
+document.body.appendChild(captureShield);
+
+function hideContentTemporarily() {
+  document.documentElement.classList.add('temporarily-hidden');
+}
+function revealContent() {
+  document.documentElement.classList.remove('temporarily-hidden');
+}
+
+// Masque l'interface lorsque l'onglet perd le focus ou passe en arrière-plan.
+// Cela peut gêner le changement d'application : c'est volontaire et désactivable.
+window.addEventListener('blur', hideContentTemporarily);
+window.addEventListener('focus', revealContent);
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) hideContentTemporarily();
+  else revealContent();
 });
-renderBest();
-initFx();
-bootText();
+
+// Bloque les menus contextuels, le glisser-déposer et la sélection de texte.
+document.addEventListener('contextmenu', (event) => event.preventDefault());
+document.addEventListener('dragstart', (event) => event.preventDefault());
+document.addEventListener('selectstart', (event) => {
+  if (!event.target.closest('button, input, textarea')) event.preventDefault();
+});
+
+// Raccourcis navigateur les plus courants : impression, sauvegarde, affichage source.
+document.addEventListener('keydown', (event) => {
+  const key = event.key.toLowerCase();
+  const commandKey = event.ctrlKey || event.metaKey;
+  const blocked =
+    (commandKey && ['p', 's', 'u'].includes(key)) ||
+    key === 'printscreen' ||
+    (event.ctrlKey && event.shiftKey && ['i', 'j', 'c'].includes(key));
+
+  if (blocked) {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+  }
+}, true);
+
+// Empêche l'impression de la page (l'impression en PDF est aussi concernée).
+window.addEventListener('beforeprint', hideContentTemporarily);
+window.addEventListener('afterprint', revealContent);
+
+/* ---------- Initialisation ---------- */
+const startButton = $('#start-btn');
+if (startButton) startButton.addEventListener('click', startGame);
+
+const homeButton = $('#home-btn');
+if (homeButton) {
+  homeButton.addEventListener('click', () => {
+    goHome();
+    window.location.href = '../hackathon/index.html#classement';
+  });
+}
+
+renderBestScore();
+initBackgroundEffects();
+animateBootText();

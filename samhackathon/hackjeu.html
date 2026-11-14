@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
-<meta name="description" content="QCM ultime d'informatique : 10 questions, 3 secondes chacune.">
+<meta name="description" content="QCM ultime d'informatique : 10 questions, 7 secondes chacune.">
 <title>QCM  — Dev Edition</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,8 +33,8 @@
     <h1 class="title reveal" style="--d:.15s">QCM<span class="title-accent" data-text="ULTIME">EASY</span></h1>
     <p class="boot reveal" id="boot" aria-hidden="true" style="--d:.3s"></p>
     <p class="subtitle reveal" style="--d:.4s">
-      <strong>10 questions</strong> d'informatique chacune.<br>
-      <strong>+10 points</strong> par bonne réponse, pour un total de <strong>100</strong>.<br>
+      <strong>10 questions</strong> d'informatique.<br>
+      <strong>+1 point</strong> par bonne réponse, pour un total de <strong>10 points</strong>.<br>
       Pas de pause. Pas de retour en arrière.
     </p>
     <button id="start-btn" class="neon-btn reveal" style="--d:.55s">JOUER</button>
@@ -58,7 +58,7 @@
         <circle class="ring-bg" cx="40" cy="40" r="35"/>
         <circle class="ring" id="time-ring" cx="40" cy="40" r="35"/>
       </svg>
-      <span class="timer" id="timer">3.0</span>
+      <span class="timer" id="timer">7.0</span>
     </div>
   </div>
   <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
@@ -77,10 +77,6 @@
     <h2 class="score-title reveal" style="--d:.05s">RAPPORT FINAL</h2>
     <div class="score-display reveal" style="--d:.15s">
       <span id="score-value">0</span><span class="score-total">/10</span>
-    </div>
-    <div class="points reveal" id="points" style="--d:.2s">
-      <span class="points-label">POINTS CUMULÉS</span>
-      <span class="points-value"><b id="points-value">0</b><span class="points-total">/100</span></span>
     </div>
     <div class="meter reveal" id="meter" aria-hidden="true" style="--d:.25s"></div>
     <div class="rank reveal" id="rank" style="--d:.4s"></div>

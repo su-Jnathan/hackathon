@@ -1,9 +1,7 @@
 <?php
-// Configuration de connexion. Adapte uniquement les identifiants MySQL
-// à ton installation locale. Aucune structure de base de données n'est modifiée.
-
 declare(strict_types=1);
 
+// Configuration de la base de données : adapte ces valeurs à ton installation.
 if (session_status() !== PHP_SESSION_ACTIVE) {
     session_start();
 }
@@ -13,8 +11,8 @@ const DB_NAME = 'hackathon_uiya_l1';
 const DB_USER = 'root';
 const DB_PASS = '';
 
-// IMPORTANT : remplace 1 par l'id_jeu réel déjà présent dans la table `jeux`.
-// Cette constante ne crée et ne modifie aucune donnée de structure.
+// IMPORTANT : remplace 0 par le véritable id_jeu déjà présent dans la table `jeux`.
+// Ne mets pas un identifiant au hasard.
 const ID_JEU = 0;
 
 function getPDO(): PDO
@@ -30,6 +28,7 @@ function getPDO(): PDO
         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
         PDO::ATTR_EMULATE_PREPARES => false,
     ]);
+
     return $pdo;
 }
 
