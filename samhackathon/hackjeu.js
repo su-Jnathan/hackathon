@@ -104,7 +104,7 @@ const requiredElements = [
 
 const missingElements = requiredElements.filter((selector) => !$(selector));
 if (missingElements.length) {
-  console.error('Éléments HTML manquants :', missingElements.join(', '));
+  console.error('Éléments HTML manquants : - hackjeu.js:107', missingElements.join(', '));
 }
 
 let questionOrder = [];
@@ -117,6 +117,14 @@ let nextQuestionTimeout = null;
 let feedbackTimeout = null;
 let deadline = 0;
 let gameRunId = 0;
+
+/* ---------- Anti-abandon / une seule partie par étudiant ---------- */
+const API_START = 'commencer_partie.php';
+const API_SAVE = 'enregistrer_score.php';
+const LEAVE_ON_BLUR = true;   // true : perdre le focus de la fenêtre termine aussi la partie
+let partieActive = false;     // true entre le démarrage validé par le serveur et l'envoi du score
+let alreadyPlayed = false;
+let starting = false;
 
 /* ---------- Utilitaires ---------- */
 function showScreen(name) {
@@ -438,8 +446,114 @@ async function runCountdown(runId) {
   box.classList.remove('on');
 }
 
+/* ---------- Communication avec le serveur ---------- */
+function showHomeNotice(text) {
+  let notice = $('#home-notice');
+  if (!notice) {
+    notice = document.createElement('p');
+    notice.id = 'home-notice';
+    notice.className = 'hint';
+    notice.setAttribute('role', 'alert');
+    $('#start-btn').insertAdjacentElement('afterend', notice);
+  }
+  notice.textContent = text;
+}
+
+function lockGame(points) {
+  alreadyPlayed = true;
+  const button = $('#start-btn');
+  button.disabled = true;
+  button.textContent = 'DÉJÀ JOUÉ';
+  showHomeNotice(
+    Number.isInteger(points)
+      ? `Tu as déjà joué : ton score de ${points}/10 est enregistré.`
+      : 'Tu as déjà joué : une seule partie par étudiant.'
+  );
+}
+
+async function checkAlreadyPlayed() {
+  try {
+    const response = await fetch(API_START, { credentials: 'same-origin', cache: 'no-store' });
+    const data = await response.json();
+    if (data.deja_joue) lockGame(data.points);
+    else if (response.status === 401) showHomeNotice(data.message || 'Connecte-toi avant de jouer.');
+  } catch (error) {
+    // Le serveur sera de toute façon revérifié au clic sur JOUER.
+  }
+}
+
+// Le serveur crée tout de suite la ligne de score (0 point) : la tentative est
+// consommée dès le début, même si la page est fermée brutalement ou rechargée.
+async function registerStart() {
+  try {
+    const response = await fetch(API_START, {
+      method: 'POST',
+      credentials: 'same-origin',
+      cache: 'no-store'
+    });
+    const data = await response.json().catch(() => ({}));
+
+    if (response.ok && data.success) {
+      partieActive = true;
+      return true;
+    }
+    if (response.status === 409) {
+      lockGame(data.points);
+      return false;
+    }
+    showHomeNotice(data.message || 'Impossible de démarrer la partie.');
+  } catch (error) {
+    showHomeNotice('Connexion au serveur impossible. Réessaie.');
+  }
+  return false;
+}
+
+// Envoie le score UNE seule fois (fin normale ou sortie de la page).
+function sendScore() {
+  if (!partieActive) return;
+  partieActive = false;
+  alreadyPlayed = true;
+
+  const payload = JSON.stringify({ points_obtenus: score });
+  let queued = false;
+
+  try {
+    if (navigator.sendBeacon) {
+      queued = navigator.sendBeacon(API_SAVE, new Blob([payload], { type: 'application/json' }));
+    }
+  } catch (error) {
+    queued = false;
+  }
+
+  if (!queued) {
+    fetch(API_SAVE, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: payload,
+      keepalive: true,
+      credentials: 'same-origin'
+    }).catch(() => {});
+  }
+}
+
+// L'étudiant a quitté l'onglet / la fenêtre : partie terminée, score actuel enregistré.
+function leaveGame() {
+  if (!partieActive) return;
+  gameRunId += 1;
+  cancelPendingActions();
+  answered = true;
+  $('#countdown').classList.remove('on');
+  displayFinalScore(true);
+}
+
 /* ---------- Démarrer une partie ---------- */
 async function startGame() {
+  if (alreadyPlayed || starting || partieActive) return;
+  starting = true;
+  const allowed = await registerStart();
+  starting = false;
+  if (!allowed) return;
+
   const runId = ++gameRunId;
   cancelPendingActions();
 
@@ -467,7 +581,7 @@ async function startGame() {
   $('#timer-wrap').classList.remove('warning');
 
   if (!screens.game || !$('#progress-fill') || !$('#timer') || !$('#time-ring') || !$('#timer-wrap')) {
-    console.error('Impossible de démarrer : la structure HTML du jeu est incomplète.');
+    console.error('Impossible de démarrer : la structure HTML du jeu est incomplète. - hackjeu.js:584');
     return;
   }
 
@@ -703,8 +817,9 @@ function animateScore(element, target) {
   requestAnimationFrame(animate);
 }
 
-function displayFinalScore() {
+function displayFinalScore(leftEarly = false) {
   answered = true;
+  sendScore();
 
   if (animationFrameId !== null) {
     cancelAnimationFrame(animationFrameId);
@@ -731,7 +846,9 @@ function displayFinalScore() {
   }
 
   const previousBest = getBestScore();
-  let message = rank.message;
+  let message = leftEarly
+    ? `Tu as quitté la page : la partie est terminée.<br>Score enregistré : <strong>${score}/10</strong>.`
+    : rank.message;
 
   if (previousBest === null || score > previousBest) {
     saveBestScore(score);
@@ -815,11 +932,30 @@ function revealContent() {
 
 // Masque l'interface lorsque l'onglet perd le focus ou passe en arrière-plan.
 // Cela peut gêner le changement d'application : c'est volontaire et désactivable.
-window.addEventListener('blur', hideContentTemporarily);
+window.addEventListener('blur', () => {
+  hideContentTemporarily();
+  if (LEAVE_ON_BLUR) leaveGame();
+});
 window.addEventListener('focus', revealContent);
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden) hideContentTemporarily();
-  else revealContent();
+  if (document.hidden) {
+    hideContentTemporarily();
+    leaveGame();
+  } else {
+    revealContent();
+  }
+});
+// Fermeture, rechargement, navigation : le score part avant que la page disparaisse.
+window.addEventListener('pagehide', leaveGame);
+
+// Touche Impr. écran : le navigateur ne peut pas l'empêcher, mais on termine la
+// partie, on masque la page et on remplace le presse-papiers.
+document.addEventListener('keyup', (event) => {
+  if (event.key !== 'PrintScreen') return;
+  try { navigator.clipboard.writeText('Capture désactivée'); } catch (error) {}
+  hideContentTemporarily();
+  leaveGame();
+  window.setTimeout(revealContent, 1500);
 });
 
 // Bloque les menus contextuels, le glisser-déposer et la sélection de texte.
@@ -861,5 +997,6 @@ if (homeButton) {
 }
 
 renderBestScore();
+checkAlreadyPlayed();
 initBackgroundEffects();
 animateBootText();
