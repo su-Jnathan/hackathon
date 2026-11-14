@@ -488,7 +488,7 @@ document.addEventListener('keydown', (e) => {
 $('#start-btn').addEventListener('click', startGame);
 $('#home-btn').addEventListener('click', () => {
   runId++;                        // annule tout ce qui est en attente
-  window.location.href = '../hackathon/index.html';
+ window.location.href = '../hackathon/index.html#classement';
 });
 renderBest();
 initFx();
