@@ -487,6 +487,11 @@ main, .footer { position: relative; }
 .game h3 { font-weight: 600; font-size: 1.6675rem; line-height: 1.2; color: var(--text); }
 .game p { margin-top: 10px; color: var(--muted); font-size: 1.2219rem; }
 .game .game__time { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 1.125rem; font-weight: 500; color: var(--text); }
+.game__cta {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 14px;
+  font-size: 0.975rem; font-weight: 600; color: var(--accent); transition: color 0.3s ease, gap 0.3s ease;
+}
+.game__cta:hover { color: var(--accent-hover); gap: 12px; }
 
 /* ---------- Classement ---------- */
 .board { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
