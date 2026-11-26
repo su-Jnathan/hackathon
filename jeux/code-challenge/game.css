@@ -1,0 +1,54 @@
+/* Styles propres au jeu : s'appuie sur les variables de style.css (non modifié). */
+body.cc { min-height: 100vh; font-size: 17px; background: radial-gradient(80% 50% at 50% 0, rgb(var(--accent-rgb) / .18), transparent 70%), var(--bg); }
+.cc-screen { display: none; flex-direction: column; justify-content: center; gap: 20px; max-width: 860px; min-height: 100vh; margin: 0 auto; padding: 48px 20px; }
+.cc-screen.is-on { display: flex; }
+.cc-title { font-family: var(--display); font-size: clamp(32px, 6vw, 56px); line-height: 1.1; color: var(--title); }
+.cc-muted { color: var(--muted); }
+.cc-rules { display: grid; gap: 8px; padding-left: 20px; list-style: disc; color: var(--text); font-size: 16px; line-height: 1.5; }
+.cc-rules code, .cc-consigne code { font-family: Consolas, monospace; color: var(--accent-hover); }
+.cc-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.cc-btn { font: 600 16px var(--sans); color: var(--ink); background: var(--accent); border: 0; border-radius: 999px; padding: 14px 28px; cursor: pointer; transition: background .2s, transform .2s; }
+.cc-btn:hover { background: var(--accent-hover); transform: translateY(-2px); }
+.cc-btn.ghost { color: var(--text); background: transparent; border: 1px solid var(--line-strong); }
+.cc-nom { font: inherit; color: var(--text); background: transparent; border: 0; border-bottom: 1px solid var(--line-strong); margin-left: 10px; padding: 4px; outline: none; }
+.cc-son { position: fixed; top: 16px; right: 16px; z-index: 20; font: 500 14px var(--sans); color: var(--text); background: rgb(0 0 0 / .4); border: 1px solid var(--line-strong); border-radius: 999px; padding: 8px 16px; cursor: pointer; }
+.cc-ring { width: 96px; height: 96px; border-radius: 50%; border: 3px solid var(--accent); border-top-color: transparent; box-shadow: 0 0 40px rgb(var(--accent-rgb) / .45); animation: cc-spin 3s linear infinite; }
+.cc-big { font-family: var(--display); font-size: clamp(120px, 30vw, 260px); text-align: center; color: var(--accent); text-shadow: 0 0 60px rgb(var(--accent-rgb) / .6); }
+.cc-top { display: flex; align-items: center; justify-content: space-between; }
+.cc-timer { position: relative; width: 96px; height: 96px; }
+.cc-timer svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.cc-timer circle { fill: none; stroke-width: 8; }
+.cc-timer .bg { stroke: var(--line); }
+.cc-timer .fg { stroke: var(--accent); stroke-linecap: round; stroke-dasharray: 339.3; transition: stroke .3s; }
+.cc-timer b { position: absolute; inset: 0; display: grid; place-items: center; font: 700 32px var(--sans); }
+.cc-timer.urgent .fg { stroke: #ff3b30; }
+.cc-timer.urgent b { color: #ff3b30; animation: cc-pulse .5s ease-in-out infinite; }
+.cc-consigne { font-size: 18px; color: var(--title); }
+.cc-ed { counter-reset: l; padding: 18px 0; overflow-x: auto; background: #0a0807; border: 1px solid var(--line-strong); border-radius: 10px; font: 16px/1.9 Consolas, "Courier New", monospace; }
+.cc-ed .ln { counter-increment: l; white-space: pre; padding-right: 20px; }
+.cc-ed .ln::before { content: counter(l); display: inline-block; width: 44px; margin-right: 16px; text-align: right; color: var(--faint); }
+.cc-ed i { font-style: normal; }
+.cc-ed .kw { color: var(--accent); font-weight: 700; }
+.cc-ed .st { color: #8fc7a0; }
+.cc-ed .nu { color: #e9b872; }
+.cc-ed input { width: 7ch; padding: 0 4px; font: inherit; text-align: center; color: var(--accent-hover); background: rgb(var(--accent-rgb) / .14); border: 0; border-bottom: 2px solid var(--accent); border-radius: 4px 4px 0 0; outline: none; }
+.cc-ed input:focus { background: rgb(var(--accent-rgb) / .32); }
+.cc-fb { display: flex; align-items: center; gap: 12px; min-height: 56px; color: var(--muted); }
+.cc-fb img, .cc-liste img { width: 56px; height: auto; border-radius: 8px; }
+.cc-liste { display: grid; gap: 6px; list-style: none; font-size: 15px; }
+.cc-liste li { display: flex; align-items: center; gap: 12px; }
+.cc-liste img { width: 32px; }
+.cc-alerte { position: fixed; inset: 0; z-index: 50; display: none; place-items: center; padding: 24px; text-align: center; background: rgb(0 0 0 / .88); }
+.cc-alerte.on { display: grid; }
+.cc-alerte > div { display: grid; gap: 16px; max-width: 480px; padding: 32px; background: var(--bg-top); border: 1px solid var(--accent); border-radius: 14px; }
+.cc-alerte h2 { font-family: var(--display); color: var(--accent); }
+@keyframes cc-spin { to { transform: rotate(360deg); } }
+@keyframes cc-pulse { 50% { transform: scale(1.18); } }
+@media (prefers-reduced-motion: reduce) { .cc-ring, .cc-timer.urgent b { animation: none; } }
+.cc-phenix { width: 120px; height: auto; mix-blend-mode: screen; filter: sepia(1) saturate(3.5) hue-rotate(-12deg) drop-shadow(0 0 24px rgb(var(--accent-rgb) / .55)); }
+.cc-fond { position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; }
+.cc-screen { position: relative; z-index: 1; }
+
+/* Un lien peut porter le style d'un bouton (retour, classement). */
+a.cc-btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+.cc-muted a { color: var(--accent); }

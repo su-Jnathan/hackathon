@@ -1,0 +1,297 @@
+# Hackathon UIYA — Plateforme de compétition
+
+Plateforme web de la compétition de mini-jeux du **Hackathon UIYA, Licence 1**.
+Chaque étudiant crée un compte, joue aux quatre épreuves (une seule tentative par jeu)
+et marque des points. Les points s'additionnent dans un classement général : les
+**10 premiers** sont qualifiés pour la finale.
+
+Site vitrine, comptes étudiants, épreuves et classement vivent dans un seul projet,
+sur une seule base de données.
+
+---
+
+## Installation (WAMP / MAMP / XAMPP)
+
+1. **Placer le projet** dans le dossier web, par exemple `C:\wamp\www\hackathon`.
+
+2. **Importer la base** — un seul fichier à exécuter :
+
+   ```bash
+   mysql -u root < db/schema.sql
+   ```
+
+   ou, dans phpMyAdmin : onglet **Importer** → `db/schema.sql`.
+
+   Le script crée la base `hackathon_uiya_l1`, les tables, les vues, les quatre jeux
+   et les 25 questions. Il est **idempotent et non destructif** : on peut le rejouer
+   sans perdre une seule ligne.
+
+3. **Vérifier les identifiants MySQL** dans [`includes/db.php`](includes/db.php)
+   (par défaut `root`, sans mot de passe). C'est le **seul** fichier à adapter :
+   tout le projet passe par lui.
+
+4. **Ouvrir** `http://localhost/hackathon/`.
+
+> Besoin de PHP 8.0 ou plus, avec l'extension `pdo_mysql`.
+
+---
+
+## Structure
+
+```
+hackathon/
+├─ index.php              Site vitrine (programme, défis, jeux, top 5 en direct)
+├─ inscription.php        Création d'un compte étudiant
+├─ connexion.php          Ouverture de session
+├─ deconnexion.php
+├─ dashboard.php          ★ Tableau de bord du joueur, page d'arrivée après connexion
+├─ classement-direct.php  ★ Classement en direct (scores de tous les joueurs)
+├─ profil.php             ★ Pseudo, filière et photo de profil
+├─ parametres.php         ★ Mot de passe et informations du compte
+├─ jeux.php               Liste des épreuves + état de participation
+├─ classement.php         Classement général (consultable sans compte)
+│
+├─ includes/              Socle commun
+│  ├─ app.php             ★ Gabarit de l'espace joueur (barre latérale commune)
+│  ├─ illustrations.php   ★ Fiches des jeux + illustrations SVG
+│  ├─ db.php              Connexion PDO unique + libellés des jeux
+│  ├─ auth.php            Session, comptes, présence, jeton anti-CSRF
+│  ├─ classement.php      Données et rendu du classement (source unique)
+│  ├─ avatar.php          Réception et ré-encodage des photos de profil
+│  └─ layout.php          En-tête et pied de page des pages PHP
+│
+├─ api/
+│  ├─ enregistrer_score.php   Enregistrement de score commun (session + barème)
+│  └─ classement.php          Classement au format JSON (temps réel)
+│
+├─ db/
+│  ├─ schema.sql          Script d'installation UNIQUE
+│  ├─ demo.sql            Jeu de données de démonstration (13 joueurs)
+│  └─ MODELE.md           Modèle de données et requêtes utiles
+│
+├─ css/  js/              Habillage et scripts (dont tableau.css / tableau.js)
+├─ assets/               Images du site et dossier avatars/ (photos envoyées)
+│
+└─ jeux/
+   ├─ vrai-ou-faux/       Quiz 15 questions · API serveur dédiée
+   ├─ code-challenge/     Pseudocode à trous · API serveur dédiée
+   ├─ qcm-ultime/         QCM 10 questions × 7 s
+   └─ chasseur-bugs-c/    Erreurs de compilation en C
+```
+
+---
+
+## Le parcours du joueur
+
+```
+index.php ──┬─ « Inscription » ─→ inscription.php ─┐
+            └─ « Connexion »   ─→ connexion.php   ─┴─→ dashboard.php
+                                                          │
+          barre latérale du dashboard ────────────────────┤
+                                                          ├─→ jeux.php             (les 4 épreuves)
+                                                          ├─→ classement-direct.php (scores en direct)
+                                                          ├─→ profil.php           (pseudo, photo)
+                                                          ├─→ parametres.php       (mot de passe)
+                                                          └─→ deconnexion.php
+```
+
+Un visiteur qui n'est pas connecté et qui ouvre une page de jeu, le dashboard ou
+les paramètres est renvoyé vers `connexion.php`, puis ramené automatiquement là où
+il voulait aller.
+
+**Quitter une épreuve ramène au dashboard**, jamais au site vitrine : les quatre
+jeux renvoient vers `dashboard.php`, `jeux.php` ou `classement-direct.php` — le
+joueur ne sort pas de son espace en cours de compétition.
+
+## L'espace joueur : une seule barre latérale
+
+Une fois connecté, le joueur reste dans la même interface : la **barre latérale
+« UIYA PLAY » est identique sur les cinq pages** (dashboard, jeux, classement,
+profil, paramètres), avec l'entrée courante mise en évidence et la carte du
+joueur en bas.
+
+Le menu liste **Jeux, Classement et Profil**, puis Paramètres, Aide et
+Déconnexion. Le tableau de bord n'y figure pas : c'est la page d'arrivée après
+connexion, et **le logo « UIYA PLAY » y ramène** depuis n'importe quelle page.
+
+Elle est définie une seule fois, dans [`includes/app.php`](includes/app.php) :
+
+```php
+require __DIR__ . '/includes/app.php';
+$etudiant = auth_exiger();
+
+app_entete('Mes jeux', 'jeux');   // <head>, barre latérale, colonne centrale
+app_titre('Les', 'épreuves', 'Sous-titre de la page.');
+// … contenu …
+app_fin_centre();
+app_pied();                       // scripts et fermeture
+```
+
+Le second argument de `app_entete()` est la clé du menu à surligner
+(`dashboard`, `jeux`, `classement`, `profil`, `parametres`). Ajouter une page à
+l'espace joueur se résume à ces quatre appels : la navigation suit toute seule.
+
+L'habillage vient de [`css/dashboard.css`](css/dashboard.css) (grille, barre
+latérale, cartes) et de [`css/app-pages.css`](css/app-pages.css) (titres,
+panneaux, formulaires des pages intérieures).
+
+> **Feuilles de style et cache.** Tous les `<link>` et `<script>` internes
+> passent par `asset()` ([`includes/db.php`](includes/db.php)), qui ajoute la
+> date de modification du fichier à son adresse : `css/dashboard.css?v=1795…`.
+> Le navigateur recharge donc automatiquement un fichier modifié, sans avoir à
+> vider le cache. Les pages de l'espace joueur renvoient en plus un en-tête
+> `Cache-Control: no-cache`, car elles affichent des données de session. Les pages publiques — accueil,
+connexion, inscription, classement public — gardent le gabarit historique
+[`includes/layout.php`](includes/layout.php) et la charte DevSquad.
+
+## Le tableau de bord du joueur
+
+Après connexion, le joueur arrive sur **`dashboard.php`** : l'interface « UIYA PLAY »,
+noire et orange — barre de navigation à gauche, bannière et jeux au centre.
+
+Tout y vient de la base :
+
+- la **bannière** fait défiler les quatre épreuves (changement toutes les 5 secondes,
+  clic sur les indicateurs ou flèches du clavier). Une épreuve déjà jouée affiche le
+  score obtenu à la place du bouton « Jouer maintenant » ;
+- les **cartes** reprennent les jeux de la table `jeux`, avec leur catégorie, leur
+  difficulté et l'état « Jouer » ou « Joué · 7/10 » pour le joueur connecté ;
+- la **barre du haut** rappelle le rang et le total du joueur ; la recherche filtre
+  les cartes.
+
+Qui est en ligne et les derniers scores se consultent sur la page **Classement**.
+
+Les illustrations des jeux sont des SVG dessinés à la main, rassemblés dans
+[`includes/illustrations.php`](includes/illustrations.php) : aucune image à héberger.
+Habillage dans [`css/dashboard.css`](css/dashboard.css), carrousel et recherche dans
+[`js/dashboard.js`](js/dashboard.js).
+
+## Le classement en direct
+
+**`classement-direct.php`** affiche le classement
+façon scoreboard esport, une ligne par joueur, une colonne par épreuve, le total
+à droite, et un trait rouge à la limite du top 10.
+
+- **Temps réel.** La page se met à jour toute seule, sans rechargement : elle
+  interroge `api/classement.php` toutes les 5 secondes. Le rafraîchissement se
+  met en pause quand l'onglet passe en arrière-plan et reprend au retour ; si le
+  serveur ne répond plus, le rythme ralentit et la pastille verte passe au rouge.
+- **Un seul gabarit.** Les lignes sont rendues par le serveur
+  (`classement_lignes_html()` dans `includes/classement.php`) : la page et l'API
+  renvoient exactement le même HTML, il n'y a donc rien à maintenir en double.
+- **Qui est en ligne.** Chaque requête d'un joueur met à jour
+  `etudiants.derniere_activite`. Au-delà de **5 minutes** sans activité, il n'est
+  plus compté comme connecté. Le filtre « En ligne / Tous » bascule entre les deux
+  listes sans nouvel appel réseau.
+- **Repères visuels.** Or, argent et bronze sur les trois premiers rangs, ligne
+  orange pour le joueur connecté, lignes rouges sous la barre de qualification,
+  point vert pour les joueurs connectés.
+
+Réglages : l'intervalle est l'attribut `data-intervalle` de `classement-direct.php`,
+le délai de présence la constante `AUTH_PRESENCE_MINUTES` (`includes/auth.php`),
+et le nombre de qualifiés `CLASSEMENT_FINALISTES` (`includes/classement.php`).
+
+## Le profil du joueur
+
+Sur **`profil.php`**, chaque joueur choisit son **pseudo** (3 à 20 caractères,
+unique) et sa **photo de profil**. Le pseudo remplace « prénoms nom » partout :
+tableau de bord, classement, accueil. Sans photo, ses initiales s'affichent sur
+un fond coloré tiré de son identifiant.
+
+Les photos sont **décodées puis ré-encodées par GD** en JPEG 256 × 256 recadré au
+carré : le fichier servi est donc forcément une image, et rien de ce qu'envoie le
+navigateur (nom, extension, type déclaré) n'est repris. Limite : 2 Mo, formats
+JPEG, PNG ou WebP. Les fichiers arrivent dans `assets/avatars/` sous un nom tiré
+au sort, et l'ancienne photo est supprimée à chaque remplacement.
+
+> L'extension PHP **GD** est nécessaire pour les photos. Sans elle, tout le reste
+> fonctionne et l'envoi affiche un message clair.
+
+## Données de démonstration
+
+Pour présenter le tableau de bord sans attendre de vrais candidats :
+
+```bash
+mysql -u root hackathon_uiya_l1 < db/demo.sql
+```
+
+13 joueurs fictifs avec leurs scores, dont 7 marqués « en ligne ». Mot de passe
+commun : `demo12345` (exemple : `awa.demo@uiya.test`). Le script est rejouable.
+
+**Avant la vraie compétition**, tout effacer :
+
+```sql
+DELETE FROM etudiants WHERE email LIKE '%.demo@uiya.test';
+```
+
+## Les quatre épreuves
+
+| Épreuve | Principe | Barème | Conception |
+|---|---|---|---|
+| **Vrai ou Faux** | 15 affirmations, 10 s chacune, chrono et correction côté serveur | 10 pts | Othniel |
+| **Code Challenge** | 10 algorithmes à trous en pseudocode, 30 s par question, sorties de page surveillées | 10 pts | Paul |
+| **QCM Ultime** | 10 questions, 7 s chacune, sans retour en arrière | 10 pts | Samir |
+| **Chasseur de bugs C** | Trouver l'erreur de compilation dans 10 bouts de code C, 3 vies | 10 pts | Jean Lahoban |
+
+Les épreuves ne sont pas écrites en dur dans les pages : elles viennent de la table
+`jeux` (nom, description, barème, dossier). Ajouter une épreuve = ajouter une ligne.
+
+---
+
+## Règles appliquées par le code
+
+- **Une seule tentative par jeu.** Garantie à trois niveaux : contrainte
+  `uq_etudiant_jeu` sur `scores_jeux`, déclencheur `trg_scores_tentatives`
+  (colonne `jeux.tentatives_max`), et vérification dans chaque jeu avant de lancer
+  une partie.
+- **Le candidat vient toujours de la session.** Aucun jeu n'envoie d'`id_etudiant`
+  depuis le navigateur : impossible de marquer des points au nom d'un autre.
+- **Les bonnes réponses ne quittent jamais le serveur** avant la validation :
+  le HTML et le JavaScript ne les contiennent pas.
+- **Les chronos sont mesurés côté serveur**, avec une tolérance réseau.
+- **Mots de passe hachés** (`password_hash`), requêtes préparées, jeton anti-CSRF
+  sur les formulaires, sorties échappées.
+
+---
+
+## À régler avant le jour J
+
+| Réglage | Fichier | Valeur actuelle |
+|---|---|---|
+| Date du compte à rebours | [`js/main.js`](js/main.js) (`EVENT_DATE`) | 21 novembre 2026, 09:30 |
+| Fenêtre d'ouverture de Code Challenge | table `cc_config` (voir `db/schema.sql`) | 01/11/2026 → 31/12/2026 (large, pour les tests) |
+| Nombre de qualifiés pour la finale | [`includes/classement.php`](includes/classement.php) (`CLASSEMENT_FINALISTES`) | 10 |
+| Rythme du temps réel | [`classement-direct.php`](classement-direct.php) (`data-intervalle`) | 5 000 ms |
+| Délai avant « hors ligne » | [`includes/auth.php`](includes/auth.php) (`AUTH_PRESENCE_MINUTES`) | 5 minutes |
+| Identifiants MySQL | [`includes/db.php`](includes/db.php) | `root`, sans mot de passe |
+| Joueurs de démonstration | base de données | 13 comptes `*.demo@uiya.test` **à supprimer** |
+
+Pour resserrer la fenêtre de Code Challenge :
+
+```sql
+UPDATE cc_config SET ouverture = '2026-11-21 09:30:00', fermeture = '2026-11-21 10:30:00' WHERE id = 1;
+```
+
+> Les heures de la base sont en **UTC**, soit l'heure de la Côte d'Ivoire.
+
+---
+
+## Dépannage
+
+| Symptôme | Cause probable |
+|---|---|
+| « La base de données n'est pas accessible » | MySQL arrêté, ou identifiants à corriger dans `includes/db.php` |
+| « Jeu introuvable dans la table jeux » | `db/schema.sql` pas encore importé |
+| Un jeu renvoie sans cesse à la connexion | Cookies de session bloqués par le navigateur |
+| « L'épreuve n'est pas encore ouverte » | Fenêtre `cc_config` fermée (Code Challenge) |
+
+---
+
+## Équipe
+
+Projet collectif des étudiants de Licence 1 — Université Internationale de Yamoussoukro,
+édition 2026. Site et quiz : Othniel · Code Challenge : Paul · QCM Ultime : Samir ·
+Chasseur de bugs : Jean Lahoban.
+
+
+le dashboard n'est apas une page 

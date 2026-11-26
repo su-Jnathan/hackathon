@@ -1,0 +1,50 @@
+<?php
+/**
+ * api/classement.php — classement complet au format JSON.
+ *
+ * Appelé en boucle par le tableau de bord pour se mettre à jour en direct,
+ * sans recharger la page. Lecture seule : aucune écriture, aucun paramètre.
+ *
+ *   GET api/classement.php → { ok, jeux[], joueurs[], stats{}, horodatage }
+ */
+
+declare(strict_types=1);
+
+require __DIR__ . '/../includes/classement.php';
+
+header('Content-Type: application/json; charset=utf-8');
+header('Cache-Control: no-store, max-age=0');
+header('X-Content-Type-Options: nosniff');
+
+if (strtoupper((string) ($_SERVER['REQUEST_METHOD'] ?? '')) !== 'GET') {
+    header('Allow: GET');
+    http_response_code(405);
+    echo json_encode(['ok' => false, 'message' => 'Méthode non autorisée.']);
+    exit;
+}
+
+try {
+    // auth_etudiant() rafraîchit aussi la présence : tant que le tableau de
+    // bord est ouvert, le joueur reste « en ligne ».
+    $moi = auth_id();
+
+    $donnees = classement_donnees($moi);
+    $donnees['ok'] = true;
+    $donnees['moi'] = $moi;
+
+    // Lignes déjà rendues par le serveur : le navigateur n'a qu'à remplacer
+    // le <tbody>. Un seul gabarit, donc aucun risque de divergence.
+    $donnees['html'] = [
+        'tous' => classement_lignes_html($donnees, 'tous'),
+        'en_ligne' => classement_lignes_html($donnees, 'en_ligne'),
+    ];
+
+    echo json_encode($donnees, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+} catch (PDOException $e) {
+    error_log('[api/classement] ' . $e->getMessage());
+    http_response_code(503);
+    echo json_encode([
+        'ok' => false,
+        'message' => 'Classement indisponible : la base de données ne répond pas.',
+    ], JSON_UNESCAPED_UNICODE);
+}
