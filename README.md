@@ -28,7 +28,7 @@ sur une seule base de données.
 
 3. **Vérifier les identifiants MySQL** dans [`includes/db.php`](includes/db.php)
    (par défaut `root`, sans mot de passe). Pour un compte dédié, copier
-   `includes/config.local.exemple.php` en `includes/config.local.php` (voir `db/utilisateur.sql`) :
+   `includes/config.local.exemple.php` en `includes/config.local.php` (voir la section 8 de `db/schema.sql`) :
    tout le projet passe par lui.
 
 4. **Ouvrir** `http://localhost/hackathon/`.
@@ -45,6 +45,9 @@ hackathon/
 ├─ inscription.php        Création d'un compte étudiant
 ├─ connexion.php          Ouverture de session
 ├─ deconnexion.php
+├─ mot-de-passe-oublie.php  Demande de réinitialisation (transmise à l'admin)
+├─ reinitialisation.php     Nouveau mot de passe, avec un lien à usage unique
+├─ admin-demandes.php       Demandes à approuver ou refuser (administrateurs)
 ├─ dashboard.php          ★ Tableau de bord du joueur, page d'arrivée après connexion
 ├─ classement-direct.php  ★ Classement en direct (scores de tous les joueurs)
 ├─ profil.php             ★ Pseudo, filière et photo de profil
@@ -58,6 +61,7 @@ hackathon/
 │  ├─ db.php              Connexion PDO unique + libellés des jeux
 │  ├─ auth.php            Session, comptes, présence, jeton anti-CSRF
 │  ├─ classement.php      Données et rendu du classement (source unique)
+│  ├─ demandes.php        Demandes « mot de passe oublié » et liens
 │  ├─ avatar.php          Réception et ré-encodage des photos de profil
 │  └─ layout.php          En-tête et pied de page des pages PHP
 │
@@ -293,7 +297,26 @@ Projet collectif des étudiants de Licence 1 — Université Internationale de Y
 Chasseur de bugs : Jean Lahoban.
 
 
-le dashboard n'est apas une page 
+le dashboard n'est apas une page
+
+## Mot de passe oublié
+
+1. Le joueur clique sur « J'ai oublié mon mot de passe » et donne son e-mail ou son pseudo.
+2. L'administrateur voit un badge dans le menu. Il vérifie l'identité de la personne, puis approuve ou refuse.
+3. S'il approuve, un lien s'affiche **une seule fois** : il le transmet au joueur (usage unique, 30 minutes).
+4. Le joueur choisit son nouveau mot de passe ; ses autres sessions se ferment.
+
+Base déjà installée : rejouer `db/schema.sql` (aucune donnée n'est supprimée).
+Si l'administrateur ouvre le site par `localhost`, renseigner `url` dans `includes/config.local.php`.
+Un administrateur ne peut pas approuver sa propre demande : prévoir au moins deux comptes administrateurs.
+
+| Réglage | Fichier |
+|---|---|
+| `PASSWORD_MIN_LENGTH` (8), `PASSWORD_MOTIF` (lettre, chiffre, caractère spécial) | `includes/securite.php` |
+| `LIEN_MINUTES` (30), `DEMANDES_MAX_PAR_IP` (10 par heure) | `includes/demandes.php` |
+
+Tests (base jetable, sans toucher aux données) : `php tests/mot_de_passe.php`.
+
 ## Sécurité
 
 - `includes/securite.php` : en-têtes HTTP, origine des requêtes, limitation des essais, règles de mot de passe.

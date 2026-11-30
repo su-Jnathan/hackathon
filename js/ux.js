@@ -48,11 +48,23 @@ window.Ux = (() => {
     const v = champ.validity;
     const jumeau = champ.dataset.uxEgal ? document.getElementById(champ.dataset.uxEgal) : null;
 
+    if (champ.type === 'file') {
+      const fichier = champ.files[0];
+      if (!fichier) return '';
+      if (champ.accept && !champ.accept.split(',').includes(fichier.type)) return 'Format de fichier non accepté.';
+      if (champ.dataset.uxPoids && fichier.size > Number(champ.dataset.uxPoids)) return 'Ce fichier est trop lourd.';
+      return '';
+    }
+
     if (champ.required && champ.value.trim() === '') return 'Ce champ est obligatoire.';
     if (v.typeMismatch) return 'Cette adresse e-mail n’est pas valide.';
     // validity.tooShort ignore les valeurs posées par script : on compte nous-mêmes.
-    if (champ.minLength > 0 && champ.value !== '' && champ.value.length < champ.minLength) {
+    if (champ.minLength > 0 && champ.value !== '' && [...champ.value].length < champ.minLength) {
       return `${champ.minLength} caractères minimum.`;
+    }
+    // Espaces autour ignorés, comme le fait PHP.
+    if (champ.dataset.uxMotif && champ.value.trim() !== '' && !new RegExp(`^(?:${champ.pattern})$`, 'u').test(champ.value.trim())) {
+      return champ.dataset.uxMotif;
     }
     if (jumeau && champ.value !== jumeau.value) return 'Les deux mots de passe ne sont pas identiques.';
     return '';
@@ -76,7 +88,7 @@ window.Ux = (() => {
   }
 
   document.querySelectorAll('form[data-ux-form]').forEach((formulaire) => {
-    const champs = [...formulaire.querySelectorAll('input:not([type=hidden]):not([type=file]):not([type=checkbox])')];
+    const champs = [...formulaire.querySelectorAll('input:not([type=hidden]):not([type=checkbox])')];
 
     champs.forEach((champ) => {
       champ.addEventListener('blur', () => { if (champ.value !== '' || champ.hasAttribute('aria-invalid')) verifier(champ); });

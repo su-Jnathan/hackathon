@@ -282,6 +282,24 @@ svg {
   background: rgba(255, 77, 77, 0.08);
 }
 
+/* Nombre de demandes en attente (administrateurs) */
+.menu__badge {
+  margin-left: auto;
+  min-width: 18px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--rouge);
+  color: #170a02;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 16px;
+  text-align: center;
+}
+
+.menu__badge[hidden] {
+  display: none;
+}
+
 /* Carte du joueur connecté */
 .joueur {
   display: flex;
@@ -949,6 +967,12 @@ svg {
     height: 46px;
     margin-inline: auto;
     padding: 0;
+  }
+
+  .menu__badge {
+    position: absolute;
+    top: 3px;
+    right: 2px;
   }
 
   .menu__lien.is-actif::before {

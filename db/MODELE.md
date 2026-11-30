@@ -50,6 +50,8 @@ mysql -u root < db/schema.sql
   Quand le pseudo est vide, les vues affichent « prénoms nom ».
 - `etudiants.derniere_activite` est rafraîchie à chaque requête du joueur : c'est
   elle qui alimente la liste « en ligne » du tableau de bord (5 minutes de marge).
+- `demandes_mot_de_passe` garde les demandes de réinitialisation : statut, administrateur,
+  dates et **empreinte** du lien. `uq_attente` n'autorise qu'une demande en attente par compte.
 - `scores_jeux.uq_etudiant_jeu` est la contrainte qui applique la règle
   « une seule tentative par jeu ». Le déclencheur `trg_scores_tentatives` la double
   en s'appuyant sur `jeux.tentatives_max`.

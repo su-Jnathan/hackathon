@@ -16,9 +16,12 @@ require_once __DIR__ . '/securite.php';
 $reglages = is_file(__DIR__ . '/config.local.php') ? require __DIR__ . '/config.local.php' : [];
 define('DB_HOST', (string) ($reglages['hote'] ?? '127.0.0.1'));
 define('DB_PORT', (int) ($reglages['port'] ?? 3306));
-define('DB_NAME', (string) ($reglages['base'] ?? 'hackathon_uiya_l1'));
+// HACKATHON_BASE : base jetable des tests (tests/mot_de_passe.php).
+define('DB_NAME', (string) (getenv('HACKATHON_BASE') ?: ($reglages['base'] ?? 'hackathon_uiya_l1')));
 define('DB_USER', (string) ($reglages['utilisateur'] ?? 'root'));
 define('DB_PASS', (string) ($reglages['mot_de_passe'] ?? ''));
+// Adresse publique du site, pour les liens transmis ('' = celle de la requête).
+define('SITE_URL', (string) ($reglages['url'] ?? ''));
 unset($reglages);
 const DB_CHARSET = 'utf8mb4';
 

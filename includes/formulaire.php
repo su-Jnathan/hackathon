@@ -6,6 +6,84 @@
 
 declare(strict_types=1);
 
+const EMAIL_MAX = 100; // taille de la colonne etudiants.email
+const NOM_MAX = 50;
+const PRENOMS_MAX = 100;
+
+/** Motifs repris par les attributs « pattern » : même règle côté navigateur. */
+const NOM_MOTIF = "\\p{L}[\\p{L}\\p{M} '’\\-]*";
+const EMAIL_MOTIF = '[^@\s]+@[^@\s]+\.[^@\s]+';
+
+/** Texte saisi, sans espaces autour. Un tableau ou un texte illisible devient ''. */
+function champ_texte($valeur): string
+{
+    return is_string($valeur) && mb_check_encoding($valeur, 'UTF-8')
+        ? (string) preg_replace('/^[\s\p{Z}]+|[\s\p{Z}]+$/u', '', $valeur)
+        : '';
+}
+
+/** Mot de passe saisi, tel quel : ses espaces comptent. */
+function champ_mdp($valeur): string
+{
+    return is_string($valeur) ? $valeur : '';
+}
+
+/** Valeur vide ou composée uniquement d'espaces ? */
+function champ_vide(string $valeur): bool
+{
+    return trim($valeur) === '' || preg_match('/^[\s\p{Z}]+$/u', $valeur) === 1;
+}
+
+/** Raison de refuser un nom ou des prénoms, ou ''. */
+function nom_refus(string $nom, int $max): string
+{
+    if ($nom === '') {
+        return 'Ce champ est obligatoire.';
+    }
+    if (mb_strlen($nom) > $max) {
+        return $max . ' caractères maximum.';
+    }
+
+    return preg_match('/^' . NOM_MOTIF . '$/uD', $nom) === 1
+        ? ''
+        : 'Lettres, espaces, tirets et apostrophes uniquement.';
+}
+
+/** Raison de refuser une adresse e-mail, ou ''. */
+function email_refus(string $email): string
+{
+    if ($email === '') {
+        return 'Ce champ est obligatoire.';
+    }
+    if (mb_strlen($email) > EMAIL_MAX) {
+        return EMAIL_MAX . ' caractères maximum.';
+    }
+
+    return filter_var($email, FILTER_VALIDATE_EMAIL) ? '' : 'Cette adresse e-mail n’est pas valide.';
+}
+
+/**
+ * Erreurs d'un nouveau mot de passe et de sa confirmation, par champ.
+ *
+ * @param string   $champ     Nom du champ mot de passe
+ * @param string[] $personnel Valeurs à ne pas réutiliser (nom, e-mail…)
+ */
+function mdp_erreurs(string $mdp, string $confirmation, string $champ, array $personnel): array
+{
+    $erreurs = [];
+    $refus = champ_vide($mdp) ? 'Ce champ est obligatoire.' : mdp_refus($mdp, $personnel);
+    if ($refus !== '') {
+        $erreurs[$champ] = $refus;
+    }
+    if (champ_vide($confirmation)) {
+        $erreurs['confirmation'] = 'Ce champ est obligatoire.';
+    } elseif ($mdp !== $confirmation) {
+        $erreurs['confirmation'] = 'Les deux mots de passe ne sont pas identiques.';
+    }
+
+    return $erreurs;
+}
+
 /** Attributs d'un champ en erreur (aria-invalid, aria-describedby). */
 function champ_attributs(array $erreurs, string $champ, string $aide = ''): string
 {

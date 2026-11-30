@@ -14,6 +14,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/auth.php';
 require_once __DIR__ . '/classement.php';
+require_once __DIR__ . '/demandes.php';
 
 /**
  * Tous les comptes avec leur score par épreuve, leur rang et leur état.
@@ -117,6 +118,7 @@ function admin_donnees(?int $moi = null): array
             'en_ligne' => $enLigne,
             'bannis' => $bannis,
             'admins' => $admins,
+            'demandes' => demandes_en_attente(),
             'parties' => (int) $pdo->query('SELECT COUNT(*) FROM scores_jeux')->fetchColumn(),
         ],
         'horodatage' => gmdate('H:i:s'),

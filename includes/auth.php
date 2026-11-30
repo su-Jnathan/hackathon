@@ -11,8 +11,6 @@ declare(strict_types=1);
 require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/formulaire.php';
 
-const AUTH_MDP_MIN = 8;
-
 /** Au-delà de ce délai sans requête, un joueur n'est plus « en ligne ». */
 const AUTH_PRESENCE_MINUTES = 5;
 

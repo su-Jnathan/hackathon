@@ -1,0 +1,292 @@
+/* ============================================================
+   auth.css — inscription.php et connexion.php
+   Phénix à gauche, formulaire à droite, sur la hauteur de l'écran.
+
+   Rien n'est masqué : la hauteur est un minimum (min-height). Sur un
+   écran trop petit ou une page zoomée, la page défile normalement.
+   ============================================================ */
+
+.auth {
+  --nav-h: clamp(54px, 9vh, 88px);
+  --e: clamp(4px, 1.5vh, 16px);        /* espacement de base, selon la hauteur */
+  --err: 13px;                         /* taille des messages sous les champs */
+  --ligne: calc(var(--err) * 1.25);    /* une ligne de message */
+}
+
+/* ---------- Ossature ---------- */
+.auth .page {
+  display: grid;
+  grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: var(--nav-h) 0 0;
+}
+
+.auth__visuel {
+  /* Côté du carré qui contient le phénix : le plus grand possible sans le couper. */
+  --stage: min(43vw, calc(100vh - var(--nav-h) - 20px));
+  --stage: min(43vw, calc(100dvh - var(--nav-h) - 20px));
+  --p: 0;                              /* effet de défilement de l'accueil : aucun ici */
+
+  position: sticky;
+  top: var(--nav-h);
+  display: grid;
+  place-items: center;
+  height: calc(100vh - var(--nav-h));
+  height: calc(100dvh - var(--nav-h));
+  pointer-events: none;
+}
+
+/* Lueur de braise derrière l'oiseau, fondue vers le formulaire ; monte sous la navigation. */
+.auth__visuel::before {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--nav-h)) 0 0;
+  z-index: -1;
+  background:
+    radial-gradient(50% 58% at 50% 54%, rgb(var(--hero-grad-rgb) / 0.62), transparent 100%),
+    linear-gradient(90deg, rgba(3, 3, 3, 0.75), rgba(3, 3, 3, 0.3) 60%, transparent);
+}
+
+.auth__scene {
+  position: relative;
+  width: var(--stage);
+  aspect-ratio: 1;
+}
+
+/* Lueur et étincelles gardées dans la scène : elles n'allongent pas la page. */
+.auth__scene .hero__blaze {
+  inset: 4%;
+}
+
+.auth__scene .hero__embers {
+  inset: 4% 16% 2%;
+}
+
+.auth__form {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  max-width: 740px;
+  margin-inline: auto;
+  padding: var(--e) clamp(16px, 3vw, 40px);
+}
+
+/* Écran bas : les boutons de navigation restent dans leur bandeau. */
+.auth .nav__cta {
+  padding-block: clamp(3px, 0.8vh, 9px);
+}
+
+/* ---------- Textes ---------- */
+.auth .page__head {
+  max-width: none;
+  margin: 0;
+}
+
+.auth .page__title {
+  font-size: clamp(1.5rem, min(5.4vh, 3.6vw), 3rem);
+  line-height: 1.1;
+}
+
+.auth .page__lead {
+  max-width: none;
+  margin-top: clamp(2px, 0.8vh, 10px);
+  font-size: clamp(0.94rem, 2vh, 1.1rem);
+  line-height: 1.4;
+}
+
+.auth .panel--form {
+  max-width: none;
+  margin-top: var(--e);
+  padding: clamp(10px, 2.4vh, 30px) clamp(14px, 2vw, 30px);
+  background: rgba(12, 9, 7, 0.72);
+}
+
+/* Une seule place pour la consigne ou le message général. */
+.auth__info {
+  display: grid;
+  align-items: center;
+  min-height: 36px;
+  margin-bottom: clamp(2px, 1vh, 12px);
+}
+
+.auth__info .panel__hint {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.4;
+}
+
+.auth__info:has(.alerte) .panel__hint {
+  display: none;
+}
+
+.auth__info .alerte {
+  margin: 0;
+  padding: 6px 12px;
+  font-size: 0.94rem;
+  line-height: 1.4;
+}
+
+/* ---------- Champs ---------- */
+.auth .form__grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1px, 0.7vh, 10px) clamp(12px, 1.4vw, 20px);
+}
+
+/* Libellé, champ, puis une place réservée aux messages. */
+.auth .champ {
+  display: grid;
+  grid-template-rows: auto auto minmax(var(--place, calc(2 * var(--ligne))), auto);
+  align-content: start;
+  gap: 2px;
+  margin: 0;
+}
+
+.auth .champ--large {
+  --place: var(--ligne);
+}
+
+.auth .champ label {
+  font-size: 0.94rem;
+  line-height: 1.4;
+}
+
+.auth .champ input {
+  height: clamp(40px, 6.4vh, 52px);
+  padding: 0 14px;
+  font-size: 16px;
+}
+
+.auth .champ input::placeholder {
+  color: #958e89;
+  opacity: 1;
+}
+
+.auth .champ .ux-erreur,
+.auth .champ__aide {
+  font-size: var(--err);
+  line-height: 1.25;
+}
+
+.auth .champ__aide {
+  color: var(--muted);
+}
+
+/* Connexion : champs sur toute la largeur, un message tient sur une ligne. */
+.auth form > .champ {
+  --place: var(--ligne);
+  margin-bottom: clamp(1px, 0.7vh, 10px);
+}
+
+/* Le message d'erreur prend la place de l'aide (toujours lue par aria-describedby). */
+.auth .champ:has(.ux-erreur:not(:empty)) .champ__aide {
+  display: none;
+}
+
+/* ---------- Boutons et liens ---------- */
+.auth .form__actions {
+  margin-top: clamp(4px, 1.2vh, 14px);
+}
+
+.auth .form__actions .btn {
+  min-height: 44px;
+  padding: clamp(6px, 1.2vh, 13px) 20px;
+  font-size: 1.05rem;
+  line-height: 1.4;
+}
+
+.auth .panel__foot {
+  margin-top: clamp(6px, 1.4vh, 18px);
+  padding-top: clamp(4px, 1.2vh, 14px);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.auth .panel__foot a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- Tablette et mobile : le phénix passe en fond ---------- */
+@media (max-width: 899px) {
+  .auth .page {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .auth__visuel {
+    --stage: min(94vw, calc(100vh - var(--nav-h) - 20px));
+    --stage: min(94vw, calc(100dvh - var(--nav-h) - 20px));
+
+    position: fixed;
+    inset: var(--nav-h) 0 0;
+    z-index: -1;
+    height: auto;
+    opacity: 0.4;
+  }
+
+  .auth__form {
+    max-width: none;
+    padding-inline: clamp(12px, 4vw, 40px);
+  }
+
+  /* Textes posés directement sur le phénix : voile sombre derrière eux. */
+  .auth .page__head,
+  .auth .panel--form {
+    background: rgba(10, 8, 8, 0.86);
+  }
+
+  .auth .page__head {
+    padding: 8px 14px;
+    border-radius: 10px;
+  }
+}
+
+@media (max-width: 479px) {
+  .auth {
+    --nav-h: 58px;
+    --e: 6px;
+  }
+
+  .auth .page__head {
+    padding-block: 4px;
+  }
+
+  .auth .page__lead,
+  .auth__info .alerte {
+    font-size: 0.875rem;
+  }
+
+  .auth .panel--form {
+    padding-block: 8px;
+  }
+
+  .auth__info {
+    margin-bottom: 2px;
+  }
+
+  .auth__info .alerte {
+    padding-inline: 8px;
+  }
+
+  .auth .champ input {
+    height: clamp(40px, 5.2vh, 48px);
+  }
+
+  .auth .champ {
+    gap: 1px;
+  }
+
+  .auth .panel__foot {
+    margin-top: 8px;
+    padding-top: 6px;
+  }
+
+  .auth .form__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .auth .form__grid {
+    row-gap: 2px;
+  }
+}
