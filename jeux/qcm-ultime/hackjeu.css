@@ -471,3 +471,7 @@ html.temporarily-hidden body > *:not(#capture-shield) {
     padding: 2rem;
   }
 }
+
+/* Lien de retour vers le site (page d'accueil du jeu). */
+.lien-retour { color: #ff9447; text-decoration: none; border-bottom: 1px solid rgba(255, 148, 71, .4); }
+.lien-retour:hover { color: #ffb066; border-bottom-color: #ffb066; }

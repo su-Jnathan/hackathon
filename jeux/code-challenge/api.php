@@ -12,6 +12,10 @@ ini_set('display_errors', '0'); // un avertissement PHP corromprait la réponse 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     repondre_json(['erreur' => 'Méthode non autorisée'], 405);
 }
+if (!securite_meme_origine()) {
+    securite_journal('origine refusée', ['api' => 'code-challenge']);
+    repondre_json(['erreur' => 'Requête refusée'], 403);
+}
 $etudiant = exiger_etudiant();
 $id       = (int)$etudiant['id_etudiant'];
 $entree   = json_decode(file_get_contents('php://input'), true) ?: [];

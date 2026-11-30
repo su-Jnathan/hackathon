@@ -1,0 +1,406 @@
+/* ============================================================
+   tableau.css — tableau de bord « scoreboard »
+
+   Mise en page inspirée des classements de scrims esport :
+   blocs anguleux, rang en gros chiffres, colonnes de scores,
+   et trait rouge marquant la limite de qualification.
+
+   Les diagonales sont obtenues avec des dégradés à arrêt net
+   (et non des transformations), pour rester fiables dans un
+   tableau HTML et conserver une structure accessible.
+   ============================================================ */
+
+.tdb {
+  padding: calc(var(--nav-h) + clamp(32px, 5vw, 64px)) var(--hero-x) clamp(60px, 9vw, 110px);
+}
+
+/* ---------- Bandeau de titre ---------- */
+.tdb-tete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 26px;
+  margin-bottom: 30px;
+  border-bottom: 1px solid var(--line);
+}
+
+.tdb-tete__marque {
+  display: grid;
+  place-items: center;
+  width: 92px;
+  height: 92px;
+  background:
+    linear-gradient(118deg, rgb(var(--accent-rgb) / 0.28) 0 58%, rgba(255, 255, 255, 0.04) 58%);
+  clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+}
+
+.tdb-tete__marque img {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+}
+
+.tdb-tete__texte {
+  text-align: right;
+}
+
+.tdb-tete__titre {
+  font-family: var(--display);
+  font-size: clamp(1.9rem, 5vw, 3.3rem);
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.tdb-tete__sous {
+  margin-top: 8px;
+  font-family: var(--display);
+  font-size: clamp(0.95rem, 1.8vw, 1.25rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* ---------- Chiffres clés ---------- */
+.tdb-chiffres {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
+  gap: 18px;
+  margin-bottom: 26px;
+}
+
+.tdb-chiffres div {
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.tdb-chiffres strong {
+  display: block;
+  font-family: var(--display);
+  font-size: 1.85rem;
+  line-height: 1.1;
+  color: var(--accent);
+}
+
+.tdb-chiffres span {
+  font-size: 0.92rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+/* ---------- Barre d'outils ---------- */
+.tdb-barre {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.tdb-filtres {
+  display: inline-flex;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.tdb-filtre {
+  padding: 8px 20px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.tdb-filtre:hover {
+  color: var(--text);
+}
+
+.tdb-filtre.is-on {
+  background: var(--accent);
+  color: #170a02;
+}
+
+.tdb-direct {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1rem;
+  color: var(--muted);
+}
+
+.tdb-direct__point {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #4fcf7a;
+  box-shadow: 0 0 0 0 rgba(79, 207, 122, 0.55);
+  animation: tdb-pouls 2.4s infinite;
+}
+
+.tdb-direct.is-hs .tdb-direct__point {
+  background: #ff5a4d;
+  animation: none;
+}
+
+@keyframes tdb-pouls {
+  0% { box-shadow: 0 0 0 0 rgba(79, 207, 122, 0.5); }
+  70% { box-shadow: 0 0 0 9px rgba(79, 207, 122, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(79, 207, 122, 0); }
+}
+
+/* ---------- Tableau ---------- */
+.tdb-cadre {
+  overflow-x: auto;
+}
+
+.tdb-table {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: separate;
+  border-spacing: 0 9px;
+  font-variant-numeric: tabular-nums;
+}
+
+.tdb-table thead th {
+  padding: 0 14px 10px;
+  font-family: var(--sans);
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--faint);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.tdb-table thead .c-rang,
+.tdb-table thead .c-joueur {
+  text-align: left;
+}
+
+.tdb-table .c-rang { width: 86px; }
+.tdb-table .c-jeu { width: 92px; }
+.tdb-table .c-total { width: 118px; }
+
+/* Lignes */
+.tdb-l td {
+  height: 58px;
+  padding: 0 14px;
+  text-align: center;
+  font-size: 1.22rem;
+  color: var(--text);
+  transition: background 0.3s ease;
+}
+
+/* Bloc sombre : rang + joueur, terminé par une diagonale */
+.tdb-l .c-rang {
+  padding-left: 22px;
+  font-family: var(--display);
+  font-size: 1.7rem;
+  text-align: left;
+  color: var(--faint);
+  background: linear-gradient(104deg, transparent 0 13px, #17110e 13px);
+}
+
+.tdb-l .c-joueur {
+  text-align: left;
+  background: linear-gradient(104deg, #17110e 0 calc(100% - 15px), transparent calc(100% - 15px));
+}
+
+/* Colonnes de scores, légèrement plus claires */
+.tdb-l .c-jeu,
+.tdb-l .c-total {
+  background: rgba(255, 255, 255, 0.055);
+}
+
+.tdb-l .c-jeu--premier {
+  background: linear-gradient(104deg, transparent 0 15px, rgba(255, 255, 255, 0.055) 15px);
+}
+
+.tdb-l .c-jeu--vide {
+  color: var(--faint);
+}
+
+.tdb-l .c-total {
+  padding-right: 24px;
+  font-family: var(--display);
+  font-size: 1.5rem;
+  color: var(--accent);
+  background: linear-gradient(104deg, rgba(255, 255, 255, 0.055) 0 calc(100% - 13px), transparent calc(100% - 13px));
+}
+
+/* Podium : les trois premiers rangs se colorent */
+.tdb-l--or .c-rang { color: #e8b04a; }
+.tdb-l--argent .c-rang { color: #cfcfd6; }
+.tdb-l--bronze .c-rang { color: #c98a5b; }
+
+/* .tdb-joueur (photo + nom côte à côte) est défini dans pages.css :
+   le classement public s'en sert aussi. */
+.tdb-id {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.tdb-nom {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 1.14rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tdb-filiere {
+  font-size: 0.88rem;
+  font-weight: 400;
+  text-transform: none;
+  color: var(--faint);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tdb-point {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4fcf7a;
+  box-shadow: 0 0 8px rgba(79, 207, 122, 0.8);
+}
+
+/* Ligne du joueur connecté */
+.tdb-l--moi .c-rang {
+  background: linear-gradient(104deg, transparent 0 13px, #2a1a0d 13px);
+}
+
+.tdb-l--moi .c-joueur {
+  background: linear-gradient(104deg, #2a1a0d 0 calc(100% - 15px), transparent calc(100% - 15px));
+}
+
+.tdb-l--moi .c-jeu,
+.tdb-l--moi .c-total {
+  background: rgb(var(--accent-rgb) / 0.12);
+}
+
+.tdb-l--moi .c-jeu--premier {
+  background: linear-gradient(104deg, transparent 0 15px, rgb(var(--accent-rgb) / 0.12) 15px);
+}
+
+.tdb-l--moi .c-total {
+  background: linear-gradient(104deg, rgb(var(--accent-rgb) / 0.12) 0 calc(100% - 13px), transparent calc(100% - 13px));
+}
+
+.tdb-l--moi .tdb-nom {
+  color: var(--accent-hover);
+}
+
+/* Hors du top 10 : rouge, comme sur le modèle */
+.tdb-l--hors .c-rang {
+  background: linear-gradient(104deg, transparent 0 13px, #40100f 13px);
+}
+
+.tdb-l--hors .c-joueur {
+  background: linear-gradient(104deg, #40100f 0 calc(100% - 15px), transparent calc(100% - 15px));
+}
+
+.tdb-l--hors .c-jeu,
+.tdb-l--hors .c-total {
+  background: rgba(255, 70, 60, 0.12);
+}
+
+.tdb-l--hors .c-jeu--premier {
+  background: linear-gradient(104deg, transparent 0 15px, rgba(255, 70, 60, 0.12) 15px);
+}
+
+.tdb-l--hors .c-total {
+  color: #ff8d7a;
+  background: linear-gradient(104deg, rgba(255, 70, 60, 0.12) 0 calc(100% - 13px), transparent calc(100% - 13px));
+}
+
+/* Trait de qualification */
+.tdb-coupe td {
+  padding: 10px 0 2px;
+  border-top: 2px dashed #c02a22;
+  text-align: right;
+}
+
+.tdb-coupe span {
+  display: inline-block;
+  padding-top: 6px;
+  font-size: 0.84rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #c0564e;
+}
+
+/* Tableau vide */
+.tdb-vide td {
+  padding: 36px 20px;
+  text-align: center;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.025);
+  border-radius: 8px;
+}
+
+/* ---------- Bas de page ---------- */
+.tdb-legende {
+  margin-top: 22px;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--faint);
+}
+
+.tdb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 30px;
+}
+
+/* ---------- Écrans étroits ---------- */
+@media (max-width: 760px) {
+  .tdb-tete {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .tdb-tete__texte {
+    text-align: left;
+  }
+
+  .tdb-filiere {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tdb-direct__point {
+    animation: none;
+  }
+}
+
+/* Les filtres sont des liens (utilisables sans JavaScript) */
+a.tdb-filtre {
+  display: inline-block;
+  text-decoration: none;
+}

@@ -1,1 +1,14 @@
 .vscode/
+
+# Photos de profil envoyées par les joueurs (contenu local, non versionné)
+assets/avatars/*
+!assets/avatars/.gitkeep
+
+# Fichiers bruts de MySQL (la base se recrée avec db/schema.sql)
+*.frm
+*.ibd
+db.opt
+!assets/avatars/.htaccess
+
+# Identifiants MySQL propres à l'installation
+includes/config.local.php

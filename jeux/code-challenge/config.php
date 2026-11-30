@@ -1,16 +1,13 @@
 <?php
 /**
- * config.php — réglages et outils communs du jeu « Code Challenge Evolution ».
- * À adapter : identifiants de la base, clé de session de la plateforme, MODE_DEV.
- * Conseil : en production, placer ce fichier hors du dossier public du site.
+ * config.php — réglages et boîte à outils du jeu « Code Challenge Evolution ».
+ *
+ * La connexion MySQL et la session proviennent du socle commun du projet
+ * (includes/db.php et includes/auth.php) : un étudiant connecté sur le site
+ * l'est donc aussi ici, et les identifiants de base ne sont écrits qu'une fois.
  */
 
-// --- Base de données (à adapter) ---
-const DB_HOTE         = '127.0.0.1';
-const DB_PORT         = 3306;
-const DB_NOM          = 'uiya_hackaton';
-const DB_UTILISATEUR  = 'root';
-const DB_MOT_DE_PASSE = '';
+require_once __DIR__ . '/../../includes/auth.php';
 
 // --- Règles du jeu ---
 const NOM_JEU         = 'code_challenge'; // nom exact du jeu dans la table jeux
@@ -20,28 +17,15 @@ const TOLERANCE_S     = 1.0;   // marge (secondes) pour le délai réseau
 const RETOUR_IMMEDIAT = false; // true : le serveur dit juste/faux après chaque réponse
 
 // --- Plateforme ---
-const CLE_SESSION     = 'id_etudiant'; // clé de session posée par la page de connexion de l'équipe
-const URL_CONNEXION   = 'index.html';  // où renvoyer un visiteur non connecté
-const MODE_DEV        = true;          // true : test avec code_challenge.php?etudiant=ID, sans fenêtre horaire. METTRE false LE JOUR J
+const URL_CONNEXION   = '../../connexion.php'; // où renvoyer un visiteur non connecté
+const MODE_DEV        = false;                 // true : ignore la fenêtre horaire (tests uniquement)
 
-session_set_cookie_params(['httponly' => true, 'samesite' => 'Lax']);
-session_start();
+auth_session();
 
-/** Connexion PDO unique (créée au premier appel). */
+/** Connexion PDO partagée avec le reste du projet. */
 function pdo(): PDO
 {
-    static $pdo = null;
-    if ($pdo === null) {
-        $dsn = 'mysql:host=' . DB_HOTE . ';port=' . DB_PORT . ';dbname=' . DB_NOM . ';charset=utf8mb4';
-        $pdo = new PDO($dsn, DB_UTILISATEUR, DB_MOT_DE_PASSE, [
-            PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
-            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-            PDO::ATTR_EMULATE_PREPARES   => false,
-        ]);
-        $pdo->exec("SET time_zone = '+00:00'");                              // même fuseau que la base
-        $pdo->exec('SET SESSION TRANSACTION ISOLATION LEVEL READ COMMITTED'); // moins de verrous : évite les interblocages
-    }
-    return $pdo;
+    return db();
 }
 
 /** Envoie une réponse JSON et arrête le script. */
@@ -49,6 +33,10 @@ function repondre_json(array $donnees, int $code = 200)
 {
     http_response_code($code);
     header('Content-Type: application/json; charset=utf-8');
+    $donnees += ['ok' => $code < 400];
+    if (isset($donnees['erreur'])) {
+        $donnees += ['message' => $donnees['erreur']];
+    }
     echo json_encode($donnees, JSON_UNESCAPED_UNICODE);
     exit;
 }
@@ -56,15 +44,7 @@ function repondre_json(array $donnees, int $code = 200)
 /** Étudiant connecté (ligne de la table etudiants) ou null. */
 function etudiant_connecte()
 {
-    if (MODE_DEV && isset($_GET['etudiant'])) {
-        $_SESSION[CLE_SESSION] = (int)$_GET['etudiant']; // simulation de connexion pour les tests
-    }
-    if (empty($_SESSION[CLE_SESSION])) {
-        return null;
-    }
-    $req = pdo()->prepare('SELECT id_etudiant, nom, prenoms FROM etudiants WHERE id_etudiant = ?');
-    $req->execute([(int)$_SESSION[CLE_SESSION]]);
-    return $req->fetch() ?: null;
+    return auth_etudiant();
 }
 
 /** Comme etudiant_connecte(), mais répond 401 si personne n'est connecté. */
@@ -73,6 +53,9 @@ function exiger_etudiant(): array
     $e = etudiant_connecte();
     if (!$e) {
         repondre_json(['erreur' => 'Vous devez être connecté'], 401);
+    }
+    if ($e['statut_competition'] === 'Elimine') {
+        repondre_json(['erreur' => 'Compte éliminé de la compétition'], 403);
     }
     return $e;
 }

@@ -391,6 +391,7 @@
      ACCUEIL
      ============================================================ */
   function setButtonBusy(button, busy, label) {
+    if (!button) return;
     button.disabled = busy;
     button.classList.toggle("is-busy", busy);
     button.setAttribute("aria-busy", String(busy));
@@ -979,10 +980,14 @@
   /* ============================================================
      ÉVÉNEMENTS
      ============================================================ */
-  startForm.addEventListener("submit", (event) => {
-    event.preventDefault();
-    startGame();
-  });
+  // Le formulaire est absent lorsque l'épreuve a déjà été jouée :
+  // la page affiche alors le score obtenu à la place du bouton.
+  if (startForm) {
+    startForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      startGame();
+    });
+  }
 
   soundToggle.addEventListener("click", () => {
     state.sound = !state.sound;

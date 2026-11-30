@@ -1,0 +1,1004 @@
+/* ============================================================
+   dashboard.css — tableau de bord « UIYA PLAY »
+   Thème noir et orange, interface en trois colonnes.
+
+   Sommaire
+     1. Socle et variables
+     2. Panneau de l'application (grille 3 colonnes)
+     3. Barre latérale gauche
+     4. Zone centrale : barre du haut
+     5. Zone centrale : bannière héros
+     6. Zone centrale : cartes des jeux
+     7. Responsive
+   ============================================================ */
+
+/* ---------- 1. Socle et variables ---------- */
+:root {
+  --noir: #0a0a0a;
+  --panneau: #111111;
+  --surface: #1a1a1a;
+  --surface-survol: #222222;
+  --actif: #1f1408;
+
+  --texte: #ffffff;
+  --gris: #8a8a8a;
+  --gris-clair: #c9c9c9;
+
+  --orange: #ff7a00;
+  --orange-clair: #ff9a1f;
+  --orange-fonce: #ff5e00;
+  --degrade: linear-gradient(135deg, #ff9a1f, #ff5e00);
+
+  --vert: #3ddc84;
+  --rouge: #ff4d4d;
+
+  --bord: rgba(255, 140, 0, 0.12);
+  --bord-fort: rgba(255, 140, 0, 0.35);
+
+  --r-panneau: 16px;
+  --r-carte: 14px;
+  --r-element: 10px;
+
+  --lueur-carte: 0 8px 24px rgba(255, 122, 0, 0.25);
+  --transition: 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  color-scheme: dark;
+}
+
+/* Filet de sécurité : aucune image ne peut dépasser de son conteneur,
+   quelle que soit sa taille d'origine (photos de profil notamment). */
+img,
+svg,
+video {
+  max-width: 100%;
+}
+
+body {
+  min-height: 100vh;
+  padding: 0;
+  display: grid;
+  place-items: stretch;
+  background: var(--noir);
+  color: var(--texte);
+  font-family: "Inter", "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Lueur orange diffuse derrière l'interface */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -20%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(42% 46% at 50% 42%, rgba(255, 122, 0, 0.15), transparent 70%),
+    radial-gradient(30% 34% at 18% 82%, rgba(255, 94, 0, 0.1), transparent 72%);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+svg {
+  display: block;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Liens « Voir tout › » */
+.voir-tout {
+  min-height: 28px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--orange);
+  transition: color var(--transition), gap var(--transition);
+}
+
+.voir-tout:hover {
+  color: var(--orange-clair);
+  gap: 7px;
+}
+
+/* Titre de section */
+.section-titre {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- 2. Panneau de l'application ---------- */
+/* L'application occupe la totalité de l'écran, bord à bord.
+   La lueur orange passe dans le panneau lui-même, puisqu'il n'y a plus
+   de fond visible autour. */
+.app {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 620px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background:
+    radial-gradient(58% 46% at 50% 0%, rgba(255, 122, 0, 0.1), transparent 72%),
+    radial-gradient(40% 40% at 100% 100%, rgba(255, 94, 0, 0.07), transparent 70%),
+    var(--panneau);
+}
+
+/* ---------- 3. Barre latérale gauche ---------- */
+.lateral {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 18px 12px;
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 6px;
+}
+
+.logo__icone {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--degrade);
+  box-shadow: 0 4px 12px -2px rgba(255, 122, 0, 0.6);
+}
+
+.logo__icone svg {
+  width: 15px;
+  height: 15px;
+  stroke: #0a0a0a;
+  fill: none;
+  stroke-width: 2.4;
+}
+
+.logo__texte {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.logo__texte span {
+  color: var(--orange);
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  list-style: none;
+}
+
+.menu__lien {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: var(--r-element);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--gris);
+  transition: background var(--transition), color var(--transition);
+}
+
+.menu__lien svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.menu__lien:hover {
+  background: var(--surface);
+  color: var(--orange);
+}
+
+.menu__lien.is-actif {
+  background: var(--actif);
+  color: var(--orange);
+  font-weight: 600;
+}
+
+/* Barre orange de l'élément actif */
+.menu__lien.is-actif::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  bottom: 9px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--orange);
+  box-shadow: 0 0 10px rgba(255, 122, 0, 0.8);
+}
+
+/* Second groupe, plus discret */
+.menu--secondaire {
+  margin-top: auto;
+}
+
+.menu--secondaire .menu__lien {
+  height: 34px;
+  font-size: 12px;
+  color: #989898;
+}
+
+.menu--secondaire .menu__lien svg {
+  width: 15px;
+  height: 15px;
+}
+
+.menu__lien--sortie:hover {
+  color: var(--rouge);
+  background: rgba(255, 77, 77, 0.08);
+}
+
+/* Carte du joueur connecté */
+.joueur {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  background: var(--surface);
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.joueur:hover {
+  background: var(--surface-survol);
+  border-color: var(--bord-fort);
+}
+
+.joueur__texte {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.joueur__nom {
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.joueur__etat {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  color: var(--vert);
+}
+
+/* Pastille d'avatar : photo de profil, ou initiales sur fond coloré.
+   overflow + object-fit sont indispensables : sans eux, une photo
+   s'afficherait à sa taille réelle et ferait exploser la mise en page. */
+.avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: hsl(var(--teinte, 24) 60% 27%);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+
+.avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatar--bordee {
+  box-shadow: 0 0 0 2px var(--panneau), 0 0 0 3.5px var(--orange);
+}
+
+.point {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--vert);
+  box-shadow: 0 0 7px rgba(61, 220, 132, 0.9);
+}
+
+.point--gris {
+  background: var(--gris);
+  box-shadow: none;
+}
+
+/* ---------- 4. Zone centrale : barre du haut ---------- */
+.centre {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  padding: 18px;
+}
+
+.barre-haut {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Barre de recherche : large, mais pas sur toute la largeur —
+   les deux boutons restent collés au bord droit. */
+.recherche {
+  position: relative;
+  flex: 1;
+  max-width: 420px;
+  margin-right: auto;
+  min-width: 0;
+}
+
+.recherche svg {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  translate: 0 -50%;
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: var(--gris);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.recherche input {
+  width: 100%;
+  height: 38px;
+  padding: 0 16px 0 38px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--texte);
+  font: inherit;
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.recherche input::placeholder {
+  color: var(--gris);
+}
+
+.recherche input:focus {
+  outline: none;
+  background: var(--surface-survol);
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px rgba(255, 122, 0, 0.14);
+}
+
+.bouton-icone {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: var(--surface);
+  color: var(--gris-clair);
+  transition: background var(--transition), color var(--transition);
+}
+
+.bouton-icone:hover {
+  background: var(--surface-survol);
+  color: var(--orange);
+}
+
+.bouton-icone svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bouton-icone__point {
+  position: absolute;
+  top: 9px;
+  right: 10px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--orange);
+  box-shadow: 0 0 0 2px var(--surface);
+}
+
+/* Rang du joueur, à droite de la recherche */
+.rang-pastille {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 15px;
+  border-radius: 11px;
+  background: var(--surface);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gris);
+  white-space: nowrap;
+}
+
+.rang-pastille strong {
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0;
+  color: var(--orange);
+}
+
+/* Message affiché si la base n'est pas joignable */
+.alerte-base {
+  padding: 12px 16px;
+  border-left: 3px solid var(--orange);
+  border-radius: 8px;
+  background: rgba(255, 122, 0, 0.1);
+  font-size: 12px;
+  color: var(--texte);
+}
+
+/* ---------- 5. Bannière héros ---------- */
+.heros {
+  position: relative;
+  flex: 1 1 55%;
+  min-height: 230px;
+  overflow: hidden;
+  border-radius: var(--r-carte);
+  background: #0d0d0d;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.heros__diapo {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.6s ease, visibility 0.6s;
+}
+
+.heros__diapo.is-actif {
+  opacity: 1;
+  visibility: visible;
+}
+
+.heros__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.heros__image svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Dégradé noir à gauche, pour que le texte reste lisible */
+.heros__voile {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #080808 6%, rgba(8, 8, 8, 0.86) 34%, rgba(8, 8, 8, 0.25) 62%, transparent 85%),
+    linear-gradient(0deg, rgba(8, 8, 8, 0.75), transparent 45%);
+}
+
+.heros__contenu {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  max-width: 54%;
+  padding: 0 clamp(20px, 4vw, 44px);
+}
+
+.heros__etiquette {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--orange);
+}
+
+.heros__titre {
+  font-size: clamp(30px, 4.2vw, 48px);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.heros__titre span {
+  display: block;
+  color: var(--orange);
+  text-shadow: 0 0 28px rgba(255, 122, 0, 0.45);
+}
+
+.heros__texte {
+  max-width: 44ch;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--gris-clair);
+}
+
+.heros__actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 6px;
+}
+
+.btn-principal {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: var(--degrade);
+  color: #150a00;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 10px 26px -10px rgba(255, 122, 0, 0.9);
+  transition: transform var(--transition), box-shadow var(--transition), filter var(--transition);
+}
+
+.btn-principal:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.07);
+  box-shadow: 0 14px 30px -10px rgba(255, 122, 0, 1);
+}
+
+/* Épreuve déjà jouée : le bouton principal devient discret */
+.btn-principal--fait {
+  background: linear-gradient(135deg, #3b2a17, #26190d);
+  color: var(--gris-clair);
+  border: 1px solid rgba(255, 122, 0, 0.3);
+  box-shadow: none;
+}
+
+.btn-principal--fait:hover {
+  filter: none;
+  box-shadow: 0 10px 24px -14px rgba(255, 122, 0, 0.8);
+}
+
+.btn-texte {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gris-clair);
+  transition: color var(--transition);
+}
+
+.btn-texte:hover {
+  color: var(--texte);
+}
+
+.btn-texte__rond {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.btn-texte:hover .btn-texte__rond {
+  border-color: var(--orange);
+  background: rgba(255, 122, 0, 0.12);
+}
+
+.btn-texte__rond svg {
+  width: 9px;
+  height: 9px;
+  fill: currentColor;
+}
+
+/* Indicateurs du carrousel */
+.heros__puces {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  translate: -50% 0;
+  display: flex;
+  gap: 7px;
+  z-index: 2;
+}
+
+.puce {
+  width: 16px;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.28);
+  transition: width var(--transition), background var(--transition);
+}
+
+/* Zone cliquable de 27 px de haut autour du trait de 3 px */
+.puce {
+  position: relative;
+}
+
+.puce::after {
+  content: "";
+  position: absolute;
+  inset: -12px -4px;
+}
+
+.puce:hover {
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.puce.is-actif {
+  width: 30px;
+  background: var(--degrade);
+  box-shadow: 0 0 10px rgba(255, 122, 0, 0.75);
+}
+
+/* ---------- 6. Cartes des jeux ---------- */
+.jeux {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1 1 45%;
+  min-height: 0;
+}
+
+.jeux__tete {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.jeux__grille {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  gap: 14px;
+  min-height: 0;
+}
+
+.carte {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 0;
+  /* Format portrait 3:4, sans jamais déborder de la rangée */
+  aspect-ratio: 3 / 4;
+  max-height: 100%;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--r-carte);
+  background: #0d0d0d;
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.carte:hover {
+  transform: translateY(-4px);
+  border-color: var(--bord-fort);
+  box-shadow: var(--lueur-carte);
+}
+
+.carte__image {
+  position: absolute;
+  inset: 0;
+}
+
+.carte__image svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Dégradé noir en bas de la carte */
+.carte::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, #080808 8%, rgba(8, 8, 8, 0.82) 38%, transparent 72%);
+}
+
+.carte__bas {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 12px;
+}
+
+.carte__nom {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.carte__meta {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  font-size: 11px;
+  color: var(--gris);
+}
+
+.badge {
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.badge--facile {
+  color: var(--vert);
+  background: rgba(61, 220, 132, 0.12);
+  border: 1px solid rgba(61, 220, 132, 0.3);
+}
+
+.badge--moyen {
+  color: var(--orange-clair);
+  background: rgba(255, 122, 0, 0.12);
+  border: 1px solid rgba(255, 122, 0, 0.32);
+}
+
+.badge--difficile {
+  color: #ff6b6b;
+  background: rgba(255, 77, 77, 0.12);
+  border: 1px solid rgba(255, 77, 77, 0.32);
+}
+
+.btn-jouer {
+  align-self: flex-start;
+  height: 26px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--degrade);
+  color: #150a00;
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  transition: filter var(--transition), transform var(--transition);
+}
+
+.btn-jouer:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+/* Épreuve déjà jouée : on affiche le score obtenu */
+.btn-jouer--fait {
+  background: #241a10;
+  border: 1px solid rgba(255, 122, 0, 0.35);
+  color: var(--orange-clair);
+}
+
+.btn-jouer--fait:hover {
+  filter: none;
+  background: #2d2014;
+}
+
+/* ---------- 7. Responsive ---------- */
+@media (max-width: 1100px) {
+  .app {
+    grid-template-columns: 190px minmax(0, 1fr);
+  }
+
+  .heros__contenu {
+    max-width: 70%;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    padding: 0;
+    place-items: stretch;
+  }
+
+  .app {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    min-height: 0;
+  }
+
+  .centre {
+    order: 1;
+    overflow-y: auto;
+    padding: 14px;
+  }
+
+  /* La barre latérale devient une barre d'icônes en bas */
+  .lateral {
+    order: 2;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-around;
+    gap: 0;
+    padding: 6px 4px;
+    border-right: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    background: #0d0d0d;
+  }
+
+  /* Texte masqué à l'écran mais lu par les lecteurs d'écran */
+  .logo__texte,
+  .lateral .menu__lien span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* La carte du joueur fait double emploi avec l'icône Profil */
+  .joueur {
+    display: none;
+  }
+
+  .lateral nav,
+  .lateral .menu {
+    display: flex;
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
+    margin: 0;
+  }
+
+  .lateral nav:first-of-type {
+    flex-grow: 4;
+  }
+
+  .lateral nav.menu--secondaire {
+    flex-grow: 3;
+  }
+
+  .menu {
+    flex-direction: row;
+    gap: 0;
+    justify-content: space-around;
+  }
+
+  .menu > li,
+  .menu--secondaire > * {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .logo {
+    flex: none;
+    position: relative;
+    padding: 9px;
+  }
+
+  .menu__lien {
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    max-width: 46px;
+    height: 46px;
+    margin-inline: auto;
+    padding: 0;
+  }
+
+  .menu__lien.is-actif::before {
+    top: auto;
+    left: 50%;
+    bottom: 4px;
+    translate: -50% 0;
+    width: 16px;
+    height: 3px;
+    border-radius: 3px;
+  }
+
+  .joueur {
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  .rang-pastille {
+    display: none;
+  }
+
+  .heros {
+    flex: 0 0 240px;
+  }
+
+  .heros__contenu {
+    max-width: 100%;
+  }
+
+  .jeux__grille {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    /* Hauteur fixe : avec 5 cartes sur 3 rangées, la page défile au lieu de les écraser. */
+    grid-auto-rows: 200px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* Déconnexion : un bouton de formulaire, d'aspect identique aux liens du menu */
+button.menu__lien {
+  width: 100%;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}

@@ -1,3 +1,32 @@
+<?php
+/**
+ * index.php — page d'accueil du Hackathon UIYA.
+ *
+ * La page reste entièrement consultable sans base de données : seuls le
+ * bandeau de navigation et le classement en direct s'adaptent si MySQL
+ * répond. Rien n'y est codé en dur : les jeux et les scores viennent
+ * de la table `jeux` et de la vue `tableau_score`.
+ */
+
+declare(strict_types=1);
+
+require __DIR__ . '/includes/classement.php';
+
+$etudiant = auth_etudiant();
+
+// Adresses complètes (https://…) des réseaux sociaux ; vide = non affiché.
+$reseaux = ['instagram' => '', 'x' => '', 'facebook' => ''];
+
+$top = [];
+$classementErreur = '';
+try {
+    $donnees = classement_donnees($etudiant ? (int) $etudiant['id_etudiant'] : null);
+    $top = array_slice($donnees['joueurs'], 0, 5);
+} catch (PDOException $e) {
+    error_log('[accueil] ' . $e->getMessage());
+    $classementErreur = 'Classement momentanément indisponible.';
+}
+?>
 <!DOCTYPE html>
 <html lang="fr">
 
@@ -8,7 +37,7 @@
   <meta name="description"
     content="DevSquad Hackathon : 24 heures pour coder, créer et faire renaître vos idées. Inscrivez votre équipe.">
   <meta name="theme-color" content="#1d1612">
-  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="icon" type="image/webp" href="assets/phoenix.webp">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,15 +46,17 @@
 
   <!-- Doit rester dans <head>, sans defer : prépare l'intro avant le premier affichage -->
 
-  <script src="js/init.js"></script>
+  <script src="<?= asset('js/init.js') ?>"></script>
 
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="<?= asset('css/style.css') ?>">
+  <link rel="stylesheet" href="<?= asset('css/pages.css') ?>">
+  <link rel="stylesheet" href="<?= asset('css/ux.css') ?>">
 </head>
 
 <body>
   <!-- ===== Intro vidéo (sans son), jouée avant l'affichage du site ===== -->
   <div class="intro" id="intro">
-    <video class="intro__video" id="intro-video" src="assets/video2.mp4" muted playsinline preload="auto"
+    <video class="intro__video" id="intro-video" src="assets/video2.mp4" muted playsinline preload="none"
       aria-hidden="true"></video>
     <button class="intro__skip" id="intro-skip" type="button">Passer l'intro <span aria-hidden="true">→</span></button>
     <div class="intro__bar" id="intro-bar" aria-hidden="true"></div>
@@ -40,8 +71,14 @@
   <header class="nav" id="nav">
     <a class="logo" href="#top" aria-label="DevSquad, retour en haut"><span>Dev</span><span>Squad</span></a>
     <nav class="nav__actions" aria-label="Navigation principale">
-      <a class="nav__cta nav__cta--ghost" href="connexion.php">Connexion</a>
-      <a class="nav__cta" href="inscription.php">Inscription</a>
+      <?php if ($etudiant): ?>
+        <span class="nav__user" title="<?= e($etudiant['email']) ?>"><?= e($etudiant['prenoms'] . ' ' . $etudiant['nom']) ?></span>
+        <a class="nav__cta nav__cta--ghost ux-sortie" href="deconnexion.php">Déconnexion</a>
+        <a class="nav__cta" href="dashboard.php">Mon dashboard</a>
+      <?php else: ?>
+        <a class="nav__cta nav__cta--ghost" href="connexion.php">Connexion</a>
+        <a class="nav__cta" href="inscription.php">Inscription</a>
+      <?php endif; ?>
     </nav>
     <button class="menu-btn" id="menu-btn" type="button" aria-controls="menu" aria-expanded="false"
       aria-label="Ouvrir le menu">
@@ -86,6 +123,10 @@
       <li><a href="#prix"><small>06</small>Prix</a></li>
       <li><a href="#faq"><small>07</small>FAQ</a></li>
       <li><a href="#inscription"><small>08</small>Inscription</a></li>
+      <?php if ($etudiant): ?>
+        <li><a href="dashboard.php"><small>09</small>Mon dashboard</a></li>
+        <li><a href="deconnexion.php"><small>10</small>Déconnexion</a></li>
+      <?php endif; ?>
     </ol>
     <p class="menu__foot">Édition 2026 · 21 – 22 novembre</p>
   </div>
@@ -138,7 +179,7 @@
           <div>
             <p>24 heures pour coder, créer et faire renaître vos idées, en équipe.</p>
             <div class="hero__row">
-              <a class="btn btn--primary" href="inscription.php">Je m'inscris</a>
+              <a class="btn btn--primary" href="<?= $etudiant ? 'dashboard.php' : 'inscription.php' ?>"><?= $etudiant ? 'Mon dashboard' : 'Je m\'inscris' ?></a>
               <div class="countdown" id="countdown">
                 <!-- À MODIFIER : dates -->
                 <p class="hero__date">21 – 22 novembre 2026</p>
@@ -152,23 +193,25 @@
       </div>
 
       <div class="hero__bottom">
-        <!-- À MODIFIER : remplacez "#" par les liens de vos réseaux sociaux -->
+        <!-- À MODIFIER : renseignez $reseaux en haut du fichier ; sans adresse, rien ne s'affiche -->
+        <?php if (array_filter($reseaux) !== []): ?>
         <ul class="socials" aria-label="Réseaux sociaux">
-          <li><a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          <?php if ($reseaux['instagram'] !== ''): ?><li><a href="<?= e($reseaux['instagram']) ?>" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
                 stroke-width="1.8" aria-hidden="true">
                 <rect x="3" y="3" width="18" height="18" rx="5" />
                 <circle cx="12" cy="12" r="4" />
                 <circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none" />
-              </svg></a></li>
-          <li><a href="#" aria-label="X (Twitter)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              </svg></a></li><?php endif; ?>
+          <?php if ($reseaux['x'] !== ''): ?><li><a href="<?= e($reseaux['x']) ?>" rel="noopener noreferrer" aria-label="X (Twitter)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path
                   d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.9 3h6.4l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.2 4.7H5.4l11.3 14.5Z" />
-              </svg></a></li>
-          <li><a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              </svg></a></li><?php endif; ?>
+          <?php if ($reseaux['facebook'] !== ''): ?><li><a href="<?= e($reseaux['facebook']) ?>" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path
                   d="M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3a21 21 0 0 0-2.3-.1c-2.3 0-3.9 1.4-3.9 4V10.4H7.8v3h2.6V21h3.1Z" />
-              </svg></a></li>
+              </svg></a></li><?php endif; ?>
         </ul>
+        <?php endif; ?>
         <nav class="pager" aria-label="Aller à une section">
           <a class="pager__arrow" href="#top" aria-label="Haut de page"><svg viewBox="0 0 24 24" fill="none"
               stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
@@ -410,16 +453,17 @@
             <p class="lead" data-reveal style="--d:.2s">Entre deux sessions de code, des mini-jeux ouverts à toutes les
               équipes. Chaque victoire rapporte des points bonus au classement.</p>
           </div>
-          <div class="cols-3" data-stagger>
+          <div class="jeux-grille" data-stagger>
             <div class="cell" data-reveal>
               <article class="game">
                 <div class="game__top">
                   <span class="game__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/><circle cx="12" cy="12" r="10"/></svg></span>
-                  <span class="game__pts">+50 pts</span>
+                  <span class="game__pts">10 pts max</span>
                 </div>
-                <h3>Quiz tech</h3>
-                <p>Langages, frameworks, culture geek : testez vos connaissances en équipe.</p>
-                <p class="game__time">Samedi · 18:00</p>
+                <h3>Vrai ou Faux</h3>
+                <p>15 affirmations sur l'informatique, 10 secondes chacune. Le serveur chronomètre et corrige.</p>
+                <p class="game__time"><a class="link-arrow" href="jeux/vrai-ou-faux/">Jouer maintenant
+                    <span aria-hidden="true">→</span></a></p>
               </article>
             </div>
             <div class="cell" data-reveal>
@@ -433,11 +477,11 @@
                       <path d="m14 4-4 16" />
                     </svg>
                   </span>
-                  <span class="game__pts">+10 pts max</span>
+                  <span class="game__pts">10 pts max</span>
                 </div>
-                <h3>Chasseur de Bugs C</h3>
-                <p>Trouvez les erreurs de compilation dans 10 bouts de code C. 1 point par erreur détectée.</p>
-                <p class="game__time"><a class="link-arrow" href="./JEUX/jean_lahoban/jeu_bugs.html">Jouer maintenant
+                <h3>Code Challenge</h3>
+                <p>10 algorithmes à trous en pseudocode, 30 secondes par question. Sortir de la page est surveillé.</p>
+                <p class="game__time"><a class="link-arrow" href="jeux/code-challenge/">Jouer maintenant
                     <span aria-hidden="true">→</span></a></p>
               </article>
             </div>
@@ -446,19 +490,52 @@
                 <div class="game__top">
                   <span class="game__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
                       stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M9 18V5l12-2v13" />
-                      <circle cx="6" cy="18" r="3" />
-                      <circle cx="18" cy="16" r="3" />
+                      <path d="M4 6h16" />
+                      <path d="M4 12h10" />
+                      <path d="M4 18h7" />
                     </svg></span>
-                  <span class="game__pts">+50 pts</span>
+                  <span class="game__pts">10 pts max</span>
                 </div>
-                <h3>Blind test</h3>
-                <p>Génériques de jeux vidéo et de séries pour tenir pendant la nuit de code.</p>
-                <p class="game__time">Dimanche · 02:00</p>
+                <h3>QCM Ultime</h3>
+                <p>10 questions d'informatique, 7 secondes chacune. Pas de pause, pas de retour en arrière.</p>
+                <p class="game__time"><a class="link-arrow" href="jeux/qcm-ultime/">Jouer maintenant
+                    <span aria-hidden="true">→</span></a></p>
+              </article>
+            </div>
+            <div class="cell" data-reveal>
+              <article class="game">
+                <div class="game__top">
+                  <span class="game__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="8" y="6" width="8" height="14" rx="4" />
+                      <path d="M4 11h4M16 11h4M4 17h4M16 17h4M9.5 4 11 6M14.5 4 13 6" />
+                    </svg></span>
+                  <span class="game__pts">10 pts max</span>
+                </div>
+                <h3>Chasseur de Bugs C</h3>
+                <p>Trouvez l'erreur de compilation dans 10 bouts de code C. 3 vies, 25 secondes par code.</p>
+                <p class="game__time"><a class="link-arrow" href="jeux/chasseur-bugs-c/">Jouer maintenant
+                    <span aria-hidden="true">→</span></a></p>
+              </article>
+            </div>
+            <div class="cell" data-reveal>
+              <article class="game">
+                <div class="game__top">
+                  <span class="game__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="m4 17 6-5-6-5" />
+                      <path d="M12 19h8" />
+                    </svg></span>
+                  <span class="game__pts">20 pts max</span>
+                </div>
+                <h3>Quiz Réseau &amp; Linux</h3>
+                <p>10 questions sur Linux, les ports réseau et Windows, 15 secondes chacune. 2 points par réponse.</p>
+                <p class="game__time"><a class="link-arrow" href="jeux/reseau-linux/">Jouer maintenant
+                    <span aria-hidden="true">→</span></a></p>
               </article>
             </div>
           </div>
-          <p class="cell note" data-reveal><a class="link-arrow" href="jeux.php">Voir tous les mini-jeux <span
+          <p class="cell note" data-reveal><a class="link-arrow" href="jeux.php">Voir toutes les épreuves et mes scores <span
                 aria-hidden="true">→</span></a></p>
         </div>
       </div>
@@ -477,52 +554,47 @@
               <span class="line"><span>Classement</span></span>
               <span class="line"><span><em>en direct</em></span></span>
             </h2>
-            <p class="lead" data-reveal style="--d:.2s">Suivez la progression des équipes pendant les 24 heures : jalons
-              validés, bonus des jeux et vote du jury.</p>
+            <p class="lead" data-reveal style="--d:.2s">Les points des cinq épreuves s'additionnent en temps réel.
+              Les <strong>10 premiers</strong> du classement général disputent la finale.</p>
           </div>
           <div class="cell" data-reveal>
             <table class="board">
-              <caption class="board__status"><span class="board__dot" aria-hidden="true"></span>Ouverture du classement
-                le 21 novembre à 11:00</caption>
+              <caption class="board__status">
+                <span class="board__dot" aria-hidden="true"></span>
+                <?= $classementErreur !== '' ? e($classementErreur) : 'Top 5 en direct · mis à jour à chaque partie' ?>
+              </caption>
               <thead>
                 <tr>
                   <th scope="col">Rang</th>
-                  <th scope="col">Équipe</th>
-                  <th scope="col">Défi</th>
+                  <th scope="col">Candidat</th>
                   <th scope="col" class="board__num">Points</th>
                 </tr>
               </thead>
               <tbody>
-                <tr>
-                  <td class="board__rank">01</td>
-                  <td class="board__team">Équipe à venir</td>
-                  <td class="board__muted">—</td>
-                  <td class="board__num board__muted">—</td>
-                </tr>
-                <tr>
-                  <td class="board__rank">02</td>
-                  <td class="board__team">Équipe à venir</td>
-                  <td class="board__muted">—</td>
-                  <td class="board__num board__muted">—</td>
-                </tr>
-                <tr>
-                  <td class="board__rank">03</td>
-                  <td class="board__team">Équipe à venir</td>
-                  <td class="board__muted">—</td>
-                  <td class="board__num board__muted">—</td>
-                </tr>
-                <tr>
-                  <td class="board__rank">04</td>
-                  <td class="board__team">Équipe à venir</td>
-                  <td class="board__muted">—</td>
-                  <td class="board__num board__muted">—</td>
-                </tr>
-                <tr>
-                  <td class="board__rank">05</td>
-                  <td class="board__team">Équipe à venir</td>
-                  <td class="board__muted">—</td>
-                  <td class="board__num board__muted">—</td>
-                </tr>
+                <?php for ($i = 0; $i < 5; $i++): ?>
+                  <?php $ligne = $top[$i] ?? null; ?>
+                  <tr>
+                    <td class="board__rank"><?= str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT) ?></td>
+                    <?php if ($ligne): ?>
+                      <td class="board__team">
+                        <span class="tdb-joueur">
+                          <span class="avatar avatar--mini" style="--teinte:<?= (int) $ligne['teinte'] ?>">
+                            <?php if ($ligne['avatar'] !== null): ?>
+                              <img src="<?= e($ligne['avatar']) ?>" alt="" width="42" height="42" loading="lazy">
+                            <?php else: ?>
+                              <span class="avatar__txt"><?= e($ligne['initiales']) ?></span>
+                            <?php endif; ?>
+                          </span>
+                          <span><?= e($ligne['nom']) ?></span>
+                        </span>
+                      </td>
+                      <td class="board__num"><?= (int) $ligne['total'] ?></td>
+                    <?php else: ?>
+                      <td class="board__team board__muted">Place à prendre</td>
+                      <td class="board__num board__muted">—</td>
+                    <?php endif; ?>
+                  </tr>
+                <?php endfor; ?>
               </tbody>
             </table>
           </div>
@@ -550,28 +622,28 @@
           </div>
           <div class="cols-4" data-stagger>
             <article class="cell prize prize--gold" data-reveal>
-              <div class="prize__media" data-reveal="clip"><img src="assets/phoenix.webp" alt="" width="849"
+              <div class="prize__media" data-reveal="clip"><img loading="lazy" src="assets/phoenix.webp" alt="" width="849"
                   height="804"></div>
               <p class="prize__rank">Premier prix</p>
               <h3>Phénix d'or</h3>
               <p>Trophée, récompense principale et accompagnement du projet.</p>
             </article>
             <article class="cell prize prize--silver" data-reveal>
-              <div class="prize__media" data-reveal="clip"><img src="assets/phoenix.webp" alt="" width="849"
+              <div class="prize__media" data-reveal="clip"><img loading="lazy" src="assets/phoenix.webp" alt="" width="849"
                   height="804"></div>
               <p class="prize__rank">Deuxième prix</p>
               <h3>Phénix d'argent</h3>
               <p>Trophée et récompenses pour l'équipe finaliste.</p>
             </article>
             <article class="cell prize prize--bronze" data-reveal>
-              <div class="prize__media" data-reveal="clip"><img src="assets/phoenix.webp" alt="" width="849"
+              <div class="prize__media" data-reveal="clip"><img loading="lazy" src="assets/phoenix.webp" alt="" width="849"
                   height="804"></div>
               <p class="prize__rank">Troisième prix</p>
               <h3>Phénix de bronze</h3>
               <p>Trophée et récompenses pour l'équipe sur le podium.</p>
             </article>
             <article class="cell prize prize--fire" data-reveal>
-              <div class="prize__media" data-reveal="clip"><img src="assets/phoenix.webp" alt="" width="849"
+              <div class="prize__media" data-reveal="clip"><img loading="lazy" src="assets/phoenix.webp" alt="" width="849"
                   height="804"></div>
               <p class="prize__rank">Prix du public</p>
               <h3>Phénix de feu</h3>
@@ -640,7 +712,7 @@
           <svg class="ring ring--glow" viewBox="0 0 400 400" aria-hidden="true">
             <circle cx="200" cy="200" r="176" id="cta-ring" />
           </svg>
-          <img src="assets/phoenix.webp" alt="" width="849" height="804">
+          <img loading="lazy" src="assets/phoenix.webp" alt="" width="849" height="804">
         </div>
         <h2 class="h2" data-reveal="lines">
           <span class="line"><span>Prêts à prendre</span></span>
@@ -649,8 +721,8 @@
         <p class="cta__text" data-reveal style="--d:.2s">Rejoignez l'escouade DevSquad et vivez 24 heures de création,
           de partage et de défis.</p>
         <div class="cta__actions" data-reveal style="--d:.3s">
-          <a class="btn btn--primary" href="inscription.php">
-            Je m'inscris
+          <a class="btn btn--primary" href="<?= $etudiant ? 'dashboard.php' : 'inscription.php' ?>">
+            <?= $etudiant ? 'Mon dashboard' : 'Je m\'inscris' ?>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
               stroke-linejoin="round" aria-hidden="true">
               <path d="M4 12h16M14 6l6 6-6 6" />
@@ -680,7 +752,8 @@
     </div>
   </footer>
 
-  <script src="js/main.js"></script>
+  <script src="<?= asset('js/ux.js') ?>" defer></script>
+  <script src="<?= asset('js/main.js') ?>" defer></script>
 </body>
 
 </html>

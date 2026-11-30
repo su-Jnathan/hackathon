@@ -1,0 +1,149 @@
+/* ============================================================
+   ux.css — couche d'ergonomie commune (site et espace joueur).
+   Ne redéfinit pas l'identité visuelle : les couleurs viennent de
+   style.css ou de dashboard.css selon la page. Classes en ux-.
+   ============================================================ */
+:root {
+  --ux-accent: var(--orange, var(--accent, #f77d27));
+  --ux-encre: #170a02;                     /* texte sur fond orange */
+  --ux-texte: var(--texte, var(--text, #f1eeeb));
+  --ux-erreur: #ff8577;
+  --ux-duree: 200ms;
+}
+
+/* ---------- Focus clavier ---------- */
+:focus-visible {
+  outline: 2px solid var(--ux-accent);
+  outline-offset: 3px;
+}
+
+.btn--primary:focus-visible,
+.btn--plein:focus-visible,
+.btn-principal:focus-visible,
+.btn-jouer:focus-visible,
+.nav__cta:focus-visible {
+  outline-color: #fff;
+}
+
+.champ input:focus-visible,
+.recherche input:focus-visible,
+.adm-outils .adm-recherche:focus-visible {
+  outline: 2px solid var(--ux-accent);
+  outline-offset: 1px;
+}
+
+/* ---------- Boutons : appui, en cours, désactivé ---------- */
+.btn:active,
+.btn-principal:active,
+.btn-jouer:active,
+.adm-btn:active {
+  transform: translateY(1px);
+}
+
+button:disabled,
+button[aria-busy="true"] {
+  cursor: not-allowed;
+}
+
+.btn:disabled,
+.btn[aria-busy="true"],
+.adm-btn:disabled {
+  opacity: 0.65;
+  transform: none;
+}
+
+button[aria-busy="true"]::after {
+  content: "";
+  display: inline-block;
+  width: 0.9em;
+  height: 0.9em;
+  margin-left: 0.6em;
+  vertical-align: -0.1em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: ux-tour 0.8s linear infinite;
+}
+
+@keyframes ux-tour { to { transform: rotate(360deg); } }
+
+/* ---------- Formulaires ---------- */
+.ux-erreur {
+  display: block;
+  font-size: max(0.85em, 13px);
+  line-height: 1.4;
+  color: var(--ux-erreur);
+}
+
+.ux-erreur:empty { display: none; }
+
+.champ input[aria-invalid="true"] { border-color: var(--ux-erreur); }
+
+/* En dessous de 16 px, iOS zoome dans la page à chaque saisie. */
+@media (max-width: 768px) {
+  .champ input,
+  .champ select,
+  .recherche input,
+  .adm-outils .adm-recherche {
+    font-size: 16px;
+  }
+}
+
+/* ---------- Messages et cas vides ---------- */
+.ux-action {
+  display: inline-block;
+  margin-left: 0.8em;
+  padding: 0.2em 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.ux-vide {
+  grid-column: 1 / -1;
+  padding: 24px 0;
+  color: var(--ux-texte);
+}
+
+.ux-lecteur {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.ux-pause {
+  position: absolute;
+  right: 14px;
+  top: 12px;
+  z-index: 3;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  font-size: 11px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* Vitrine, petit écran : la déconnexion passe dans le menu plein écran. */
+.menu-btn { flex: none; }
+@media (max-width: 479px) {
+  .nav__cta.ux-sortie { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button[aria-busy="true"]::after { animation-duration: 2.4s; }
+}
+
+/* Profil : les raccourcis de la bannière passaient sous le bouton « Jouer ». */
+.pcarte__liens { top: 16px; bottom: auto; }

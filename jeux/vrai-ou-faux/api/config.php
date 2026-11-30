@@ -5,22 +5,14 @@
  * Ce fichier ne s'exécute jamais seul : il est inclus par les endpoints
  * du dossier `api/` et par la page `quiz.php`. Il ne doit rien afficher.
  *
- * Connexion : PDO / MySQL, sur la base existante `hackathon_uiya_l1`.
- * Aucun autre fichier de connexion n'existait dans le projet : celui-ci
- * est donc le point d'entrée unique vers la base pour le quiz.
+ * Connexion à la base et session : le quiz utilise le socle commun du
+ * projet (includes/db.php et includes/auth.php), comme les autres jeux.
+ * Les identifiants MySQL ne sont donc écrits qu'une seule fois.
  */
 
 declare(strict_types=1);
 
-/* ============================================================
-   BASE DE DONNÉES — à adapter si vos identifiants diffèrent
-   ============================================================ */
-const DB_HOST = '127.0.0.1';
-const DB_PORT = 3306;
-const DB_NAME = 'hackathon_uiya_l1';
-const DB_USER = 'root';
-const DB_PASS = '';
-const DB_CHARSET = 'utf8mb4';
+require_once __DIR__ . '/../../../includes/auth.php';
 
 /* ============================================================
    PARAMÈTRES DU JEU — tout se règle ici
@@ -30,24 +22,12 @@ const QUIZ_DUREE_SECONDES = 10;                     // chrono par question
 const QUIZ_SCORE_MAX = 10;                          // score maximal d'une partie
 const QUIZ_GRACE_MS = 1500;                         // tolérance réseau avant de compter un temps écoulé
 const QUIZ_JEU_NOM = 'Vrai ou Faux — Culture informatique';
-const QUIZ_PSEUDO_MIN = 2;
-const QUIZ_PSEUDO_MAX = 20;
 
 /** Répartition imposée : 5 faciles, 6 moyennes, 4 difficiles. */
 const QUIZ_REPARTITION = [
     'facile' => 5,
     'moyen' => 6,
     'difficile' => 4,
-];
-
-/** Filières proposées à l'inscription rapide (la table `etudiants` l'exige). */
-const QUIZ_FILIERES = [
-    'Génie Logiciel (IGL)',
-    'Réseaux et Télécommunications',
-    'Cybersécurité',
-    'Data Science & IA',
-    'Génie Informatique',
-    'Autre',
 ];
 
 const QUIZ_FILIERE_DEFAUT = 'Non renseignée';
@@ -97,6 +77,9 @@ function quiz_json(array $payload, int $status = 200): void
     header('Cache-Control: no-store, max-age=0');
     header('X-Content-Type-Options: nosniff');
     header('Referrer-Policy: no-referrer');
+    if (isset($payload['erreur'])) {
+        $payload += ['message' => $payload['erreur']];
+    }
     echo json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
     exit;
 }
@@ -136,6 +119,10 @@ function quiz_require_post(): void
         header('Allow: POST');
         quiz_fail('Méthode non autorisée.', 405);
     }
+    if (!securite_meme_origine()) {
+        securite_journal('origine refusée', ['api' => 'vrai-ou-faux']);
+        quiz_fail('Requête refusée.', 403);
+    }
 }
 
 /** Lit le corps JSON (taille limitée) et renvoie un tableau associatif. */
@@ -154,47 +141,22 @@ function quiz_json_body(): array
     return $data;
 }
 
-/** Valide et normalise le pseudo (2 à 20 caractères, pas de HTML). */
-function quiz_clean_pseudo($value): string
-{
-    if (!is_string($value)) {
-        quiz_fail('Choisis un pseudo.', 422);
-    }
-
-    $pseudo = preg_replace('/\s+/u', ' ', trim($value));
-    if (!is_string($pseudo)) {
-        quiz_fail('Ce pseudo n’est pas valide.', 422);
-    }
-
-    $length = mb_strlen($pseudo);
-    if ($length < QUIZ_PSEUDO_MIN || $length > QUIZ_PSEUDO_MAX) {
-        quiz_fail('Le pseudo doit contenir entre ' . QUIZ_PSEUDO_MIN . ' et ' . QUIZ_PSEUDO_MAX . ' caractères.', 422);
-    }
-
-    if (!preg_match('/^[\p{L}\p{N} _.\-\'’]+$/u', $pseudo)) {
-        quiz_fail('Le pseudo ne peut contenir que des lettres, des chiffres, des espaces, des points, des tirets et des underscores.', 422);
-    }
-
-    return $pseudo;
-}
-
-/** La filière doit appartenir à la liste ; sinon on reste neutre. */
-function quiz_clean_filiere($value): string
-{
-    if (is_string($value) && in_array($value, QUIZ_FILIERES, true)) {
-        return $value;
-    }
-
-    return QUIZ_FILIERE_DEFAUT;
-}
-
 /**
- * Pseudo généré automatiquement : la page de démarrage ne demande plus
- * rien au joueur, mais le classement a toujours besoin d'un nom lisible.
+ * Candidat connecté, ou erreur 401.
+ * Le joueur n'est jamais envoyé par le navigateur : il vient de la session,
+ * ce qui empêche de marquer des points au nom de quelqu'un d'autre.
  */
-function quiz_anonymous_pseudo(): string
+function quiz_etudiant(): array
 {
-    return 'Joueur ' . strtoupper(bin2hex(random_bytes(3)));
+    $etudiant = auth_etudiant();
+    if ($etudiant === null) {
+        quiz_fail('Connecte-toi pour jouer : ton score doit être rattaché à ton compte.', 401);
+    }
+    if ($etudiant['statut_competition'] === 'Elimine') {
+        quiz_fail('Ce compte est éliminé de la compétition.', 403);
+    }
+
+    return $etudiant;
 }
 
 /** Récupère et valide le jeton de partie envoyé par le navigateur. */
@@ -211,29 +173,10 @@ function quiz_token_from(array $body): string
 /* ============================================================
    BASE DE DONNÉES
    ============================================================ */
+/** Connexion partagée avec le reste du projet (includes/db.php). */
 function quiz_pdo(): PDO
 {
-    static $pdo = null;
-
-    if ($pdo instanceof PDO) {
-        return $pdo;
-    }
-
-    $dsn = sprintf(
-        'mysql:host=%s;port=%d;dbname=%s;charset=%s',
-        DB_HOST,
-        DB_PORT,
-        DB_NAME,
-        DB_CHARSET
-    );
-
-    $pdo = new PDO($dsn, DB_USER, DB_PASS, [
-        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-        PDO::ATTR_EMULATE_PREPARES => false,
-    ]);
-
-    return $pdo;
+    return db();
 }
 
 /** Le jeu existe-t-il dans la table `jeux` ? */
@@ -307,13 +250,15 @@ function quiz_question_by_id(PDO $pdo, int $idQuestion): array
 
 /**
  * Charge une partie par son jeton.
+ * Elle doit appartenir au candidat connecté : connaître le jeton ne suffit pas.
  * $verrou = true pose un SELECT ... FOR UPDATE (à utiliser dans une transaction).
  */
 function quiz_partie_by_token(PDO $pdo, string $token, bool $verrou = false): array
 {
-    $sql = 'SELECT * FROM quiz_parties WHERE token = ? LIMIT 1' . ($verrou ? ' FOR UPDATE' : '');
+    $idEtudiant = (int) quiz_etudiant()['id_etudiant'];
+    $sql = 'SELECT * FROM quiz_parties WHERE token = ? AND id_etudiant = ? LIMIT 1' . ($verrou ? ' FOR UPDATE' : '');
     $stmt = $pdo->prepare($sql);
-    $stmt->execute([$token]);
+    $stmt->execute([$token, $idEtudiant]);
     $partie = $stmt->fetch();
 
     if (!$partie) {

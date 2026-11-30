@@ -1,3 +1,16 @@
+<?php
+/**
+ * Page du jeu « Chasseur de bugs C ».
+ * Accès réservé aux candidats connectés : le score est enregistré au nom
+ * du compte en session, jamais d'un identifiant envoyé par le navigateur.
+ */
+
+declare(strict_types=1);
+
+require __DIR__ . '/../../includes/auth.php';
+
+$etudiant = auth_exiger('../../');
+?>
 <!DOCTYPE html>
 <html lang="fr">
 
@@ -6,14 +19,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Chasseur de Bugs — DevSquad Hackathon</title>
     <meta name="theme-color" content="#1d1612">
-    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <link rel="icon" type="image/webp" href="../../assets/phoenix.webp">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Poppins:wght@400;500;600;700&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+        integrity="sha384-/o6I2CkkWC//PSjvWC/eYN7l3xM3tJm8ZzVkCOfp//W05QcE3mlGskpoHB6XqI+B" crossorigin="anonymous">
+    <link rel="stylesheet" href="<?= asset('../../css/style.css') ?>">
+    <link rel="stylesheet" href="<?= asset('../../css/ux.css') ?>">
 
     <style>
         :root {
@@ -161,10 +176,10 @@
 
     <!-- ===== Navigation ===== -->
     <header class="nav" id="nav">
-        <a class="logo" href="index.html#top" aria-label="DevSquad, accueil"><span>Dev</span><span>Squad</span></a>
+        <a class="logo" href="../../dashboard.php" aria-label="DevSquad, accueil"><span>Dev</span><span>Squad</span></a>
         <nav class="nav__actions" aria-label="Navigation principale">
-            <a class="nav__cta nav__cta--ghost" href="index.html#jeux">Accueil Jeux</a>
-            <a class="nav__cta" href="classement.php">Classement</a>
+            <a class="nav__cta nav__cta--ghost" href="../../jeux.php">Mes jeux</a>
+            <a class="nav__cta" href="../../classement-direct.php">Classement</a>
         </nav>
         <button class="menu-btn" id="menu-btn" type="button" aria-controls="menu" aria-expanded="false"
             aria-label="Ouvrir le menu">
@@ -189,14 +204,14 @@
             <button class="menu__close" id="menu-close" type="button">Fermer ✕</button>
         </div>
         <ol class="menu__list">
-            <li><a href="index.html#apropos"><small>01</small>À propos</a></li>
-            <li><a href="index.html#programme"><small>02</small>Programme</a></li>
-            <li><a href="index.html#defis"><small>03</small>Défis</a></li>
-            <li><a href="index.html#jeux"><small>04</small>Jeux</a></li>
-            <li><a href="classement.php"><small>05</small>Classement</a></li>
-            <li><a href="index.html#prix"><small>06</small>Prix</a></li>
-            <li><a href="index.html#faq"><small>07</small>FAQ</a></li>
-            <li><a href="index.html#inscription"><small>08</small>Inscription</a></li>
+            <li><a href="../../dashboard.php"><small>01</small>Dashboard</a></li>
+            <li><a href="../../jeux.php"><small>02</small>Mes jeux</a></li>
+            <li><a href="../../classement-direct.php"><small>03</small>Classement</a></li>
+            <li><a href="../../profil.php"><small>04</small>Mon profil</a></li>
+            <li><a href="../../parametres.php"><small>05</small>Paramètres</a></li>
+            <li><a href="../../index.php"><small>06</small>Site du hackathon</a></li>
+            <li><a href="../../index.php#faq"><small>07</small>Aide</a></li>
+            <li><a href="../../deconnexion.php"><small>08</small>Déconnexion</a></li>
         </ol>
         <p class="menu__foot">Édition 2026 · Hackathon UIYA L1</p>
     </div>
@@ -228,21 +243,27 @@
                 </p>
             </div>
 
+            <noscript><p class="game-desc"><strong>Activez JavaScript dans votre navigateur pour jouer.</strong></p></noscript>
             <div class="choices-list" id="zone-interaction">
-                <button class="btn btn--primary" type="button" onclick="demarrerPartie()">
+                <button class="btn btn--primary" type="button" id="btn-demarrer">
                     <i class="fa-solid fa-play"></i> Lancer le défi (10 codes)
                 </button>
             </div>
         </div>
 
         <div class="game-footer-nav">
-            <a class="link-arrow" href="../../index.html">← Retour à l'accueil</a>
-            <span style="color: var(--text-muted); font-size: 0.85rem;">Barème : 10 pts max</span>
+            <a class="link-arrow" href="../../dashboard.php">← Retour au dashboard</a>
+            <span style="color: var(--text-muted); font-size: 0.85rem;">
+                Candidat : <?= htmlspecialchars($etudiant['prenoms'] . ' ' . $etudiant['nom'], ENT_QUOTES, 'UTF-8') ?>
+                · Barème : 10 pts max
+            </span>
         </div>
     </main>
 
-    <script src="../../js/main.js"></script>
-    <script src="jeu_chasseur_bugs.js"></script>
+    <script src="<?= asset('../../js/main.js') ?>"></script>
+    <script src="<?= asset('../../js/ux.js') ?>"></script>
+    <script src="<?= asset('../../js/epreuve.js') ?>"></script>
+    <script src="<?= asset('jeu.js') ?>"></script>
 </body>
 
 </html>
