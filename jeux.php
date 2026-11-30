@@ -20,7 +20,7 @@ $etudiant = auth_exiger();
 $moi = (int) $etudiant['id_etudiant'];
 
 /** Rythme du carrousel, en millisecondes. */
-const JEUX_DEFILEMENT = 2000;
+const JEUX_DEFILEMENT = 5000;
 
 $erreur = '';
 $epreuves = [];
@@ -70,7 +70,7 @@ try {
     }
 } catch (PDOException $e) {
     error_log('[jeux] ' . $e->getMessage());
-    $erreur = 'La liste des épreuves est indisponible : importez db/schema.sql puis rechargez la page.';
+    $erreur = 'La liste des épreuves est momentanément indisponible.';
 }
 
 // Bannière : les épreuves installées, dans l'ordre de mise en avant.
@@ -84,7 +84,7 @@ foreach (JEUX_VEDETTE as $cle) {
 app_entete('Mes jeux', 'jeux', [], 'tableau');
 ?>
 
-      <?php app_message('erreur', $erreur); ?>
+      <?php app_message('erreur', $erreur, 'jeux.php'); ?>
 
       <!-- ---------- Bannière défilante ---------- -->
       <?php if ($diapos !== []): ?>
@@ -98,7 +98,7 @@ app_entete('Mes jeux', 'jeux', [], 'tableau');
 
               <div class="heros__contenu">
                 <p class="heros__etiquette">
-                  <?= $diapo['joue'] ? 'Épreuve terminée' : $diapo['categorie'] . ' · ' . $diapo['niveau'] ?>
+                  <?= $diapo['joue'] ? 'Épreuve terminée' : e($diapo['categorie'] . ' · ' . $diapo['niveau']) ?>
                 </p>
                 <?php if ($i === 0): ?>
                   <h1 class="heros__titre"><?= e($diapo['titre']) ?> <span><?= e($diapo['accent']) ?></span></h1>

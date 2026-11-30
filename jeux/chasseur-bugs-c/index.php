@@ -25,8 +25,10 @@ $etudiant = auth_exiger('../../');
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Poppins:wght@400;500;600;700&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+        integrity="sha384-/o6I2CkkWC//PSjvWC/eYN7l3xM3tJm8ZzVkCOfp//W05QcE3mlGskpoHB6XqI+B" crossorigin="anonymous">
     <link rel="stylesheet" href="<?= asset('../../css/style.css') ?>">
+    <link rel="stylesheet" href="<?= asset('../../css/ux.css') ?>">
 
     <style>
         :root {
@@ -241,8 +243,9 @@ $etudiant = auth_exiger('../../');
                 </p>
             </div>
 
+            <noscript><p class="game-desc"><strong>Activez JavaScript dans votre navigateur pour jouer.</strong></p></noscript>
             <div class="choices-list" id="zone-interaction">
-                <button class="btn btn--primary" type="button" onclick="demarrerPartie()">
+                <button class="btn btn--primary" type="button" id="btn-demarrer">
                     <i class="fa-solid fa-play"></i> Lancer le défi (10 codes)
                 </button>
             </div>
@@ -258,6 +261,8 @@ $etudiant = auth_exiger('../../');
     </main>
 
     <script src="<?= asset('../../js/main.js') ?>"></script>
+    <script src="<?= asset('../../js/ux.js') ?>"></script>
+    <script src="<?= asset('../../js/epreuve.js') ?>"></script>
     <script src="<?= asset('jeu.js') ?>"></script>
 </body>
 

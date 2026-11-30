@@ -13,6 +13,7 @@ $nomComplet = htmlspecialchars($etudiant['prenoms'] . ' ' . $etudiant['nom'], EN
 <title>Code Challenge Evolution</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Poppins:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="<?= asset('../../css/style.css') ?>">
+<link rel="stylesheet" href="<?= asset('../../css/ux.css') ?>">
 <link rel="stylesheet" href="<?= asset('game.css') ?>">
 </head>
 <body class="cc">
@@ -20,7 +21,7 @@ $nomComplet = htmlspecialchars($etudiant['prenoms'] . ' ' . $etudiant['nom'], EN
 <button id="son" class="cc-son" type="button">Son : oui</button>
 
 <div id="s-consignes" class="cc-screen is-on">
-  <img class="cc-phenix" src="image/phenix.jpeg" alt="Phénix">
+  <img class="cc-phenix" src="image/phenix.jpeg" alt="Phénix" width="257" height="257">
   <h1 class="cc-title">Code Challenge Evolution</h1>
   <p class="cc-muted">Phase éliminatoire · L1 Informatique</p>
   <ul class="cc-rules">
@@ -31,6 +32,7 @@ $nomComplet = htmlspecialchars($etudiant['prenoms'] . ' ' . $etudiant['nom'], EN
     <li>Les tableaux commencent à l'indice 1. Entrée = trou suivant / valider.</li>
     <li>Quitter la page est surveillé : 1er et 2e avertissement, 3e sortie = fin de l'épreuve.</li>
   </ul>
+  <noscript><p class="cc-muted"><strong>Active JavaScript dans ton navigateur pour jouer.</strong></p></noscript>
   <p class="cc-muted">Candidat : <?= $nomComplet ?></p>
   <input id="nom" type="hidden" value="<?= $nomComplet ?>">
   <div class="cc-row">
@@ -53,7 +55,7 @@ $nomComplet = htmlspecialchars($etudiant['prenoms'] . ' ' . $etudiant['nom'], EN
 </div>
 
 <div id="s-resultat" class="cc-screen">
-  <img class="cc-phenix" src="image/phenix.jpeg" alt="Phénix">
+  <img class="cc-phenix" src="image/phenix.jpeg" alt="Phénix" width="257" height="257">
   <h2 id="r-score" class="cc-title"></h2>
   <p id="r-detail" class="cc-muted"></p>
   <ul id="r-liste" class="cc-liste"></ul>
@@ -63,8 +65,9 @@ $nomComplet = htmlspecialchars($etudiant['prenoms'] . ' ' . $etudiant['nom'], EN
   </div>
 </div>
 
-<div id="alerte" class="cc-alerte"><div><h2 id="a-t"></h2><p id="a-p"></p><button id="a-ok" class="cc-btn" type="button">Reprendre</button></div></div>
+<div id="alerte" class="cc-alerte"><div role="alertdialog" aria-labelledby="a-t" aria-describedby="a-p"><h2 id="a-t"></h2><p id="a-p"></p><button id="a-ok" class="cc-btn" type="button">Reprendre</button></div></div>
 
+<script src="<?= asset('../../js/ux.js') ?>"></script>
 <script src="<?= asset('api_client.js') ?>"></script>
 <script src="<?= asset('fond.js') ?>"></script>
 <script src="<?= asset('script.js') ?>"></script>

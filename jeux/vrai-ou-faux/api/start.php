@@ -26,6 +26,11 @@ quiz_handle(static function (): void {
     $jeu = quiz_game($pdo);
     $idJeu = (int) $jeu['id_jeu'];
 
+    // Un seul départ à la fois par candidat : deux sessions simultanées ne peuvent
+    // pas ouvrir deux parties (l'une servirait à découvrir les réponses de l'autre).
+    $pdo->beginTransaction();
+    $pdo->prepare('SELECT id_etudiant FROM etudiants WHERE id_etudiant = ? FOR UPDATE')->execute([$idEtudiant]);
+
     // --- Épreuve déjà passée : le score est définitif ---
     $stmt = $pdo->prepare(
         'SELECT score_dix, bonnes_reponses FROM scores_jeux
@@ -61,6 +66,8 @@ quiz_handle(static function (): void {
             $maj = $pdo->prepare('UPDATE quiz_parties SET question_debut_ms = ? WHERE id_partie = ?');
             $maj->execute([$debutMs, (int) $partie['id_partie']]);
         }
+
+        $pdo->commit();
 
         $stats = quiz_partie_stats($pdo, (int) $partie['id_partie']);
         $question = quiz_question_by_id($pdo, $ordre[$index]);
@@ -101,6 +108,7 @@ quiz_handle(static function (): void {
         $debutMs,
         quiz_utc_now(),
     ]);
+    $pdo->commit();
 
     quiz_json([
         'ok' => true,

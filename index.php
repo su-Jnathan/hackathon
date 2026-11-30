@@ -14,13 +14,17 @@ require __DIR__ . '/includes/classement.php';
 
 $etudiant = auth_etudiant();
 
+// Adresses complètes (https://…) des réseaux sociaux ; vide = non affiché.
+$reseaux = ['instagram' => '', 'x' => '', 'facebook' => ''];
+
 $top = [];
 $classementErreur = '';
 try {
     $donnees = classement_donnees($etudiant ? (int) $etudiant['id_etudiant'] : null);
     $top = array_slice($donnees['joueurs'], 0, 5);
 } catch (PDOException $e) {
-    $classementErreur = 'Le classement s’affichera dès l’import de db/schema.sql.';
+    error_log('[accueil] ' . $e->getMessage());
+    $classementErreur = 'Classement momentanément indisponible.';
 }
 ?>
 <!DOCTYPE html>
@@ -46,12 +50,13 @@ try {
 
   <link rel="stylesheet" href="<?= asset('css/style.css') ?>">
   <link rel="stylesheet" href="<?= asset('css/pages.css') ?>">
+  <link rel="stylesheet" href="<?= asset('css/ux.css') ?>">
 </head>
 
 <body>
   <!-- ===== Intro vidéo (sans son), jouée avant l'affichage du site ===== -->
   <div class="intro" id="intro">
-    <video class="intro__video" id="intro-video" src="assets/video2.mp4" muted playsinline preload="auto"
+    <video class="intro__video" id="intro-video" src="assets/video2.mp4" muted playsinline preload="none"
       aria-hidden="true"></video>
     <button class="intro__skip" id="intro-skip" type="button">Passer l'intro <span aria-hidden="true">→</span></button>
     <div class="intro__bar" id="intro-bar" aria-hidden="true"></div>
@@ -68,7 +73,7 @@ try {
     <nav class="nav__actions" aria-label="Navigation principale">
       <?php if ($etudiant): ?>
         <span class="nav__user" title="<?= e($etudiant['email']) ?>"><?= e($etudiant['prenoms'] . ' ' . $etudiant['nom']) ?></span>
-        <a class="nav__cta nav__cta--ghost" href="deconnexion.php">Déconnexion</a>
+        <a class="nav__cta nav__cta--ghost ux-sortie" href="deconnexion.php">Déconnexion</a>
         <a class="nav__cta" href="dashboard.php">Mon dashboard</a>
       <?php else: ?>
         <a class="nav__cta nav__cta--ghost" href="connexion.php">Connexion</a>
@@ -118,6 +123,10 @@ try {
       <li><a href="#prix"><small>06</small>Prix</a></li>
       <li><a href="#faq"><small>07</small>FAQ</a></li>
       <li><a href="#inscription"><small>08</small>Inscription</a></li>
+      <?php if ($etudiant): ?>
+        <li><a href="dashboard.php"><small>09</small>Mon dashboard</a></li>
+        <li><a href="deconnexion.php"><small>10</small>Déconnexion</a></li>
+      <?php endif; ?>
     </ol>
     <p class="menu__foot">Édition 2026 · 21 – 22 novembre</p>
   </div>
@@ -184,23 +193,25 @@ try {
       </div>
 
       <div class="hero__bottom">
-        <!-- À MODIFIER : remplacez "#" par les liens de vos réseaux sociaux -->
+        <!-- À MODIFIER : renseignez $reseaux en haut du fichier ; sans adresse, rien ne s'affiche -->
+        <?php if (array_filter($reseaux) !== []): ?>
         <ul class="socials" aria-label="Réseaux sociaux">
-          <li><a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          <?php if ($reseaux['instagram'] !== ''): ?><li><a href="<?= e($reseaux['instagram']) ?>" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
                 stroke-width="1.8" aria-hidden="true">
                 <rect x="3" y="3" width="18" height="18" rx="5" />
                 <circle cx="12" cy="12" r="4" />
                 <circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none" />
-              </svg></a></li>
-          <li><a href="#" aria-label="X (Twitter)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              </svg></a></li><?php endif; ?>
+          <?php if ($reseaux['x'] !== ''): ?><li><a href="<?= e($reseaux['x']) ?>" rel="noopener noreferrer" aria-label="X (Twitter)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path
                   d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.9 3h6.4l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.2 4.7H5.4l11.3 14.5Z" />
-              </svg></a></li>
-          <li><a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              </svg></a></li><?php endif; ?>
+          <?php if ($reseaux['facebook'] !== ''): ?><li><a href="<?= e($reseaux['facebook']) ?>" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path
                   d="M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3a21 21 0 0 0-2.3-.1c-2.3 0-3.9 1.4-3.9 4V10.4H7.8v3h2.6V21h3.1Z" />
-              </svg></a></li>
+              </svg></a></li><?php endif; ?>
         </ul>
+        <?php endif; ?>
         <nav class="pager" aria-label="Aller à une section">
           <a class="pager__arrow" href="#top" aria-label="Haut de page"><svg viewBox="0 0 24 24" fill="none"
               stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
@@ -507,6 +518,22 @@ try {
                     <span aria-hidden="true">→</span></a></p>
               </article>
             </div>
+            <div class="cell" data-reveal>
+              <article class="game">
+                <div class="game__top">
+                  <span class="game__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="m4 17 6-5-6-5" />
+                      <path d="M12 19h8" />
+                    </svg></span>
+                  <span class="game__pts">20 pts max</span>
+                </div>
+                <h3>Quiz Réseau &amp; Linux</h3>
+                <p>10 questions sur Linux, les ports réseau et Windows, 15 secondes chacune. 2 points par réponse.</p>
+                <p class="game__time"><a class="link-arrow" href="jeux/reseau-linux/">Jouer maintenant
+                    <span aria-hidden="true">→</span></a></p>
+              </article>
+            </div>
           </div>
           <p class="cell note" data-reveal><a class="link-arrow" href="jeux.php">Voir toutes les épreuves et mes scores <span
                 aria-hidden="true">→</span></a></p>
@@ -527,7 +554,7 @@ try {
               <span class="line"><span>Classement</span></span>
               <span class="line"><span><em>en direct</em></span></span>
             </h2>
-            <p class="lead" data-reveal style="--d:.2s">Les points des quatre épreuves s'additionnent en temps réel.
+            <p class="lead" data-reveal style="--d:.2s">Les points des cinq épreuves s'additionnent en temps réel.
               Les <strong>10 premiers</strong> du classement général disputent la finale.</p>
           </div>
           <div class="cell" data-reveal>
@@ -540,7 +567,6 @@ try {
                 <tr>
                   <th scope="col">Rang</th>
                   <th scope="col">Candidat</th>
-                  <th scope="col">Filière</th>
                   <th scope="col" class="board__num">Points</th>
                 </tr>
               </thead>
@@ -554,7 +580,7 @@ try {
                         <span class="tdb-joueur">
                           <span class="avatar avatar--mini" style="--teinte:<?= (int) $ligne['teinte'] ?>">
                             <?php if ($ligne['avatar'] !== null): ?>
-                              <img src="<?= e($ligne['avatar']) ?>" alt="" loading="lazy">
+                              <img src="<?= e($ligne['avatar']) ?>" alt="" width="42" height="42" loading="lazy">
                             <?php else: ?>
                               <span class="avatar__txt"><?= e($ligne['initiales']) ?></span>
                             <?php endif; ?>
@@ -562,11 +588,9 @@ try {
                           <span><?= e($ligne['nom']) ?></span>
                         </span>
                       </td>
-                      <td class="board__muted"><?= e($ligne['filiere']) ?></td>
                       <td class="board__num"><?= (int) $ligne['total'] ?></td>
                     <?php else: ?>
                       <td class="board__team board__muted">Place à prendre</td>
-                      <td class="board__muted">—</td>
                       <td class="board__num board__muted">—</td>
                     <?php endif; ?>
                   </tr>
@@ -598,28 +622,28 @@ try {
           </div>
           <div class="cols-4" data-stagger>
             <article class="cell prize prize--gold" data-reveal>
-              <div class="prize__media" data-reveal="clip"><img src="assets/phoenix.webp" alt="" width="849"
+              <div class="prize__media" data-reveal="clip"><img loading="lazy" src="assets/phoenix.webp" alt="" width="849"
                   height="804"></div>
               <p class="prize__rank">Premier prix</p>
               <h3>Phénix d'or</h3>
               <p>Trophée, récompense principale et accompagnement du projet.</p>
             </article>
             <article class="cell prize prize--silver" data-reveal>
-              <div class="prize__media" data-reveal="clip"><img src="assets/phoenix.webp" alt="" width="849"
+              <div class="prize__media" data-reveal="clip"><img loading="lazy" src="assets/phoenix.webp" alt="" width="849"
                   height="804"></div>
               <p class="prize__rank">Deuxième prix</p>
               <h3>Phénix d'argent</h3>
               <p>Trophée et récompenses pour l'équipe finaliste.</p>
             </article>
             <article class="cell prize prize--bronze" data-reveal>
-              <div class="prize__media" data-reveal="clip"><img src="assets/phoenix.webp" alt="" width="849"
+              <div class="prize__media" data-reveal="clip"><img loading="lazy" src="assets/phoenix.webp" alt="" width="849"
                   height="804"></div>
               <p class="prize__rank">Troisième prix</p>
               <h3>Phénix de bronze</h3>
               <p>Trophée et récompenses pour l'équipe sur le podium.</p>
             </article>
             <article class="cell prize prize--fire" data-reveal>
-              <div class="prize__media" data-reveal="clip"><img src="assets/phoenix.webp" alt="" width="849"
+              <div class="prize__media" data-reveal="clip"><img loading="lazy" src="assets/phoenix.webp" alt="" width="849"
                   height="804"></div>
               <p class="prize__rank">Prix du public</p>
               <h3>Phénix de feu</h3>
@@ -688,7 +712,7 @@ try {
           <svg class="ring ring--glow" viewBox="0 0 400 400" aria-hidden="true">
             <circle cx="200" cy="200" r="176" id="cta-ring" />
           </svg>
-          <img src="assets/phoenix.webp" alt="" width="849" height="804">
+          <img loading="lazy" src="assets/phoenix.webp" alt="" width="849" height="804">
         </div>
         <h2 class="h2" data-reveal="lines">
           <span class="line"><span>Prêts à prendre</span></span>
@@ -728,7 +752,8 @@ try {
     </div>
   </footer>
 
-  <script src="<?= asset('js/main.js') ?>"></script>
+  <script src="<?= asset('js/ux.js') ?>" defer></script>
+  <script src="<?= asset('js/main.js') ?>" defer></script>
 </body>
 
 </html>

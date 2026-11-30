@@ -1,0 +1,49 @@
+/* ============================================================
+   QUIZ RÉSEAU & LINUX — compléments
+   Tout le style vient de ../qcm-ultime/hackjeu.css. Ici : uniquement
+   ce que le QCM n'a pas (verdict sur les réponses, correction).
+   Vert et rouge : --vert et --rouge de css/dashboard.css.
+   ============================================================ */
+
+:root {
+  --vert: #3ddc84;
+  --rouge: #ff4d4d;
+}
+
+/* ---------- Verdict ---------- */
+.answer-btn.bonne { border-color: var(--vert); background: rgba(61, 220, 132, .18); box-shadow: 0 0 16px rgba(61, 220, 132, .3); }
+.answer-btn.bonne .answer-letter { background: var(--vert); color: #000; }
+.answer-btn.bonne::before, .answer-btn.bonne::after { border-color: var(--vert); }
+.answer-btn.mauvaise { border-color: var(--rouge); background: rgba(255, 77, 77, .18); box-shadow: 0 0 16px rgba(255, 77, 77, .3); }
+.answer-btn.mauvaise .answer-letter { background: var(--rouge); color: #000; }
+.answer-btn.mauvaise::before, .answer-btn.mauvaise::after { border-color: var(--rouge); }
+/* La bonne réponse reste bien lisible, même si elle n'a pas été choisie. */
+.answer-btn.bonne:disabled { opacity: 1; }
+
+/* Même bandeau que le QCM, placé en bas : au centre, il cacherait la bonne réponse. */
+.feedback { top: 88%; }
+
+/* ---------- Fin de partie ---------- */
+.score-message { margin-bottom: 18px; }
+
+.corrections {
+  width: min(100%, 680px); max-height: 24vh; overflow-y: auto;
+  margin-bottom: clamp(18px, 3vh, 28px); padding: 0 16px;
+  list-style: none; text-align: left;
+  background: rgba(255, 102, 0, .05); border: 1px solid var(--orange-dim);
+  overscroll-behavior: contain;
+}
+/* Barres de défilement aux couleurs du jeu */
+#score-screen, .corrections { color-scheme: dark; scrollbar-width: thin; scrollbar-color: var(--orange-dim) transparent; }
+.corrections[hidden] { display: none; }
+.corrections li { padding: 12px 0; font-size: clamp(.78rem, .6vw + .6rem, .92rem); line-height: 1.6; }
+.corrections li + li { border-top: 1px solid var(--orange-dim); }
+.corrections .ko { color: var(--rouge); }
+.corrections .ok { color: var(--vert); }
+
+/* Le rapport peut dépasser l'écran : centré, mais toujours défilable en entier. */
+#score-screen { justify-content: flex-start; }
+#score-screen .score-content { margin: auto 0; }
+
+/* Ici la case centrale affiche le score : elle reste visible partout. */
+@media (max-width: 360px) { .streak { display: block; } }

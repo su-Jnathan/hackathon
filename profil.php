@@ -1,6 +1,7 @@
 <?php
 /**
- * profil.php — pseudo, filière et photo de profil du joueur.
+ * profil.php — pseudo et photo de profil du joueur.
+ * La filière est unique (constante FILIERE) : elle n'est pas modifiable.
  *
  * Le pseudo est le nom affiché partout : classement, tableau de bord, jeux.
  * S'il n'est pas renseigné, c'est « prénoms nom » qui s'affiche.
@@ -19,27 +20,29 @@ const PSEUDO_MIN = 3;
 const PSEUDO_MAX = 20;
 
 $erreur = '';
-$succes = '';
+$erreurs = [];
+$code = 422;
 $pseudo = (string) ($etudiant['pseudo'] ?? '');
-$filiere = (string) $etudiant['filiere'];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $pseudo  = trim((string) ($_POST['pseudo'] ?? ''));
-    $filiere = (string) ($_POST['filiere'] ?? '');
     $retirer = isset($_POST['retirer_photo']);
     $envoi   = $_FILES['photo'] ?? null;
     $aEnvoye = is_array($envoi) && (int) ($envoi['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE;
 
     if (!auth_jeton_valide($_POST['jeton'] ?? null)) {
         $erreur = 'Formulaire expiré. Merci de le renvoyer.';
+        $code = 403;
+    } elseif (($envoiUnique = envoi_consommer($_POST['envoi'] ?? null)) === 'deja') {
+        rediriger('profil.php'); // double envoi : déjà traité
+    } elseif ($envoiUnique === 'inconnu') {
+        $erreur = 'Formulaire expiré. Merci de le renvoyer.';
     } elseif ($pseudo !== '' && mb_strlen($pseudo) < PSEUDO_MIN) {
-        $erreur = 'Le pseudo doit contenir au moins ' . PSEUDO_MIN . ' caractères.';
+        $erreurs['pseudo'] = 'Le pseudo doit contenir au moins ' . PSEUDO_MIN . ' caractères.';
     } elseif (mb_strlen($pseudo) > PSEUDO_MAX) {
-        $erreur = 'Le pseudo ne peut pas dépasser ' . PSEUDO_MAX . ' caractères.';
+        $erreurs['pseudo'] = 'Le pseudo ne peut pas dépasser ' . PSEUDO_MAX . ' caractères.';
     } elseif ($pseudo !== '' && !preg_match('/^[\p{L}\p{N} ._-]+$/u', $pseudo)) {
-        $erreur = 'Le pseudo accepte lettres, chiffres, espaces, points, tirets et underscores.';
-    } elseif (!in_array($filiere, FILIERES, true)) {
-        $erreur = 'Choisissez votre filière dans la liste.';
+        $erreurs['pseudo'] = 'Le pseudo accepte lettres, chiffres, espaces, points, tirets et underscores.';
     } else {
         $nouvellePhoto = null;
 
@@ -47,11 +50,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             try {
                 $nouvellePhoto = avatar_enregistrer($envoi);
             } catch (AvatarException $e) {
-                $erreur = $e->getMessage();
+                $erreurs['photo'] = $e->getMessage();
             }
         }
 
-        if ($erreur === '') {
+        if ($erreurs === []) {
             // Valeur finale de la colonne `avatar` :
             //   nouvelle photo > demande de retrait > photo actuelle.
             $avatar = $etudiant['avatar'];
@@ -63,12 +66,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             try {
                 $stmt = db()->prepare(
-                    'UPDATE etudiants SET pseudo = :pseudo, filiere = :filiere, avatar = :avatar
+                    'UPDATE etudiants SET pseudo = :pseudo, avatar = :avatar
                      WHERE id_etudiant = :id'
                 );
                 $stmt->execute([
                     ':pseudo'  => $pseudo === '' ? null : $pseudo,
-                    ':filiere' => $filiere,
                     ':avatar'  => $avatar,
                     ':id'      => $moi,
                 ]);
@@ -78,15 +80,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     avatar_supprimer($etudiant['avatar']);
                 }
 
-                $etudiant['pseudo'] = $pseudo === '' ? null : $pseudo;
-                $etudiant['filiere'] = $filiere;
-                $etudiant['avatar'] = $avatar;
-                $succes = 'Profil enregistré.';
+                flash_poser('succes', 'Profil enregistré.');
+                rediriger('profil.php');
             } catch (PDOException $e) {
                 if ($e->getCode() === '23000') {
-                    $erreur = 'Ce pseudo est déjà pris par un autre joueur.';
+                    $erreurs['pseudo'] = 'Ce pseudo est déjà pris par un autre joueur.';
                 } else {
                     error_log('[profil] ' . $e->getMessage());
+                    $code = 503;
                     $erreur = 'Le profil n’a pas pu être enregistré.';
                 }
 
@@ -99,6 +100,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 }
+
+if ($erreurs !== []) {
+    $erreur = 'Corrigez les champs signalés ci-dessous.';
+}
+if ($erreur !== '') {
+    http_response_code($code);
+}
+[$flashType, $flashTexte] = flash_prendre();
 
 $photo = profil_avatar($etudiant);
 
@@ -168,7 +177,7 @@ app_titre('Mon', 'profil', 'Votre pseudo et votre photo apparaissent dans le cla
     <div class="pcarte__corps">
       <span class="avatar pcarte__avatar" style="--teinte:<?= profil_teinte($moi) ?>">
         <?php if ($photo !== null): ?>
-          <img src="<?= e($photo) ?>" alt="Votre photo de profil">
+          <img src="<?= e($photo) ?>" alt="Votre photo de profil" width="256" height="256">
         <?php else: ?>
           <span class="avatar-initiales"><?= e(profil_initiales($etudiant)) ?></span>
         <?php endif; ?>
@@ -210,35 +219,29 @@ app_titre('Mon', 'profil', 'Votre pseudo et votre photo apparaissent dans le cla
     <p class="panneau__aide">Photo au format JPEG, PNG ou WebP, 2 Mo maximum. Elle sera recadrée en carré.</p>
 
     <?php app_message('erreur', $erreur); ?>
-    <?php app_message('succes', $succes); ?>
+    <?php app_message($flashType ?: 'succes', $flashTexte); ?>
 
-    <form method="post" action="profil.php" enctype="multipart/form-data" novalidate>
+    <form method="post" action="profil.php" enctype="multipart/form-data" novalidate data-ux-form>
       <input type="hidden" name="jeton" value="<?= e(auth_jeton()) ?>">
+      <input type="hidden" name="envoi" value="<?= e(envoi_creer()) ?>">
       <input type="hidden" name="MAX_FILE_SIZE" value="<?= AVATAR_POIDS_MAX ?>">
 
       <div class="champ">
         <label for="pseudo">Pseudo</label>
         <input type="text" id="pseudo" name="pseudo" maxlength="<?= PSEUDO_MAX ?>"
                placeholder="<?= e(trim($etudiant['prenoms'] . ' ' . $etudiant['nom'])) ?>"
-               value="<?= e($pseudo) ?>" autocomplete="nickname">
-        <span class="champ__aide">
+               value="<?= e($pseudo) ?>" minlength="<?= PSEUDO_MIN ?>" autocomplete="nickname"<?= champ_attributs($erreurs, 'pseudo', 'pseudo-aide') ?>>
+        <?= champ_erreur($erreurs, 'pseudo') ?>
+        <span class="champ__aide" id="pseudo-aide">
           De <?= PSEUDO_MIN ?> à <?= PSEUDO_MAX ?> caractères, unique. Laissez vide pour afficher votre nom complet.
         </span>
       </div>
 
       <div class="champ">
-        <label for="filiere">Filière</label>
-        <select id="filiere" name="filiere" required>
-          <?php foreach (FILIERES as $option): ?>
-            <option value="<?= e($option) ?>"<?= $filiere === $option ? ' selected' : '' ?>><?= e($option) ?></option>
-          <?php endforeach; ?>
-        </select>
-      </div>
-
-      <div class="champ">
         <label for="photo">Photo de profil</label>
-        <input type="file" id="photo" name="photo" accept="image/jpeg,image/png,image/webp">
-        <span class="champ__aide">Sans photo, vos initiales s'affichent sur fond coloré.</span>
+        <input type="file" id="photo" name="photo" accept="image/jpeg,image/png,image/webp"<?= champ_attributs($erreurs, 'photo', 'photo-aide') ?>>
+        <?= champ_erreur($erreurs, 'photo') ?>
+        <span class="champ__aide" id="photo-aide">Sans photo, vos initiales s'affichent sur fond coloré.</span>
       </div>
 
       <?php if ($photo !== null): ?>

@@ -77,6 +77,9 @@ function quiz_json(array $payload, int $status = 200): void
     header('Cache-Control: no-store, max-age=0');
     header('X-Content-Type-Options: nosniff');
     header('Referrer-Policy: no-referrer');
+    if (isset($payload['erreur'])) {
+        $payload += ['message' => $payload['erreur']];
+    }
     echo json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
     exit;
 }
@@ -116,6 +119,10 @@ function quiz_require_post(): void
         header('Allow: POST');
         quiz_fail('Méthode non autorisée.', 405);
     }
+    if (!securite_meme_origine()) {
+        securite_journal('origine refusée', ['api' => 'vrai-ou-faux']);
+        quiz_fail('Requête refusée.', 403);
+    }
 }
 
 /** Lit le corps JSON (taille limitée) et renvoie un tableau associatif. */
@@ -144,6 +151,9 @@ function quiz_etudiant(): array
     $etudiant = auth_etudiant();
     if ($etudiant === null) {
         quiz_fail('Connecte-toi pour jouer : ton score doit être rattaché à ton compte.', 401);
+    }
+    if ($etudiant['statut_competition'] === 'Elimine') {
+        quiz_fail('Ce compte est éliminé de la compétition.', 403);
     }
 
     return $etudiant;
@@ -240,13 +250,15 @@ function quiz_question_by_id(PDO $pdo, int $idQuestion): array
 
 /**
  * Charge une partie par son jeton.
+ * Elle doit appartenir au candidat connecté : connaître le jeton ne suffit pas.
  * $verrou = true pose un SELECT ... FOR UPDATE (à utiliser dans une transaction).
  */
 function quiz_partie_by_token(PDO $pdo, string $token, bool $verrou = false): array
 {
-    $sql = 'SELECT * FROM quiz_parties WHERE token = ? LIMIT 1' . ($verrou ? ' FOR UPDATE' : '');
+    $idEtudiant = (int) quiz_etudiant()['id_etudiant'];
+    $sql = 'SELECT * FROM quiz_parties WHERE token = ? AND id_etudiant = ? LIMIT 1' . ($verrou ? ' FOR UPDATE' : '');
     $stmt = $pdo->prepare($sql);
-    $stmt->execute([$token]);
+    $stmt->execute([$token, $idEtudiant]);
     $partie = $stmt->fetch();
 
     if (!$partie) {

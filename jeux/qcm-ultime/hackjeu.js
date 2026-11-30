@@ -4,76 +4,7 @@
    ============================================================ */
 'use strict';
 
-const QUESTIONS = [
-  {
-    cat: 'JavaScript — Coercition',
-    q: "Quel est le résultat exact de ces trois instructions ?",
-    code: `console.log(typeof NaN);
-console.log(NaN === NaN);
-console.log(Object.is(NaN, NaN));`,
-    a: ['number, false, true', 'NaN, true, true', 'number, true, false', 'undefined, false, false']
-  },
-  {
-    cat: 'Python — Mutabilité',
-    q: "Quel sera le résultat exact de ce programme ?",
-    code: `def modifier(liste, valeur=[]):
-    valeur.append(liste[0])
-    return valeur
-
-a = modifier([10])
-b = modifier([20])
-c = modifier([30], [])
-print(a, b, c)`,
-    a: ['[10, 20] [10, 20] [30]', '[10] [20] [30]', '[10] [10, 20] [30]', '[10, 20, 30] [10, 20, 30] [30]']
-  },
-  {
-    cat: 'Algorithmique — Complexité amortie',
-    q: "Un tableau dynamique double sa capacité chaque fois qu'il est plein. Quelle est la complexité amortie totale de n insertions successives, en partant d'un tableau vide ?",
-    a: ['O(n)', 'O(n²)', 'O(n log n)', 'O(log n)']
-  },
-  {
-    cat: 'Réseaux — TCP',
-    q: "Un récepteur TCP reçoit des segments dans le désordre. Quel mécanisme permet de reconstituer le flux d'octets dans le bon ordre ?",
-    a: ['Les numéros de séquence TCP et la mise en tampon', 'Les tables ARP', 'La résolution DNS', 'La traduction d’adresses NAT']
-  },
-  {
-    cat: 'Théorie de la complexité — NP',
-    q: "Si un seul problème NP-complet possède un algorithme déterministe en temps polynomial, quelle conséquence théorique s'ensuit ?",
-    a: ['P = NP', 'P ≠ NP', 'Tous les problèmes NP deviennent indécidables', 'La classe NP disparaît']
-  },
-  {
-    cat: 'Java — Gestion mémoire',
-    q: "En Java, que peut-il arriver à un objet qui n'est plus accessible depuis aucune référence vivante ?",
-    a: ['Il devient éligible à la récupération par le Garbage Collector', 'Il est détruit immédiatement', 'Il est automatiquement déplacé dans la pile', 'Il est conservé définitivement dans le tas']
-  },
-  {
-    cat: 'Git — Rebase avancé',
-    q: "Que fait exactement la commande `git rebase --onto origin/main feature~3 feature` ?",
-    code: `git rebase --onto origin/main feature~3 feature`,
-    a: [
-      'Rejoue sur origin/main les commits de feature situés après feature~3, puis déplace feature sur le nouvel historique',
-      'Fusionne origin/main dans feature en créant systématiquement un commit de merge',
-      'Supprime les trois derniers commits de feature sans modifier origin/main',
-      'Rejoue tous les commits de origin/main sur feature'
-    ]
-  },
-  {
-    cat: 'Bases de données — Transactions',
-    q: "Quel niveau d'isolation SQL vise à garantir un résultat équivalent à une exécution séquentielle des transactions concurrentes ?",
-    a: ['SERIALIZABLE', 'READ UNCOMMITTED', 'READ COMMITTED', 'REPEATABLE READ']
-  },
-  {
-    cat: 'Algorithmique — Graphes',
-    q: "Dans un graphe pondéré contenant des arêtes de poids négatif, quelle affirmation décrit correctement l'algorithme de Dijkstra ?",
-    a: ['Il ne garantit généralement plus les plus courts chemins', 'Il garantit toujours les plus courts chemins', 'Il fonctionne uniquement sur les graphes orientés', 'Il devient équivalent à Bellman-Ford']
-  },
-  {
-    cat: 'Systèmes distribués — Théorème FLP',
-    q: "Dans un système distribué entièrement asynchrone, que démontre le théorème FLP pour un algorithme déterministe de consensus lorsqu'une seule panne par arrêt est possible ?",
-    a: ['Il est impossible de garantir la terminaison dans tous les cas, même si au plus un processus tombe en panne', 'Il est impossible de garantir que deux processus décident des valeurs différentes', 'Le consensus devient toujours possible dès que trois processus sont disponibles', 'Chaque message doit être reçu dans un délai maximal connu']
-  }
-];
-
+// Les questions et les réponses sont sur le serveur (questions.php).
 const TIMER_MS = 7000;
 const FEEDBACK_DELAY = 800;
 const WARNING_MS = 1000;
@@ -107,8 +38,8 @@ if (missingElements.length) {
   console.error('Éléments HTML manquants : - hackjeu.js:107', missingElements.join(', '));
 }
 
-let questionOrder = [];
-let currentIndex = 0;
+let question = null;          // question affichée, sans sa bonne réponse
+let nbQuestions = 10;
 let score = 0;
 let streak = 0;
 let answered = true;
@@ -119,10 +50,8 @@ let deadline = 0;
 let gameRunId = 0;
 
 /* ---------- Anti-abandon / une seule partie par étudiant ---------- */
-const API_START = 'commencer_partie.php';
-const API_SAVE = 'enregistrer_score.php';
 const LEAVE_ON_BLUR = true;   // true : perdre le focus de la fenêtre termine aussi la partie
-let partieActive = false;     // true entre le démarrage validé par le serveur et l'envoi du score
+let partieActive = false;     // true entre le démarrage validé par le serveur et la fin de partie
 let alreadyPlayed = false;
 let starting = false;
 
@@ -472,78 +401,46 @@ function lockGame(points) {
 }
 
 async function checkAlreadyPlayed() {
-  try {
-    const response = await fetch(API_START, { credentials: 'same-origin', cache: 'no-store' });
-    const data = await response.json();
-    if (data.deja_joue) lockGame(data.points);
-    else if (response.status === 401) showHomeNotice(data.message || 'Connecte-toi avant de jouer.');
-  } catch (error) {
-    // Le serveur sera de toute façon revérifié au clic sur JOUER.
-  }
+  const data = await Epreuve.statut();
+  if (data.deja_joue) lockGame(data.points);
+  else if (data.statut === 401) showHomeNotice(data.message || 'Connecte-toi avant de jouer.');
 }
 
 // Le serveur crée tout de suite la ligne de score (0 point) : la tentative est
 // consommée dès le début, même si la page est fermée brutalement ou rechargée.
 async function registerStart() {
-  try {
-    const response = await fetch(API_START, {
-      method: 'POST',
-      credentials: 'same-origin',
-      cache: 'no-store'
-    });
-    const data = await response.json().catch(() => ({}));
-
-    if (response.ok && data.success) {
-      partieActive = true;
-      return true;
-    }
-    if (response.status === 409) {
-      lockGame(data.points);
-      return false;
-    }
-    showHomeNotice(data.message || 'Impossible de démarrer la partie.');
-  } catch (error) {
-    showHomeNotice('Connexion au serveur impossible. Réessaie.');
+  const data = await Epreuve.demarrer();
+  if (data.succes) {
+    nbQuestions = data.total;
+    partieActive = true;
+    return true;
   }
+  if (data.statut === 409) lockGame(data.points);
+  else showHomeNotice(data.message || 'Impossible de démarrer la partie.');
   return false;
 }
 
-// Envoie le score UNE seule fois (fin normale ou sortie de la page).
-function sendScore() {
+// Signale la fin UNE seule fois. Le score, lui, est déjà sur le serveur.
+function closeGame() {
   if (!partieActive) return;
   partieActive = false;
   alreadyPlayed = true;
+  Epreuve.terminer();
+}
 
-  const payload = JSON.stringify({ points_obtenus: score });
-  let queued = false;
-
-  try {
-    if (navigator.sendBeacon) {
-      queued = navigator.sendBeacon(API_SAVE, new Blob([payload], { type: 'application/json' }));
-    }
-  } catch (error) {
-    queued = false;
-  }
-
-  if (!queued) {
-    fetch(API_SAVE, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: payload,
-      keepalive: true,
-      credentials: 'same-origin'
-    }).catch(() => {});
-  }
+// Réseau coupé en pleine partie : on s'arrête là, le score acquis reste enregistré.
+function serverLost(runId) {
+  if (runId === gameRunId) leaveGame('Connexion perdue : la partie est terminée.');
 }
 
 // L'étudiant a quitté l'onglet / la fenêtre : partie terminée, score actuel enregistré.
-function leaveGame() {
+function leaveGame(raison = 'Tu as quitté la page : la partie est terminée.') {
   if (!partieActive) return;
   gameRunId += 1;
   cancelPendingActions();
   answered = true;
   $('#countdown').classList.remove('on');
-  displayFinalScore(true);
+  displayFinalScore(raison);
 }
 
 /* ---------- Démarrer une partie ---------- */
@@ -557,19 +454,7 @@ async function startGame() {
   const runId = ++gameRunId;
   cancelPendingActions();
 
-  questionOrder = shuffle(QUESTIONS).map((question) => {
-    const answers = question.a.map((answerText, index) => ({
-      text: answerText,
-      isCorrect: index === 0
-    }));
-
-    return {
-      ...question,
-      answers: shuffle(answers)
-    };
-  });
-
-  currentIndex = 0;
+  question = null;
   score = 0;
   streak = 0;
   answered = true;
@@ -594,34 +479,36 @@ async function startGame() {
   await runCountdown(runId);
   if (runId !== gameRunId) return;
 
-  screens.game.classList.remove('pre');
-  displayQuestion();
-}
-
-/* ---------- Afficher une question ---------- */
-function displayQuestion() {
-  if (currentIndex >= questionOrder.length) {
-    displayFinalScore();
+  const data = await Epreuve.question(); // le chrono du serveur démarre ici
+  if (runId !== gameRunId) return;
+  if (!data.succes || !data.question) {
+    serverLost(runId);
     return;
   }
 
-  answered = false;
-  const question = questionOrder[currentIndex];
+  screens.game.classList.remove('pre');
+  displayQuestion(data.question);
+}
 
-  $('#q-num').textContent = String(currentIndex + 1);
+/* ---------- Afficher une question ---------- */
+function displayQuestion(nouvelle) {
+  question = nouvelle;
+  answered = false;
+
+  $('#q-num').textContent = String(question.numero);
   $('#progress-fill').style.width =
-    `${(currentIndex / questionOrder.length) * 100}%`;
-  $('#q-category').textContent = question.cat;
-  $('#question-text').textContent = question.q;
+    `${((question.numero - 1) / nbQuestions) * 100}%`;
+  $('#q-category').textContent = question.categorie;
+  $('#question-text').textContent = question.question;
 
   const codeBlock = $('#code-block');
   codeBlock.hidden = !question.code;
-  $('#code-text').textContent = question.code || '';
+  $('#code-text').textContent = question.code;
 
   const container = $('#answers');
   container.replaceChildren();
 
-  question.answers.forEach((answer, index) => {
+  question.choix.forEach((choix, index) => {
     const button = document.createElement('button');
     button.className = 'answer-btn';
     button.type = 'button';
@@ -632,7 +519,7 @@ function displayQuestion() {
 
     const answerText = document.createElement('span');
     answerText.className = 'answer-text';
-    answerText.textContent = answer.text;
+    answerText.textContent = choix;
 
     button.append(letter, answerText);
     button.addEventListener('click', () => chooseAnswer(index));
@@ -679,8 +566,8 @@ function startQuestionTimer() {
 }
 
 /* ---------- Valider une réponse ---------- */
-function chooseAnswer(answerIndex) {
-  if (answered || !questionOrder[currentIndex]) return;
+async function chooseAnswer(answerIndex) {
+  if (answered || !question) return;
   if (!Number.isInteger(answerIndex) || answerIndex < -1 || answerIndex > 3) return;
 
   answered = true;
@@ -691,12 +578,8 @@ function chooseAnswer(answerIndex) {
   }
 
   const activeRunId = gameRunId;
-  const question = questionOrder[currentIndex];
+  const posee = question;
   const buttons = Array.from(document.querySelectorAll('.answer-btn'));
-  const correctIndex = question.answers.findIndex(
-    (answer) => answer.isCorrect
-  );
-  const isCorrect = answerIndex === correctIndex;
 
   buttons.forEach((button) => {
     button.disabled = true;
@@ -706,15 +589,20 @@ function chooseAnswer(answerIndex) {
     buttons[answerIndex].classList.add('picked');
   }
 
-  if (isCorrect) {
-    score += 1;
-    streak += 1;
-  } else {
-    streak = 0;
+  // Le serveur corrige et compte les points.
+  const data = await Epreuve.repondre(posee.numero, answerIndex === -1 ? null : answerIndex);
+  if (activeRunId !== gameRunId) return;
+  if (!data.succes) {
+    serverLost(activeRunId);
+    return;
   }
 
+  const isCorrect = data.correct;
+  score = data.score;
+  streak = isCorrect ? streak + 1 : 0;
+
   updateStreak();
-  displayFeedback(isCorrect, answerIndex === -1);
+  displayFeedback(isCorrect, data.expire);
 
   if (navigator.vibrate) {
     try {
@@ -728,12 +616,8 @@ function chooseAnswer(answerIndex) {
     nextQuestionTimeout = null;
     if (activeRunId !== gameRunId) return;
 
-    currentIndex += 1;
-    if (currentIndex < questionOrder.length) {
-      displayQuestion();
-    } else {
-      displayFinalScore();
-    }
+    if (data.fini || !data.question) displayFinalScore();
+    else displayQuestion(data.question);
   }, FEEDBACK_DELAY);
 }
 
@@ -817,9 +701,9 @@ function animateScore(element, target) {
   requestAnimationFrame(animate);
 }
 
-function displayFinalScore(leftEarly = false) {
+function displayFinalScore(raison = '') {
   answered = true;
-  sendScore();
+  closeGame();
 
   if (animationFrameId !== null) {
     cancelAnimationFrame(animationFrameId);
@@ -834,7 +718,7 @@ function displayFinalScore(leftEarly = false) {
   const meter = $('#meter');
   meter.replaceChildren();
 
-  for (let index = 0; index < questionOrder.length; index += 1) {
+  for (let index = 0; index < nbQuestions; index += 1) {
     const cell = document.createElement('i');
 
     if (index < score) {
@@ -846,8 +730,8 @@ function displayFinalScore(leftEarly = false) {
   }
 
   const previousBest = getBestScore();
-  let message = leftEarly
-    ? `Tu as quitté la page : la partie est terminée.<br>Score enregistré : <strong>${score}/10</strong>.`
+  let message = raison
+    ? `${raison}<br>Score enregistré : <strong>${score}/10</strong>.`
     : rank.message;
 
   if (previousBest === null || score > previousBest) {
@@ -946,7 +830,7 @@ document.addEventListener('visibilitychange', () => {
   }
 });
 // Fermeture, rechargement, navigation : le score part avant que la page disparaisse.
-window.addEventListener('pagehide', leaveGame);
+window.addEventListener('pagehide', () => leaveGame());
 
 // Touche Impr. écran : le navigateur ne peut pas l'empêcher, mais on termine la
 // partie, on masque la page et on remplace le presse-papiers.

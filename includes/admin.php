@@ -155,12 +155,42 @@ function admin_depuis($valeur): string
 }
 
 /**
+ * Bandeau « Connectés maintenant » : une pastille par joueur en ligne,
+ * avec son rang, son total et l'heure de sa dernière action.
+ */
+function admin_enligne_html(array $donnees): string
+{
+    $enLigne = array_values(array_filter($donnees['joueurs'], static fn (array $j): bool => $j['en_ligne']));
+
+    if ($enLigne === []) {
+        return '<p class="adm-live__vide">Personne n’est connecté pour l’instant.</p>';
+    }
+
+    $html = '';
+    foreach ($enLigne as $joueur) {
+        $pastille = $joueur['avatar'] !== null
+            ? '<img src="' . e($joueur['avatar']) . '" alt="" width="30" height="30" loading="lazy">'
+            : '<span class="avatar-initiales">' . e($joueur['initiales']) . '</span>';
+
+        $html .= '<li class="adm-live__joueur">'
+            . '<span class="avatar" style="--teinte:' . (int) $joueur['teinte'] . '">' . $pastille . '</span>'
+            . '<span class="adm-id"><span class="adm-nom">' . e($joueur['nom']) . '</span>'
+            . '<span class="adm-sous">'
+            . ($joueur['rang'] > 0 ? '#' . (int) $joueur['rang'] . ' · ' : '')
+            . (int) $joueur['total'] . ' pts · ' . e($joueur['vu']) . '</span></span>'
+            . '</li>';
+    }
+
+    return '<ul class="adm-live__liste">' . $html . '</ul>';
+}
+
+/**
  * Lignes du tableau (contenu du <tbody>), rendues par le serveur.
  *
  * @param string $filtre « tous », « en_ligne », « joues » ou « bannis »
  * @param string $jeton  Jeton anti-CSRF des formulaires de suspension
  */
-function admin_lignes_html(array $donnees, string $filtre, string $jeton): string
+function admin_lignes_html(array $donnees, string $filtre, string $jeton, string $recherche = ''): string
 {
     $jeux = $donnees['jeux'];
     $colonnes = 5 + count($jeux); // joueur, contact, colonnes de jeux, total, état, action
@@ -173,6 +203,18 @@ function admin_lignes_html(array $donnees, string $filtre, string $jeton): strin
             default => true,
         };
     }));
+
+    $recherche = mb_strtolower(trim($recherche));
+    if ($recherche !== '') {
+        $joueurs = array_values(array_filter($joueurs, static fn (array $j): bool => str_contains(
+            mb_strtolower($j['nom'] . ' ' . $j['nom_complet'] . ' ' . $j['email']),
+            $recherche
+        )));
+        if ($joueurs === []) {
+            return '<tr class="adm-vide"><td colspan="' . $colonnes . '">Aucun joueur ne correspond. '
+                . '<a class="ux-action" href="admin.php">Effacer la recherche</a></td></tr>';
+        }
+    }
 
     if ($joueurs === []) {
         $messages = [
@@ -197,10 +239,11 @@ function admin_lignes_html(array $donnees, string $filtre, string $jeton): strin
         }
 
         $pastille = $joueur['avatar'] !== null
-            ? '<img src="' . e($joueur['avatar']) . '" alt="" loading="lazy">'
+            ? '<img src="' . e($joueur['avatar']) . '" alt="" width="30" height="30" loading="lazy">'
             : '<span class="avatar-initiales">' . e($joueur['initiales']) . '</span>';
 
-        $html .= '<tr class="' . implode(' ', $classes) . '">';
+        $repere = mb_strtolower($joueur['nom'] . ' ' . $joueur['nom_complet'] . ' ' . $joueur['email']);
+        $html .= '<tr class="' . implode(' ', $classes) . '" data-recherche="' . e($repere) . '">';
 
         // Joueur : rang, photo, nom affiché, nom complet
         $html .= '<td class="adm-c-joueur"><span class="adm-joueur">'
@@ -211,9 +254,8 @@ function admin_lignes_html(array $donnees, string $filtre, string $jeton): strin
             . '</span><span class="adm-sous">' . e($joueur['nom_complet']) . '</span></span>'
             . '</span></td>';
 
-        // Contact et filière
-        $html .= '<td class="adm-c-contact"><span class="adm-mail">' . e($joueur['email']) . '</span>'
-            . '<span class="adm-sous">' . e($joueur['filiere']) . '</span></td>';
+        // Contact
+        $html .= '<td class="adm-c-contact"><span class="adm-mail">' . e($joueur['email']) . '</span></td>';
 
         // Scores par épreuve
         foreach ($jeux as $jeu) {
@@ -248,7 +290,7 @@ function admin_lignes_html(array $donnees, string $filtre, string $jeton): strin
                 : 'Suspendre ' . $joueur['nom'] . ' ? Son compte sera déconnecté et retiré du classement.';
 
             $html .= '<form method="post" action="admin.php" class="adm-form"'
-                . ' onsubmit="return confirm(\'' . e(addslashes($confirme)) . '\')">'
+                . ' data-confirme="' . e($confirme) . '">'
                 . '<input type="hidden" name="jeton" value="' . e($jeton) . '">'
                 . '<input type="hidden" name="action" value="' . $action . '">'
                 . '<input type="hidden" name="id" value="' . (int) $joueur['id'] . '">'

@@ -42,6 +42,7 @@ function app_icone(string $cle): string
         'profil' => '<circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/>',
         'parametres' => '<circle cx="12" cy="12" r="3"/><path d="M19.1 14.4a1.6 1.6 0 0 0 .3 1.8l.1.1a1.9 1.9 0 1 1-2.7 2.7l-.1-.1a1.6 1.6 0 0 0-2.7 1.1v.3a1.9 1.9 0 1 1-3.8 0v-.2a1.6 1.6 0 0 0-2.8-1.1l-.1.1a1.9 1.9 0 1 1-2.7-2.7l.1-.1a1.6 1.6 0 0 0-1.1-2.7h-.2a1.9 1.9 0 1 1 0-3.8h.2a1.6 1.6 0 0 0 1.1-2.8l-.1-.1a1.9 1.9 0 1 1 2.7-2.7l.1.1a1.6 1.6 0 0 0 2.8-1.1v-.2a1.9 1.9 0 1 1 3.8 0v.2a1.6 1.6 0 0 0 2.7 1.1l.1-.1a1.9 1.9 0 1 1 2.7 2.7l-.1.1a1.6 1.6 0 0 0 1.1 2.8h.2a1.9 1.9 0 1 1 0 3.8h-.2a1.6 1.6 0 0 0-1.4.9Z"/>',
         'aide' => '<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.3-2.4 2.3M12 16.5h.01" stroke-linecap="round"/>',
+        'admin' => '<path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m9 12 2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/>',
         'sortie' => '<path d="M15 17v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v2"/><path d="M19 12H9m10 0-3-3m3 3-3 3" stroke-linecap="round" stroke-linejoin="round"/>',
     ];
 
@@ -134,6 +135,7 @@ function app_entete(string $titre, string $actif = '', array $styles = [], strin
   <?php foreach ($styles as $style): ?>
   <link rel="stylesheet" href="<?= e(asset($style)) ?>">
   <?php endforeach; ?>
+  <link rel="stylesheet" href="<?= asset('css/ux.css') ?>">
 </head>
 
 <body>
@@ -164,6 +166,15 @@ function app_entete(string $titre, string $actif = '', array $styles = [], strin
               </a>
             </li>
           <?php endforeach; ?>
+          <?php if ($etudiant && ($etudiant['role'] ?? 'joueur') === 'admin'): ?>
+            <li>
+              <a class="menu__lien<?= $actif === 'admin' ? ' is-actif' : '' ?>" href="admin.php"
+                <?= $actif === 'admin' ? ' aria-current="page"' : '' ?>>
+                <?= app_icone('admin') ?>
+                <span>Administration</span>
+              </a>
+            </li>
+          <?php endif; ?>
         </ul>
       </nav>
 
@@ -177,10 +188,13 @@ function app_entete(string $titre, string $actif = '', array $styles = [], strin
           <?= app_icone('aide') ?>
           <span>Aide</span>
         </a>
-        <a class="menu__lien menu__lien--sortie" href="deconnexion.php">
-          <?= app_icone('sortie') ?>
-          <span>Déconnexion</span>
-        </a>
+        <form method="post" action="deconnexion.php">
+          <input type="hidden" name="jeton" value="<?= e(auth_jeton()) ?>">
+          <button class="menu__lien menu__lien--sortie" type="submit">
+            <?= app_icone('sortie') ?>
+            <span>Déconnexion</span>
+          </button>
+        </form>
       </nav>
 
       <?php if ($etudiant): ?>
@@ -188,7 +202,7 @@ function app_entete(string $titre, string $actif = '', array $styles = [], strin
           <span class="avatar avatar--bordee" style="--teinte:<?= profil_teinte((int) $etudiant['id_etudiant']) ?>"
             aria-hidden="true">
             <?php if ($photo !== null): ?>
-              <img src="<?= e($photo) ?>" alt="">
+              <img src="<?= e($photo) ?>" alt="" width="30" height="30">
             <?php else: ?>
               <?= e(profil_initiales($etudiant)) ?>
             <?php endif; ?>
@@ -222,6 +236,7 @@ function app_pied(array $scripts = []): void
     ?>
   </div>
 
+  <script src="<?= asset('js/ux.js') ?>" defer></script>
   <?php foreach ($scripts as $script): ?>
   <script src="<?= e(asset($script)) ?>" defer></script>
   <?php endforeach; ?>
@@ -255,13 +270,13 @@ function app_titre(string $titre, string $accent = '', string $sousTitre = ''): 
 /**
  * Bandeau de message (« erreur », « succes » ou « info »).
  */
-function app_message(string $type, string $message): void
+function app_message(string $type, string $message, string $reessayer = ''): void
 {
     if ($message === '') {
         return;
     }
     $role = $type === 'erreur' ? 'alert' : 'status';
     ?>
-      <p class="message message--<?= e($type) ?>" role="<?= $role ?>"><?= e($message) ?></p>
+      <p class="message message--<?= e($type) ?>" role="<?= $role ?>"><?= e($message) ?><?php if ($reessayer !== ''): ?> <a class="ux-action" href="<?= e($reessayer) ?>">Réessayer</a><?php endif; ?></p>
     <?php
 }

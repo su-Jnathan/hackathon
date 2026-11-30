@@ -7,7 +7,7 @@
 
 declare(strict_types=1);
 
-require __DIR__ . '/config.php';
+require __DIR__ . '/../../includes/auth.php';
 
 $etudiant = auth_exiger('../../');
 ?>
@@ -50,6 +50,7 @@ $etudiant = auth_exiger('../../');
       <strong>+1 point</strong> par bonne réponse, pour un total de <strong>10 points</strong>.<br>
       Pas de pause. Pas de retour en arrière.
     </p>
+    <noscript><p class="subtitle"><strong>Active JavaScript dans ton navigateur pour jouer.</strong></p></noscript>
     <button id="start-btn" class="neon-btn reveal" style="--d:.55s">JOUER</button>
     <p class="hint reveal" style="--d:.7s">Touches <kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> <kbd>D</kbd> ou <kbd>1</kbd>–<kbd>4</kbd> &nbsp;·&nbsp; <kbd>Entrée</kbd> pour lancer</p>
     <p class="hint reveal" style="--d:.8s">
@@ -105,6 +106,8 @@ $etudiant = auth_exiger('../../');
 <div class="countdown" id="countdown" aria-hidden="true"><span id="cd-num"></span></div>
 <div class="feedback" id="feedback" role="status"></div>
 
+<script src="<?= asset('../../js/ux.js') ?>"></script>
+<script src="<?= asset('../../js/epreuve.js') ?>"></script>
 <script src="<?= asset('hackjeu.js') ?>"></script>
 </body>
 </html>

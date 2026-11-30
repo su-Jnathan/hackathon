@@ -19,7 +19,6 @@ $admin = auth_exiger_admin();
 $moi = (int) $admin['id_etudiant'];
 
 $erreur = '';
-$succes = '';
 
 /* ============================================================
    SUSPENSION ET RÉINTÉGRATION
@@ -55,9 +54,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     ':id' => $cible,
                 ]);
 
-                $succes = profil_nom($joueur) . ($bannir
+                securite_journal($bannir ? 'compte suspendu' : 'compte réintégré', ['admin' => $moi, 'compte' => $cible]);
+
+                flash_poser('succes', profil_nom($joueur) . ($bannir
                     ? ' a été suspendu : son compte est déconnecté et retiré du classement.'
-                    : ' est réintégré dans la compétition.');
+                    : ' est réintégré dans la compétition.'));
+                rediriger('admin.php');
             }
         } catch (PDOException $e) {
             error_log('[admin] ' . $e->getMessage());
@@ -84,11 +86,16 @@ try {
 }
 
 $jeton = auth_jeton();
+[$flashType, $flashTexte] = flash_prendre();
+
+$vues = ['tous' => 'Tous', 'en_ligne' => 'En ligne', 'joues' => 'Ont joué', 'bannis' => 'Suspendus'];
+$vue = is_string($_GET['vue'] ?? null) && isset($vues[$_GET['vue']]) ? $_GET['vue'] : 'tous';
+$q = is_string($_GET['q'] ?? null) ? mb_substr(trim($_GET['q']), 0, 100) : '';
 
 app_entete('Administration', 'admin', ['css/admin.css']);
 app_titre('Super', 'vision', 'Tous les comptes, leurs scores épreuve par épreuve et leur activité, en direct.');
 app_message('erreur', $erreur);
-app_message('succes', $succes);
+app_message($flashType ?: 'succes', $flashTexte);
 ?>
 
       <!-- ---------- Chiffres ---------- -->
@@ -100,24 +107,37 @@ app_message('succes', $succes);
         <div><strong id="adm-admins"><?= (int) $donnees['stats']['admins'] ?></strong><span>administrateurs</span></div>
       </div>
 
+      <!-- ---------- Connectés en ce moment ---------- -->
+      <section class="adm-live" aria-labelledby="adm-live-titre">
+        <h2 class="adm-live__titre" id="adm-live-titre">
+          <span class="tdb-direct__point" aria-hidden="true"></span>
+          Connectés maintenant
+          <span class="adm-live__nb" id="adm-live-nb"><?= (int) $donnees['stats']['en_ligne'] ?></span>
+        </h2>
+        <div id="adm-live">
+          <?= admin_enligne_html($donnees) ?>
+        </div>
+      </section>
+
       <!-- ---------- Barre d'outils ---------- -->
-      <div class="adm-barre" data-intervalle="5000" data-filtre="tous">
+      <div class="adm-barre" data-intervalle="5000" data-filtre="<?= e($vue) ?>">
         <div class="adm-filtres" role="group" aria-label="Filtrer les comptes">
-          <button type="button" class="adm-filtre is-on" data-vue="tous" aria-pressed="true">Tous</button>
-          <button type="button" class="adm-filtre" data-vue="en_ligne" aria-pressed="false">En ligne</button>
-          <button type="button" class="adm-filtre" data-vue="joues" aria-pressed="false">Ont joué</button>
-          <button type="button" class="adm-filtre" data-vue="bannis" aria-pressed="false">Suspendus</button>
+          <?php foreach ($vues as $cle => $libelle): ?>
+            <a class="adm-filtre<?= $vue === $cle ? ' is-on' : '' ?>" data-vue="<?= $cle ?>"
+              href="admin.php?vue=<?= $cle ?><?= $q !== '' ? '&amp;q=' . e(rawurlencode($q)) : '' ?>"<?= $vue === $cle ? ' aria-current="true"' : '' ?>><?= $libelle ?></a>
+          <?php endforeach; ?>
         </div>
 
-        <div class="adm-outils">
+        <form class="adm-outils" method="get" action="admin.php" role="search">
+          <input type="hidden" name="vue" value="<?= e($vue) ?>">
           <label class="sr-only" for="adm-recherche">Rechercher un joueur</label>
-          <input class="adm-recherche" id="adm-recherche" type="search" placeholder="Nom, pseudo ou e-mail…"
+          <input class="adm-recherche" id="adm-recherche" type="search" name="q" value="<?= e($q) ?>" maxlength="100" placeholder="Nom, pseudo ou e-mail…"
             autocomplete="off">
           <p class="tdb-direct" id="adm-direct">
             <span class="tdb-direct__point" aria-hidden="true"></span>
             <span>Mis à jour à <time id="adm-heure"><?= e($donnees['horodatage']) ?></time></span>
           </p>
-        </div>
+        </form>
       </div>
 
       <!-- ---------- Tableau des comptes ---------- -->
@@ -138,8 +158,8 @@ app_message('succes', $succes);
               <th scope="col" class="adm-c-action">Action</th>
             </tr>
           </thead>
-          <tbody id="adm-corps" aria-live="polite">
-            <?= admin_lignes_html($donnees, 'tous', $jeton) ?>
+          <tbody id="adm-corps">
+            <?= admin_lignes_html($donnees, $vue, $jeton, $q) ?>
           </tbody>
         </table>
       </div>
@@ -147,7 +167,8 @@ app_message('succes', $succes);
       <p class="jeux__note">
         Un compte suspendu est déconnecté immédiatement, ne peut plus se reconnecter
         et sort du classement. Ses scores restent enregistrés : la réintégration le
-        remet en jeu avec ses points.
+        remet en jeu avec ses points. Un joueur est « en ligne » s'il a été actif
+        dans les <?= (int) AUTH_PRESENCE_MINUTES ?> dernières minutes.
       </p>
 
 <?php

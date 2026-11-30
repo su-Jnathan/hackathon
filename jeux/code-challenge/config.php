@@ -33,6 +33,10 @@ function repondre_json(array $donnees, int $code = 200)
 {
     http_response_code($code);
     header('Content-Type: application/json; charset=utf-8');
+    $donnees += ['ok' => $code < 400];
+    if (isset($donnees['erreur'])) {
+        $donnees += ['message' => $donnees['erreur']];
+    }
     echo json_encode($donnees, JSON_UNESCAPED_UNICODE);
     exit;
 }
@@ -49,6 +53,9 @@ function exiger_etudiant(): array
     $e = etudiant_connecte();
     if (!$e) {
         repondre_json(['erreur' => 'Vous devez être connecté'], 401);
+    }
+    if ($e['statut_competition'] === 'Elimine') {
+        repondre_json(['erreur' => 'Compte éliminé de la compétition'], 403);
     }
     return $e;
 }

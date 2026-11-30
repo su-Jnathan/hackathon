@@ -44,6 +44,7 @@ function page_entete(string $titre, string $description = '', array $styles = []
   <?php foreach ($styles as $style): ?>
   <link rel="stylesheet" href="<?= e(asset($style)) ?>">
   <?php endforeach; ?>
+  <link rel="stylesheet" href="<?= asset('css/ux.css') ?>">
 </head>
 
 <body>
@@ -58,14 +59,14 @@ function page_entete(string $titre, string $description = '', array $styles = []
           <span class="avatar avatar--mini" style="--teinte:<?= profil_teinte((int) $etudiant['id_etudiant']) ?>">
             <?php $photo = profil_avatar($etudiant); ?>
             <?php if ($photo !== null): ?>
-              <img src="<?= e($photo) ?>" alt="">
+              <img src="<?= e($photo) ?>" alt="" width="42" height="42">
             <?php else: ?>
               <span class="avatar__txt"><?= e(profil_initiales($etudiant)) ?></span>
             <?php endif; ?>
           </span>
           <span class="nav__user"><?= e(profil_nom($etudiant)) ?></span>
         </a>
-        <a class="nav__cta nav__cta--ghost" href="deconnexion.php">Déconnexion</a>
+        <a class="nav__cta nav__cta--ghost ux-sortie" href="deconnexion.php">Déconnexion</a>
         <a class="nav__cta" href="dashboard.php">Mon dashboard</a>
       <?php else: ?>
         <a class="nav__cta nav__cta--ghost" href="connexion.php">Connexion</a>
@@ -105,6 +106,7 @@ function page_entete(string $titre, string $description = '', array $styles = []
         <li><a href="dashboard.php"><small>08</small>Mon dashboard</a></li>
         <li><a href="profil.php"><small>09</small>Mon profil</a></li>
         <li><a href="parametres.php"><small>10</small>Paramètres</a></li>
+        <li><a href="deconnexion.php"><small>11</small>Déconnexion</a></li>
       <?php else: ?>
         <li><a href="inscription.php"><small>08</small>Inscription</a></li>
       <?php endif; ?>
@@ -139,6 +141,7 @@ function page_pied(array $scripts = []): void
     </div>
   </footer>
 
+  <script src="<?= asset('js/ux.js') ?>" defer></script>
   <script src="<?= asset('js/main.js') ?>" defer></script>
   <?php foreach ($scripts as $script): ?>
   <script src="<?= e(asset($script)) ?>" defer></script>
@@ -154,7 +157,7 @@ function page_pied(array $scripts = []): void
  *
  * @param string $type « erreur », « succes » ou « info »
  */
-function page_message(string $type, string $message): void
+function page_message(string $type, string $message, string $reessayer = ''): void
 {
     if ($message === '') {
         return;
@@ -162,6 +165,6 @@ function page_message(string $type, string $message): void
     $roles = ['erreur' => 'alert', 'succes' => 'status', 'info' => 'status'];
     $role = $roles[$type] ?? 'status';
     ?>
-    <p class="alerte alerte--<?= e($type) ?>" role="<?= $role ?>"><?= e($message) ?></p>
+    <p class="alerte alerte--<?= e($type) ?>" role="<?= $role ?>"><?= e($message) ?><?php if ($reessayer !== ''): ?> <a class="ux-action" href="<?= e($reessayer) ?>">Réessayer</a><?php endif; ?></p>
     <?php
 }

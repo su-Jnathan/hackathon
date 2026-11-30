@@ -59,10 +59,20 @@ const JEUX_FICHES = [
         'resume' => 'Trouver l’erreur de compilation dans 10 bouts de code C. 3 vies, 25 secondes par code.',
         'accroche' => 'Dix bouts de code C, une erreur de compilation dans chacun. Trois vies pour toutes les débusquer.',
     ],
+    'Quiz Réseau & Linux' => [
+        'cle' => 'reseau-linux',
+        'categorie' => 'Réseau et systèmes',
+        'niveau' => 'Moyen',
+        'classe' => 'moyen',
+        'titre' => 'Quiz Réseau',
+        'accent' => '& Linux',
+        'resume' => '10 questions sur Linux, les ports réseau et Windows, 15 secondes chacune. 2 points par réponse.',
+        'accroche' => 'Dix questions sur les commandes, les ports et les systèmes. Quinze secondes chacune pour trouver la bonne réponse.',
+    ],
 ];
 
 /** Ordre de passage des épreuves dans les bannières défilantes. */
-const JEUX_VEDETTE = ['qcm-ultime', 'vrai-ou-faux', 'code-challenge', 'chasseur-bugs-c'];
+const JEUX_VEDETTE = ['qcm-ultime', 'vrai-ou-faux', 'code-challenge', 'chasseur-bugs-c', 'reseau-linux'];
 
 const ILLUSTRATIONS_HEROS = [
     'qcm-ultime' => <<<'SVG'
@@ -546,6 +556,89 @@ SVG,
             </svg>
 SVG,
 
+    'reseau-linux' => <<<'SVG'
+<svg viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <linearGradient id="h5-ciel" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#0b0704" />
+                  <stop offset=".52" stop-color="#2e1406" />
+                  <stop offset=".58" stop-color="#140a04" />
+                  <stop offset="1" stop-color="#070503" />
+                </linearGradient>
+                <linearGradient id="h5-or" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#ff9a1f" />
+                  <stop offset="1" stop-color="#ff5e00" />
+                </linearGradient>
+                <linearGradient id="h5-sol" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#ff7a00" stop-opacity=".5" />
+                  <stop offset="1" stop-color="#ff7a00" stop-opacity="0" />
+                </linearGradient>
+                <clipPath id="h5-coupe-sol">
+                  <rect y="318" width="1200" height="242" />
+                </clipPath>
+                <filter id="h5-glow" x="-40%" y="-40%" width="180%" height="180%">
+                  <feGaussianBlur stdDeviation="7" result="b" />
+                  <feMerge>
+                    <feMergeNode in="b" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+                <filter id="h5-halo" x="-60%" y="-60%" width="220%" height="220%">
+                  <feGaussianBlur stdDeviation="26" />
+                </filter>
+              </defs>
+
+              <rect width="1200" height="560" fill="url(#h5-ciel)" />
+              <circle cx="880" cy="300" r="170" fill="#ff5e00" opacity=".3" filter="url(#h5-halo)" />
+              <path d="M0 318h1200" stroke="#ff9a1f" stroke-opacity=".7" stroke-width="2" filter="url(#h5-glow)" />
+              <g clip-path="url(#h5-coupe-sol)" fill="none" stroke="url(#h5-sol)" stroke-width="1.4">
+                <path d="M880 318-520 560M880 318-180 560M880 318 120 560M880 318 380 560M880 318 580 560" />
+                <path d="M880 318 740 560M880 318 880 560M880 318 1040 560M880 318 1220 560M880 318 1420 560" />
+                <path d="M0 324h1200M0 332h1200M0 343h1200M0 358h1200M0 378h1200M0 404h1200M0 438h1200M0 482h1200M0 538h1200" />
+              </g>
+
+              <!-- liaisons réseau -->
+              <path d="M680 260H640V166H610M680 300H590M1040 190h56v-50h34M1040 280h100" fill="none" stroke="#ff9a1f"
+                stroke-opacity=".6" stroke-width="3" />
+              <g fill="#140d05" stroke="url(#h5-or)" stroke-width="3" filter="url(#h5-glow)">
+                <circle cx="598" cy="166" r="13" />
+                <circle cx="578" cy="300" r="13" />
+                <circle cx="1142" cy="140" r="13" />
+                <circle cx="1152" cy="280" r="13" />
+              </g>
+
+              <!-- terminal -->
+              <g filter="url(#h5-glow)">
+                <rect x="680" y="112" width="360" height="268" rx="20" fill="#0f0a07" fill-opacity=".95"
+                  stroke="url(#h5-or)" stroke-width="2" />
+              </g>
+              <path d="M680 154h360" stroke="#ff7a00" stroke-opacity=".35" stroke-width="2" />
+              <g fill="#ff7a00" fill-opacity=".6">
+                <circle cx="706" cy="133" r="6" />
+                <circle cx="728" cy="133" r="6" />
+                <circle cx="750" cy="133" r="6" />
+              </g>
+              <path d="M716 190l26 22-26 22" fill="none" stroke="url(#h5-or)" stroke-width="10" stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path d="M758 236h46" stroke="#ff9a1f" stroke-width="10" stroke-linecap="round" />
+              <g font-family="ui-monospace, 'Courier New', monospace" font-size="22" font-weight="700">
+                <text x="716" y="296" fill="#ff9a1f">$ ssh</text>
+                <text x="808" y="296" fill="#ffffff" fill-opacity=".6">:22</text>
+                <text x="716" y="334" fill="#ff9a1f">$ ip a</text>
+                <text x="916" y="296" fill="#ffffff" fill-opacity=".35">:443</text>
+                <text x="916" y="334" fill="#ffffff" fill-opacity=".35">:3306</text>
+              </g>
+
+              <!-- particules -->
+              <g fill="#ff9a1f" fill-opacity=".7">
+                <circle cx="640" cy="430" r="3" />
+                <circle cx="1148" cy="404" r="2.5" />
+                <circle cx="760" cy="486" r="2" />
+                <circle cx="1060" cy="470" r="2.5" />
+              </g>
+            </svg>
+SVG,
+
 ];
 
 const ILLUSTRATIONS_CARTES = [
@@ -717,6 +810,56 @@ SVG,
                   <path d="M-6-33l-8-10M6-33l8-10" />
                   <path d="M-19-4l-20-10M-19 8l-22 4M-18 20l-18 13" />
                   <path d="M19-4l20-10M19 8l22 4M18 20l18 13" />
+                </g>
+              </svg>
+SVG,
+
+    'reseau-linux' => <<<'SVG'
+<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                  <linearGradient id="c5-or" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#ff9a1f" />
+                    <stop offset="1" stop-color="#ff5e00" />
+                  </linearGradient>
+                  <filter id="c5-glow" x="-40%" y="-40%" width="180%" height="180%">
+                    <feGaussianBlur stdDeviation="6" result="b" />
+                    <feMerge>
+                      <feMergeNode in="b" />
+                      <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                  </filter>
+                </defs>
+                <rect width="300" height="400" fill="#0d0d0d" />
+                <g stroke="#ff7a00" stroke-opacity=".08">
+                  <path d="M60 0v400M120 0v400M180 0v400M240 0v400M0 80h300M0 160h300M0 240h300" />
+                </g>
+
+                <g transform="translate(0 26)">
+                <!-- terminal -->
+                <g filter="url(#c5-glow)">
+                  <rect x="56" y="76" width="188" height="134" rx="12" fill="#131313" stroke="url(#c5-or)"
+                    stroke-width="1.8" stroke-opacity=".8" />
+                </g>
+                <path d="M56 102h188" stroke="#ff7a00" stroke-opacity=".25" />
+                <g fill="#ff7a00" fill-opacity=".5">
+                  <circle cx="70" cy="89" r="3.4" />
+                  <circle cx="82" cy="89" r="3.4" />
+                  <circle cx="94" cy="89" r="3.4" />
+                </g>
+                <g filter="url(#c5-glow)">
+                  <path d="M82 128l28 24-28 24" fill="none" stroke="url(#c5-or)" stroke-width="11"
+                    stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M126 178h48" stroke="#ff9a1f" stroke-width="11" stroke-linecap="round" />
+                </g>
+
+                <!-- réseau -->
+                <path d="M150 210v40M80 286v-36h140v36M150 250v36" fill="none" stroke="#ff9a1f" stroke-opacity=".6"
+                  stroke-width="3" />
+                <g fill="#1c1308" stroke="url(#c5-or)" stroke-width="3">
+                  <circle cx="80" cy="298" r="13" />
+                  <circle cx="150" cy="298" r="13" />
+                  <circle cx="220" cy="298" r="13" />
+                </g>
                 </g>
               </svg>
 SVG,

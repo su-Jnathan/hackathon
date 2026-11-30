@@ -32,6 +32,32 @@ try {
     $donnees['ok'] = true;
     $donnees['moi'] = $moi;
 
+    // ?vue=… : réponse allégée, pour le rafraîchissement en direct.
+    $vue = $_GET['vue'] ?? null;
+    if ($vue === 'tous' || $vue === 'en_ligne') {
+        $limite = isset($_GET['tout']) ? 0 : CLASSEMENT_LIMITE;
+        $horodatage = $donnees['horodatage'];
+        $reponse = [
+            'ok' => true,
+            'moi' => $moi,
+            'jeux' => $donnees['jeux'],
+            'joueurs' => array_values(array_filter($donnees['joueurs'], static fn (array $j): bool => $j['moi'])),
+            'stats' => $donnees['stats'],
+            'html' => [$vue => classement_lignes_html($donnees, $vue, $limite)],
+        ];
+
+        // Rien n'a changé depuis le dernier appel : pas de corps à renvoyer.
+        $etag = '"' . md5((string) json_encode($reponse)) . '"';
+        header('ETag: ' . $etag);
+        if (($_SERVER['HTTP_IF_NONE_MATCH'] ?? '') === $etag) {
+            http_response_code(304);
+            exit;
+        }
+
+        echo json_encode($reponse + ['horodatage' => $horodatage], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+        exit;
+    }
+
     // Lignes déjà rendues par le serveur : le navigateur n'a qu'à remplacer
     // le <tbody>. Un seul gabarit, donc aucun risque de divergence.
     $donnees['html'] = [

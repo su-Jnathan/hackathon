@@ -5,16 +5,21 @@
  * Tous les jeux et toutes les pages passent par ici : les identifiants
  * MySQL ne sont donc écrits qu'à un seul endroit du projet.
  *
- * À adapter si votre installation WAMP/MAMP diffère.
+ * Sans réglage : root sans mot de passe, comme WAMP à l'installation.
+ * Pour un vrai compte, copier config.local.exemple.php en config.local.php.
  */
 
 declare(strict_types=1);
 
-const DB_HOST    = '127.0.0.1';
-const DB_PORT    = 3306;
-const DB_NAME    = 'hackathon_uiya_l1';
-const DB_USER    = 'root';
-const DB_PASS    = '';
+require_once __DIR__ . '/securite.php';
+
+$reglages = is_file(__DIR__ . '/config.local.php') ? require __DIR__ . '/config.local.php' : [];
+define('DB_HOST', (string) ($reglages['hote'] ?? '127.0.0.1'));
+define('DB_PORT', (int) ($reglages['port'] ?? 3306));
+define('DB_NAME', (string) ($reglages['base'] ?? 'hackathon_uiya_l1'));
+define('DB_USER', (string) ($reglages['utilisateur'] ?? 'root'));
+define('DB_PASS', (string) ($reglages['mot_de_passe'] ?? ''));
+unset($reglages);
 const DB_CHARSET = 'utf8mb4';
 
 /**
@@ -104,6 +109,7 @@ const JEUX_LIBELLES = [
     'code_challenge'                      => ['Code Challenge', 'CODE'],
     'QCM Ultime'                          => ['QCM Ultime', 'QCM'],
     'Chasseur de bugs C'                  => ['Chasseur de bugs', 'BUGS'],
+    'Quiz Réseau & Linux'                 => ['Quiz Réseau & Linux', 'R&L'],
 ];
 
 /** Nom lisible d'un jeu (sinon son nom en base). */
@@ -118,15 +124,11 @@ function jeu_abrege(string $nomJeu): string
     return JEUX_LIBELLES[$nomJeu][1] ?? mb_strtoupper(mb_substr($nomJeu, 0, 4));
 }
 
-/** Filières proposées à l'inscription. */
-const FILIERES = [
-    'Génie Logiciel (IGL)',
-    'Réseaux et Télécommunications',
-    'Cybersécurité',
-    'Data Science & IA',
-    'Génie Informatique',
-    'Autre',
-];
+/**
+ * Filière unique de la compétition : attribuée d'office à chaque inscrit,
+ * le joueur n'a rien à choisir.
+ */
+const FILIERE = 'Génie Informatique';
 
 /**
  * Identifiant d'un jeu à partir de son nom exact dans la table `jeux`.

@@ -199,7 +199,7 @@ video {
   height: 42px;
   overflow: hidden;
   border-radius: 5px;
-  background: hsl(var(--teinte, 24) 52% 38%);
+  background: hsl(var(--teinte, 24) 52% 27%);
   color: #fff;
   font-weight: 700;
   font-size: 0.98rem;
