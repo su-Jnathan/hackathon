@@ -18,9 +18,12 @@ $erreurs = [];
 $code = 422;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $actuel = (string) ($_POST['mot_de_passe_actuel'] ?? '');
-    $nouveau = (string) ($_POST['nouveau'] ?? '');
-    $confirmation = (string) ($_POST['confirmation'] ?? '');
+    $actuel = champ_mdp($_POST['mot_de_passe_actuel'] ?? null);
+    $nouveau = champ_mdp($_POST['nouveau'] ?? null);
+    $confirmation = champ_mdp($_POST['confirmation'] ?? null);
+    $champsRefus = array_filter([
+        'mot_de_passe_actuel' => champ_vide($actuel) ? 'Ce champ est obligatoire.' : '',
+    ]) + mdp_erreurs($nouveau, $confirmation, 'nouveau', [$etudiant['nom'], $etudiant['prenoms'], $etudiant['email']]);
 
     if (!auth_jeton_valide($_POST['jeton'] ?? null)) {
         $erreur = 'Formulaire expiré. Merci de le renvoyer.';
@@ -29,15 +32,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         rediriger('parametres.php'); // double envoi : déjà traité
     } elseif ($envoiUnique === 'inconnu') {
         $erreur = 'Formulaire expiré. Merci de le renvoyer.';
-    } elseif ($actuel === '' || $nouveau === '') {
-        $erreurs = array_filter([
-            'mot_de_passe_actuel' => $actuel === '' ? 'Ce champ est obligatoire.' : '',
-            'nouveau' => $nouveau === '' ? 'Ce champ est obligatoire.' : '',
-        ]);
-    } elseif (($refus = mdp_refus($nouveau, AUTH_MDP_MIN, [$etudiant['nom'], $etudiant['prenoms'], $etudiant['email']])) !== '') {
-        $erreurs['nouveau'] = $refus;
-    } elseif ($nouveau !== $confirmation) {
-        $erreurs['confirmation'] = 'Les deux nouveaux mots de passe ne sont pas identiques.';
+    } elseif ($champsRefus !== []) {
+        $erreurs = $champsRefus;
     } elseif ($nouveau === $actuel) {
         $erreurs['nouveau'] = 'Le nouveau mot de passe est identique à l’ancien.';
     } else {
@@ -59,6 +55,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     ':mdp' => $hachage,
                     ':id' => $moi,
                 ]);
+
+                try {
+                    liens_annuler($moi); // un lien « mot de passe oublié » encore actif ne sert plus
+                } catch (PDOException $e) {
+                    error_log('[parametres] liens : ' . $e->getMessage());
+                }
 
                 // Nouvel identifiant ici ; les autres sessions du compte, dont
                 // l'empreinte ne correspond plus, sont fermées.
@@ -136,7 +138,7 @@ app_titre('Para', 'mètres', 'Ce qui touche à la sécurité de votre compte. Ps
   <!-- ===== Mot de passe ===== -->
   <section class="panneau">
     <h2 class="panneau__titre">Changer mon mot de passe</h2>
-    <p class="panneau__aide"><?= AUTH_MDP_MIN ?> caractères minimum.</p>
+    <p class="panneau__aide"><?= e(PASSWORD_AIDE) ?></p>
 
     <?php app_message('erreur', $erreur); ?>
     <?php app_message($flashType ?: 'succes', $flashTexte); ?>
@@ -155,7 +157,8 @@ app_titre('Para', 'mètres', 'Ce qui touche à la sécurité de votre compte. Ps
       <div class="champ">
         <label for="nouveau">Nouveau mot de passe</label>
         <input type="password" id="nouveau" name="nouveau" required
-               minlength="<?= AUTH_MDP_MIN ?>" autocomplete="new-password"<?= champ_attributs($erreurs, 'nouveau') ?>>
+               minlength="<?= PASSWORD_MIN_LENGTH ?>" pattern="<?= e(PASSWORD_MOTIF) ?>"
+               data-ux-motif="<?= e(PASSWORD_COMPOSITION) ?>" autocomplete="new-password"<?= champ_attributs($erreurs, 'nouveau') ?>>
         <?= champ_erreur($erreurs, 'nouveau') ?>
       </div>
 

@@ -27,18 +27,19 @@ $code = 422;
 $email = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $email      = trim((string) ($_POST['email'] ?? ''));
-    $motDePasse = (string) ($_POST['mot_de_passe'] ?? '');
+    $email      = champ_texte($_POST['email'] ?? null);
+    $motDePasse = champ_mdp($_POST['mot_de_passe'] ?? null);
+    $erreurs = array_filter([
+        'email' => email_refus($email),
+        'mot_de_passe' => champ_vide($motDePasse) ? 'Ce champ est obligatoire.' : '',
+    ]);
 
     if (!auth_jeton_valide($_POST['jeton'] ?? null)) {
         $erreur = 'Formulaire expiré. Merci de le renvoyer.';
+        $erreurs = [];
         $code = 403;
-    } elseif ($email === '' || $motDePasse === '') {
-        $erreur = 'Renseignez votre e-mail et votre mot de passe.';
-        $erreurs = array_filter([
-            'email' => $email === '' ? 'Ce champ est obligatoire.' : '',
-            'mot_de_passe' => $motDePasse === '' ? 'Ce champ est obligatoire.' : '',
-        ]);
+    } elseif ($erreurs !== []) {
+        $erreur = 'Corrigez les champs signalés ci-dessous.';
     } else {
         try {
             $ip = securite_ip();
@@ -58,15 +59,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $code = 429;
             } elseif (!$etudiant || $etudiant['mot_de_passe'] === '') {
                 password_hash($motDePasse, PASSWORD_DEFAULT); // même durée que pour un compte existant
-                // Message volontairement identique dans les deux cas :
-                // il ne dit pas si l'adresse existe ou non.
-                $erreur = 'E-mail ou mot de passe incorrect.';
-            } elseif (!password_verify($motDePasse, (string) $etudiant['mot_de_passe'])) {
-                $erreur = 'E-mail ou mot de passe incorrect.';
-            } elseif ((int) $etudiant['banni'] === 1) {
-                $erreur = 'Ce compte a été suspendu par l’organisation du hackathon.';
-            } elseif ($etudiant['statut_competition'] === 'Elimine') {
-                $erreur = 'Ce compte est éliminé de la compétition.';
+                $erreur = 'Identifiants incorrects';
+            } elseif (
+                !password_verify($motDePasse, (string) $etudiant['mot_de_passe'])
+                || (int) $etudiant['banni'] === 1
+                || $etudiant['statut_competition'] === 'Elimine'
+            ) {
+                // Message volontairement identique dans tous les cas : il ne dit ni
+                // si l'adresse existe, ni si le compte est suspendu ou éliminé.
+                $erreur = 'Identifiants incorrects';
             } else {
                 limite_rendre('connexion', $essai);
                 limite_rendre('connexion-ip', $ip, false);
@@ -85,24 +86,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 if ($erreur !== '') {
     http_response_code($code);
 }
+[$flashType, $flashTexte] = flash_prendre();
 
-page_entete('Connexion', 'Connectez-vous pour jouer aux épreuves du Hackathon UIYA.');
+page_entete('Connexion', 'Connectez-vous pour jouer aux épreuves du Hackathon UIYA.', ['css/auth.css'], 'auth');
 ?>
 
+<?php page_phenix(); ?>
+
+<div class="auth__form">
 <div class="page__head">
-  <p class="page__kicker">Espace candidat</p>
   <h1 class="page__title">Se <em>connecter</em></h1>
-  <p class="page__lead">
-    Identifiez-vous pour lancer une épreuve. Chaque jeu ne peut être joué
-    qu'une seule fois : votre score est définitif.
-  </p>
+  <p class="page__lead">Chaque jeu ne peut être joué qu'une seule fois : votre score est définitif.</p>
 </div>
 
 <section class="panel panel--form">
-  <h2 class="panel__title">Connexion</h2>
-  <p class="panel__hint">Avec l'adresse e-mail utilisée lors de l'inscription.</p>
-
-  <?php page_message('erreur', $erreur); ?>
+  <div class="auth__info">
+    <p class="panel__hint">Avec l'adresse e-mail utilisée lors de l'inscription.</p>
+    <?php page_message('erreur', $erreur); ?>
+    <?php page_message($flashType ?: 'succes', $flashTexte); ?>
+  </div>
 
   <form method="post" action="connexion.php" novalidate data-ux-form>
     <input type="hidden" name="jeton" value="<?= e(auth_jeton()) ?>">
@@ -110,7 +112,8 @@ page_entete('Connexion', 'Connectez-vous pour jouer aux épreuves du Hackathon U
 
     <div class="champ">
       <label for="email">Adresse e-mail</label>
-      <input type="email" id="email" name="email" maxlength="100" required
+      <input type="email" id="email" name="email" maxlength="<?= EMAIL_MAX ?>" required
+             pattern="<?= e(EMAIL_MOTIF) ?>" data-ux-motif="Cette adresse e-mail n’est pas valide."
              autocomplete="email" placeholder="prenom.nom@uiya.ci" value="<?= e($email) ?>"<?= champ_attributs($erreurs, 'email') ?>>
       <?= champ_erreur($erreurs, 'email') ?>
     </div>
@@ -124,9 +127,14 @@ page_entete('Connexion', 'Connectez-vous pour jouer aux épreuves du Hackathon U
     <div class="form__actions">
       <button class="btn btn--primary" type="submit">Me connecter</button>
     </div>
+    <div class="form__actions">
+      <a class="btn btn--ghost" href="mot-de-passe-oublie.php">J'ai oublié mon mot de passe</a>
+    </div>
   </form>
 
   <p class="panel__foot">Pas encore de compte ? <a href="inscription.php">S'inscrire</a></p>
 </section>
 
-<?php page_pied(); ?>
+</div>
+
+<?php page_pied([], false); ?>

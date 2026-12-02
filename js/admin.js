@@ -26,6 +26,7 @@
     parties: document.getElementById('adm-parties'),
     bannis: document.getElementById('adm-bannis'),
     admins: document.getElementById('adm-admins'),
+    demandes: document.getElementById('menu-demandes'), // badge du menu
   };
 
   const INTERVALLE = Number(barre.dataset.intervalle) || 5000;
@@ -84,6 +85,7 @@
     Object.entries(chiffres).forEach(([cle, el]) => {
       if (el && dernier.stats[cle] !== undefined) el.textContent = String(dernier.stats[cle]);
     });
+    if (chiffres.demandes) chiffres.demandes.hidden = dernier.stats.demandes === 0;
     if (liveNb) {
       const avant = liveNb.textContent;
       liveNb.textContent = String(dernier.stats.en_ligne);

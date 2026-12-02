@@ -20,6 +20,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/auth.php';
+require_once __DIR__ . '/demandes.php';
 
 /**
  * Les entrées de la barre latérale, dans l'ordre d'affichage.
@@ -43,6 +44,7 @@ function app_icone(string $cle): string
         'parametres' => '<circle cx="12" cy="12" r="3"/><path d="M19.1 14.4a1.6 1.6 0 0 0 .3 1.8l.1.1a1.9 1.9 0 1 1-2.7 2.7l-.1-.1a1.6 1.6 0 0 0-2.7 1.1v.3a1.9 1.9 0 1 1-3.8 0v-.2a1.6 1.6 0 0 0-2.8-1.1l-.1.1a1.9 1.9 0 1 1-2.7-2.7l.1-.1a1.6 1.6 0 0 0-1.1-2.7h-.2a1.9 1.9 0 1 1 0-3.8h.2a1.6 1.6 0 0 0 1.1-2.8l-.1-.1a1.9 1.9 0 1 1 2.7-2.7l.1.1a1.6 1.6 0 0 0 2.8-1.1v-.2a1.9 1.9 0 1 1 3.8 0v.2a1.6 1.6 0 0 0 2.7 1.1l.1-.1a1.9 1.9 0 1 1 2.7 2.7l-.1.1a1.6 1.6 0 0 0 1.1 2.8h.2a1.9 1.9 0 1 1 0 3.8h-.2a1.6 1.6 0 0 0-1.4.9Z"/>',
         'aide' => '<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.3-2.4 2.3M12 16.5h.01" stroke-linecap="round"/>',
         'admin' => '<path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m9 12 2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/>',
+        'demandes' => '<circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l3 3M14 9l2 2" stroke-linecap="round"/>',
         'sortie' => '<path d="M15 17v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v2"/><path d="M19 12H9m10 0-3-3m3 3-3 3" stroke-linecap="round" stroke-linejoin="round"/>',
     ];
 
@@ -103,13 +105,14 @@ function app_prochaine_epreuve(?int $idEtudiant): array
  * @param string[] $styles Feuilles de style supplémentaires.
  * @param string   $centre « page » (contenu qui défile) ou « tableau » (colonne
  *                         en hauteur fixe, pour le dashboard).
+ * @param bool     $secret La page contient un secret : jamais gardée en cache.
  */
-function app_entete(string $titre, string $actif = '', array $styles = [], string $centre = 'page'): void
+function app_entete(string $titre, string $actif = '', array $styles = [], string $centre = 'page', bool $secret = false): void
 {
     // Ces pages affichent des données de session : le navigateur doit les
     // redemander à chaque visite, y compris avec le bouton « Précédent ».
     if (!headers_sent()) {
-        header('Cache-Control: no-cache, must-revalidate, max-age=0');
+        header('Cache-Control: ' . ($secret ? 'no-store' : 'no-cache, must-revalidate') . ', max-age=0');
         header('X-Content-Type-Options: nosniff');
     }
 
@@ -172,6 +175,15 @@ function app_entete(string $titre, string $actif = '', array $styles = [], strin
                 <?= $actif === 'admin' ? ' aria-current="page"' : '' ?>>
                 <?= app_icone('admin') ?>
                 <span>Administration</span>
+              </a>
+            </li>
+            <?php $enAttente = demandes_en_attente(); ?>
+            <li>
+              <a class="menu__lien<?= $actif === 'demandes' ? ' is-actif' : '' ?>" href="admin-demandes.php"
+                <?= $actif === 'demandes' ? ' aria-current="page"' : '' ?>>
+                <?= app_icone('demandes') ?>
+                <span>Mots de passe</span>
+                <b class="menu__badge" id="menu-demandes" title="Demandes en attente"<?= $enAttente === 0 ? ' hidden' : '' ?>><?= $enAttente ?></b>
               </a>
             </li>
           <?php endif; ?>

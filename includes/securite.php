@@ -15,6 +15,14 @@ declare(strict_types=1);
 ini_set('display_errors', '0');
 ini_set('log_errors', '1');
 
+/** Longueur minimale d'un mot de passe : seul réglage, repris par toutes les pages. */
+const PASSWORD_MIN_LENGTH = 8;
+
+/** Composition exigée : une lettre, un chiffre et un caractère spécial. */
+const PASSWORD_MOTIF = '(?=.*\p{L})(?=.*[0-9])(?=.*[\p{P}\p{S}]).*';
+const PASSWORD_COMPOSITION = 'Au moins une lettre, un chiffre et un caractère spécial (ex. ! ? @ #).';
+const PASSWORD_AIDE = PASSWORD_MIN_LENGTH . ' caractères minimum, dont une lettre, un chiffre et un caractère spécial.';
+
 const MDP_OCTETS_MAX = 72; // bcrypt ignore tout ce qui dépasse
 
 /** Mots de passe trop répandus (comparés en minuscules). */
@@ -144,13 +152,17 @@ function limite_rendre(string $action, string $sujet, bool $toutes = true): void
  *
  * @param string[] $personnel Valeurs à ne pas réutiliser (e-mail, nom…)
  */
-function mdp_refus(string $mdp, int $min, array $personnel = []): string
+function mdp_refus(string $mdp, array $personnel = []): string
 {
-    if (mb_strlen($mdp) < $min) {
-        return 'Le mot de passe doit contenir au moins ' . $min . ' caractères.';
+    if (mb_strlen($mdp) < PASSWORD_MIN_LENGTH) {
+        return 'Le mot de passe doit contenir au moins ' . PASSWORD_MIN_LENGTH . ' caractères.';
     }
     if (strlen($mdp) > MDP_OCTETS_MAX || str_contains($mdp, "\0")) {
         return 'Le mot de passe ne peut pas dépasser ' . MDP_OCTETS_MAX . ' caractères.';
+    }
+
+    if (preg_match('/^' . PASSWORD_MOTIF . '$/usD', $mdp) !== 1) {
+        return PASSWORD_COMPOSITION;
     }
 
     $bas = mb_strtolower($mdp);

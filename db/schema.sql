@@ -12,13 +12,14 @@
 --  existante n'est supprimée (pas un seul DROP TABLE).
 --
 --  Contenu :
---    1. Socle commun       : etudiants, jeux, scores_jeux
+--    1. Socle commun       : etudiants, jeux, scores_jeux, sécurité, demandes de mot de passe
 --    2. Mise à niveau      : colonnes et index ajoutés aux bases déjà installées
 --    3. Les 5 jeux         : une ligne par jeu dans `jeux`
 --    4. Vrai ou Faux       : quiz_questions, quiz_parties, quiz_reponses + 15 questions
 --    5. Code Challenge     : cc_* + 10 questions + fenêtre d'ouverture
 --    6. Vues de classement : tableau_score, top_10_finalistes, tableau_score_finale
 --    7. Démonstration      : 13 joueurs fictifs, seulement sans vrai compte
+--    8. Compte MySQL       : facultatif, à décommenter
 -- ============================================================
 
 SET NAMES utf8mb4;
@@ -102,6 +103,28 @@ CREATE TABLE IF NOT EXISTS `securite_tentatives` (
   PRIMARY KEY (`id`),
   KEY `idx_cle_date` (`cle`, `date_tentative`),
   KEY `idx_date` (`date_tentative`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Demandes « mot de passe oublié », traitées par un administrateur.
+-- Toutes les dates sont en UTC.
+CREATE TABLE IF NOT EXISTS `demandes_mot_de_passe` (
+  `id_demande` int(11) NOT NULL AUTO_INCREMENT,
+  `id_etudiant` int(11) NOT NULL COMMENT 'Compte concerné',
+  `statut` enum('en_attente','approuvee','refusee') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'en_attente',
+  `attente_unique` tinyint(1) GENERATED ALWAYS AS (IF(`statut` = 'en_attente', 1, NULL)) STORED COMMENT 'Une seule demande en attente par compte',
+  `hash_lien` char(64) CHARACTER SET ascii DEFAULT NULL COMMENT 'SHA-256 du lien, jamais le lien lui-même',
+  `expire_le` datetime DEFAULT NULL COMMENT 'Fin de validité du lien',
+  `utilise_le` datetime DEFAULT NULL COMMENT 'Date d''utilisation du lien',
+  `id_admin` int(11) DEFAULT NULL COMMENT 'Administrateur qui a traité la demande',
+  `traitee_le` datetime DEFAULT NULL,
+  `cree_le` datetime NOT NULL,
+  PRIMARY KEY (`id_demande`),
+  UNIQUE KEY `uq_attente` (`id_etudiant`, `attente_unique`),
+  UNIQUE KEY `uq_hash_lien` (`hash_lien`),
+  KEY `idx_statut_date` (`statut`, `cree_le`),
+  KEY `idx_admin` (`id_admin`),
+  CONSTRAINT `demandes_mdp_etudiant` FOREIGN KEY (`id_etudiant`) REFERENCES `etudiants` (`id_etudiant`) ON DELETE CASCADE,
+  CONSTRAINT `demandes_mdp_admin` FOREIGN KEY (`id_admin`) REFERENCES `etudiants` (`id_etudiant`) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 
@@ -748,6 +771,18 @@ JOIN `etudiants` e ON e.`email` = v.`email`
 JOIN `jeux` j ON j.`nom_jeu` = v.`jeu`
 LEFT JOIN `scores_jeux` s ON s.`id_etudiant` = e.`id_etudiant` AND s.`id_jeu` = j.`id_jeu`
 WHERE @demo AND s.`id_score` IS NULL;
+
+
+-- ============================================================
+-- 8. COMPTE MYSQL À DROITS MINIMAUX (facultatif, au lieu de root)
+--
+--    1. Remplacer A_REMPLACER par un mot de passe long et aléatoire.
+--    2. Retirer les « -- » des deux lignes et les exécuter en root.
+--       Ne pas enregistrer ce mot de passe ici : ce fichier est dans Git.
+--    3. Reporter le même mot de passe dans includes/config.local.php.
+-- ============================================================
+-- CREATE USER IF NOT EXISTS 'hackathon_app'@'localhost' IDENTIFIED BY 'A_REMPLACER';
+-- GRANT SELECT, INSERT, UPDATE, DELETE ON `hackathon_uiya_l1`.* TO 'hackathon_app'@'localhost';
 
 
 -- ============================================================

@@ -386,3 +386,26 @@ a.adm-filtre {
   display: inline-block;
   text-decoration: none;
 }
+
+/* ---------- Demandes de mot de passe (admin-demandes.php) ---------- */
+.adm-soustitre {
+  margin: 22px 0 10px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.adm-lien {
+  border-color: rgba(61, 220, 132, 0.4);
+}
+
+.adm-etat--attente {
+  color: var(--orange-clair);
+}
+
+.adm-etat--attente::before {
+  background: var(--orange);
+}
+
+.adm-refus {
+  margin-top: 8px;
+}

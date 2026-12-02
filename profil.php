@@ -25,7 +25,7 @@ $code = 422;
 $pseudo = (string) ($etudiant['pseudo'] ?? '');
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $pseudo  = trim((string) ($_POST['pseudo'] ?? ''));
+    $pseudo  = champ_texte($_POST['pseudo'] ?? null);
     $retirer = isset($_POST['retirer_photo']);
     $envoi   = $_FILES['photo'] ?? null;
     $aEnvoye = is_array($envoi) && (int) ($envoi['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE;
@@ -41,7 +41,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $erreurs['pseudo'] = 'Le pseudo doit contenir au moins ' . PSEUDO_MIN . ' caractères.';
     } elseif (mb_strlen($pseudo) > PSEUDO_MAX) {
         $erreurs['pseudo'] = 'Le pseudo ne peut pas dépasser ' . PSEUDO_MAX . ' caractères.';
-    } elseif ($pseudo !== '' && !preg_match('/^[\p{L}\p{N} ._-]+$/u', $pseudo)) {
+    } elseif ($pseudo !== '' && !preg_match('/^[\p{L}\p{N} ._-]+$/uD', $pseudo)) {
         $erreurs['pseudo'] = 'Le pseudo accepte lettres, chiffres, espaces, points, tirets et underscores.';
     } else {
         $nouvellePhoto = null;
@@ -230,7 +230,8 @@ app_titre('Mon', 'profil', 'Votre pseudo et votre photo apparaissent dans le cla
         <label for="pseudo">Pseudo</label>
         <input type="text" id="pseudo" name="pseudo" maxlength="<?= PSEUDO_MAX ?>"
                placeholder="<?= e(trim($etudiant['prenoms'] . ' ' . $etudiant['nom'])) ?>"
-               value="<?= e($pseudo) ?>" minlength="<?= PSEUDO_MIN ?>" autocomplete="nickname"<?= champ_attributs($erreurs, 'pseudo', 'pseudo-aide') ?>>
+               value="<?= e($pseudo) ?>" minlength="<?= PSEUDO_MIN ?>" pattern="[\p{L}\p{N} ._\-]+"
+               data-ux-motif="Lettres, chiffres, espaces, points, tirets et underscores uniquement." autocomplete="nickname"<?= champ_attributs($erreurs, 'pseudo', 'pseudo-aide') ?>>
         <?= champ_erreur($erreurs, 'pseudo') ?>
         <span class="champ__aide" id="pseudo-aide">
           De <?= PSEUDO_MIN ?> à <?= PSEUDO_MAX ?> caractères, unique. Laissez vide pour afficher votre nom complet.
@@ -239,7 +240,8 @@ app_titre('Mon', 'profil', 'Votre pseudo et votre photo apparaissent dans le cla
 
       <div class="champ">
         <label for="photo">Photo de profil</label>
-        <input type="file" id="photo" name="photo" accept="image/jpeg,image/png,image/webp"<?= champ_attributs($erreurs, 'photo', 'photo-aide') ?>>
+        <input type="file" id="photo" name="photo" accept="image/jpeg,image/png,image/webp"
+               data-ux-poids="<?= AVATAR_POIDS_MAX ?>"<?= champ_attributs($erreurs, 'photo', 'photo-aide') ?>>
         <?= champ_erreur($erreurs, 'photo') ?>
         <span class="champ__aide" id="photo-aide">Sans photo, vos initiales s'affichent sur fond coloré.</span>
       </div>
