@@ -1,5 +1,0 @@
-# Photos envoyées : uniquement des images JPEG, jamais de script.
-Options -Indexes -ExecCGI
-<FilesMatch "^(?![a-f0-9]{16}\.jpg$)">
-  Require all denied
-</FilesMatch>
