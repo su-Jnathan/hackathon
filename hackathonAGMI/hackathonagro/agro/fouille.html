@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07120a"><title>Récolte au champ — DevSquad Hackathon Agro</title><link rel="stylesheet" href="agro.css"></head><body><div class="furrow"></div><div class="wrap">
+<div class="top"><a href="../index.html#jeux">← Jeux</a><span class="brand"><b>Dev</b>Squad<i>🌱 AGRO</i></span></div><div id="app"></div></div>
+<script src="agro.js"></script><script>
+Agro.init({jeu:'fouille',niveau:'Parcelle n°5 · Prospection du sol',titre:'Récolte au <em>champ</em>',
+lead:'Donne un maximum de coups de bêche en 7 secondes. Ananas 🍍 = 3 points, épis de maïs 🌽 = 1 point. Sur une case vide, le chiffre indique la distance à la récolte la plus proche.',
+play(ctx){
+  const N=8;ctx.arena.innerHTML='<div class="grid" id="g" style="grid-template-columns:repeat(8,1fr);max-width:520px;margin:auto"></div><p class="msg"></p>';
+  const g=ctx.arena.querySelector('#g');const cells=[];let total=0,over=false;
+  for(let i=0;i<N*N;i++){const b=document.createElement('button');b.className='tile';b.style.fontSize='1.35rem';b.style.padding='0';const c={i,b,loot:null,open:false};b.onclick=()=>dig(c);g.append(b);cells.push(c)}
+  const free=Agro.shuffle([...cells.keys()]);
+  [['🍍',3],['🍍',3],['🌽',1],['🌽',1],['🌽',1],['🌽',1]].forEach((l,j)=>cells[free[j]].loot=l);
+  const left=()=>cells.filter(o=>o.loot&&!o.open);
+  function dig(c){
+    if(over||ctx.over||c.open)return;c.open=true;c.b.disabled=true;c.b.classList.add('dug');
+    if(c.loot){c.b.textContent=c.loot[0];c.b.classList.remove('dug');c.b.classList.add('good');total+=c.loot[1];ctx.setScore(total)}
+    else{let d=99;left().forEach(o=>{const x=Math.abs(o.i%N-c.i%N)+Math.abs(Math.floor(o.i/N)-Math.floor(c.i/N));if(x<d)d=x});c.b.textContent=d===99?'':d;c.b.style.color=d<=1?'#f87171':d<=3?'#fbbf24':'#60a5fa'}
+    if(!left().length){over=true;setTimeout(()=>ctx.finish(),400)}
+  }
+}});
+</script></body></html>

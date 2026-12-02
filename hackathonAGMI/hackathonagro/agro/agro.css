@@ -1,0 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=Bevan&family=Poppins:wght@400;500;600;700&display=swap');
+:root{
+  --bg:#07120a; --soil:#1a120b; --leaf-d:#0f2415; --leaf:#16301c;
+  --text:#eef4e8; --muted:#a3b59b; --line:#264030;
+  --green:#6fbf3b; --green-2:#9be15d; --wheat:#e8b43c; --sun:#ffd25e;
+  --ok:#6ee7a0; --ko:#f87171;
+  --display:"Bevan",Georgia,serif; --sans:"Poppins",system-ui,sans-serif;
+  --mx:50vw; --my:20vh;
+}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg)}
+body{min-height:100vh;color:var(--text);font-family:var(--sans);padding:0 16px 70px;position:relative;overflow-x:hidden;
+  background:
+    radial-gradient(420px 420px at var(--mx) var(--my),rgba(155,225,93,.13),transparent 70%),
+    radial-gradient(900px 500px at 85% -10%,rgba(232,180,60,.10),transparent 70%),
+    linear-gradient(180deg,#10281a 0,#08150d 55%,#050b07 100%)}
+/* sillons de culture au bas de la page */
+body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:90px;pointer-events:none;z-index:0;opacity:.55;
+  background:repeating-linear-gradient(100deg,#2a1b10 0 22px,#1a2d14 22px 30px,#24170d 30px 54px,#2a4a1c 54px 60px);
+  -webkit-mask-image:linear-gradient(to top,#000,transparent);mask-image:linear-gradient(to top,#000,transparent)}
+.furrow{height:12px;margin:0 -16px;background:repeating-linear-gradient(-45deg,var(--green) 0 16px,#0a1a0e 16px 32px);box-shadow:0 4px 18px rgba(111,191,59,.28)}
+.wrap{max-width:780px;margin:0 auto;position:relative;z-index:1}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0 26px;font-size:.9rem}
+.top a{color:var(--muted);text-decoration:none}.top a:hover{color:var(--green-2)}
+.brand{font-family:var(--display);letter-spacing:.04em;text-transform:uppercase;font-size:1.05rem}
+.brand b{color:var(--green);font-weight:400}
+.brand i{font-style:normal;background:var(--green);color:#0a1a0c;padding:2px 8px;margin-left:6px;border-radius:3px;font-size:.78rem}
+.tag{display:inline-block;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--green-2);border:1px solid var(--green);padding:4px 10px;border-radius:3px;margin-bottom:14px}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(2rem,7vw,3.2rem);text-transform:uppercase;line-height:1.04}
+h1 em{color:var(--green-2);font-style:normal}
+.lead{color:var(--muted);margin:12px 0 24px;line-height:1.65}
+.rules{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 22px}
+.rule{background:rgba(111,191,59,.08);border:1px dashed rgba(111,191,59,.55);padding:8px 14px;border-radius:4px;font-size:.88rem}
+.card{border:1px solid var(--line);border-top:3px solid var(--green);border-radius:8px;padding:22px;background:linear-gradient(180deg,var(--leaf),var(--leaf-d));box-shadow:0 20px 50px -20px #000,inset 0 1px 0 rgba(255,255,255,.05)}
+.btn{font:inherit;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:linear-gradient(180deg,var(--green-2),var(--green));color:#08170b;border:0;border-radius:4px;padding:14px 30px;cursor:pointer;box-shadow:0 8px 24px -8px rgba(111,191,59,.8)}
+.btn:hover:not(:disabled){filter:brightness(1.08)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.notice{margin-top:14px;color:var(--wheat);font-size:.92rem}
+.notice a{color:var(--green-2)}
+/* minuteur : le soleil qui descend sur le champ */
+.sun{position:relative;height:14px;border-radius:7px;background:#06100a;border:1px solid var(--line);overflow:hidden;margin-bottom:8px}
+.sun>i{position:absolute;inset:0;transform-origin:left;background:linear-gradient(90deg,var(--green),var(--wheat),var(--sun));box-shadow:0 0 14px rgba(232,180,60,.6)}
+.sun.hot>i{background:linear-gradient(90deg,#ff7a45,#ff4d1a);animation:pulse .35s infinite alternate}
+@keyframes pulse{to{filter:brightness(1.6)}}
+.clock{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px;color:var(--muted);font-size:.9rem}
+.clock b{font-family:var(--display);font-weight:400;font-size:1.8rem;color:var(--sun)}
+.clock .sc b{font-size:1.3rem;color:var(--text)}
+.opt{display:block;width:100%;text-align:left;font:inherit;color:var(--text);background:#0a1a10;border:1px solid var(--line);border-radius:6px;padding:12px 16px;margin-top:8px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--green)}
+.opt.ok{border-color:var(--ok);background:rgba(110,231,160,.14)}.opt.ko{border-color:var(--ko);background:rgba(248,113,113,.16)}
+.q-cat{font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--wheat);margin-bottom:8px}
+.grid{display:grid;gap:8px}
+.tile{aspect-ratio:1;border:1px solid #4a3622;border-radius:8px;color:var(--text);font:inherit;font-weight:600;cursor:pointer;display:grid;place-items:center;padding:4px;text-align:center;
+  background:radial-gradient(circle at 30% 25%,#5a3f27,#2f1f12 72%);box-shadow:inset 0 2px 0 rgba(255,255,255,.07),0 3px 0 #0a0603}
+.tile:hover:not(:disabled){border-color:var(--green-2);filter:brightness(1.15)}
+.tile.dug{background:#150d07;box-shadow:inset 0 3px 8px #000;cursor:default}
+.tile.good{background:rgba(110,231,160,.16);border-color:var(--ok)}
+.msg{min-height:1.5em;margin-top:12px;color:var(--muted)}
+.end{text-align:center}
+.end .big{font-family:var(--display);font-size:3.6rem;color:var(--sun);line-height:1;margin:10px 0}
+.end .rank{font-size:1.05rem;color:var(--green-2);margin-bottom:6px}
+.hidden{display:none!important}

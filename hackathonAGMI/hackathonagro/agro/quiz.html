@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07120a"><title>Quiz Agro — DevSquad Hackathon Agro</title><link rel="stylesheet" href="agro.css"></head><body><div class="furrow"></div><div class="wrap">
+<div class="top"><a href="../index.html#jeux">← Jeux</a><span class="brand"><b>Dev</b>Squad<i>🌱 AGRO</i></span></div><div id="app"></div></div>
+<script src="agro.js"></script><script>
+Agro.init({jeu:'quiz',niveau:'Parcelle n°1 · Agronomie',titre:'Quiz <em>Agro</em>',
+lead:'10 questions sur les cultures, les sols et l’agriculture. Tu as 7 secondes pour répondre à un maximum de questions. +1 point par bonne réponse.',
+play(ctx){
+  const Q=[
+    ["Quelle culture donne le chocolat ?",["Cacao","Café","Manioc"]],
+    ["Le blé sert surtout à faire…",["De la farine","De l’huile","Du sucre"]],
+    ["L’attiéké est fait à partir de…",["Manioc","Igname","Riz"]],
+    ["Quel arbre fournit le latex ?",["Hévéa","Baobab","Cacaoyer"]],
+    ["Le « N » de NPK, c’est…",["L’azote","Le néon","Le nickel"]],
+    ["Qui pollinise les fleurs ?",["L’abeille","La limace","Le ver de terre"]],
+    ["Un engrais organique est…",["Le compost","Le sable","Le plastique"]],
+    ["La noix de cajou vient de…",["L’anacardier","Du cocotier","Du palmier"]],
+    ["L’irrigation apporte aux cultures…",["De l’eau","Du sel","Des insectes"]],
+    ["1er producteur mondial de cacao ?",["Côte d’Ivoire","Brésil","Inde"]],
+    ["Quelles plantes fixent l’azote ?",["Les légumineuses","Les cactus","Les fougères"]],
+    ["Le riz pousse surtout…",["En rizière inondée","En plein désert","Sous terre"]],
+    ["Que fait la photosynthèse ?",["Produit des sucres","Fabrique du sel","Chauffe le sol"]],
+    ["Semer, c’est mettre en terre…",["Des graines","Des cailloux","Des insectes"]]
+  ];
+  const qs=Agro.shuffle(Q).slice(0,10);let i=0,done=false;
+  function show(){
+    done=false;const [q,a]=qs[i];const o=Agro.shuffle(a.map((t,k)=>({t,ok:k===0})));
+    ctx.arena.innerHTML='<div class="q-cat"></div><h2 style="font-size:1.15rem;line-height:1.45"></h2><div id="o"></div>';
+    ctx.arena.querySelector('.q-cat').textContent='Question '+(i+1)+'/10';
+    ctx.arena.querySelector('h2').textContent=q;
+    o.forEach(x=>{const b=document.createElement('button');b.className='opt';b.textContent=x.t;b.onclick=()=>pick(b,x,o);ctx.arena.querySelector('#o').append(b)});
+  }
+  function pick(b,x,o){
+    if(done||ctx.over)return;done=true;
+    [...ctx.arena.querySelectorAll('.opt')].forEach((e,k)=>{e.disabled=true;if(o[k].ok)e.classList.add('ok')});
+    if(x.ok)ctx.setScore(ctx.score+1);else b.classList.add('ko');
+    setTimeout(()=>{if(ctx.over)return;i++;i<qs.length?show():ctx.finish()},x.ok?120:300);
+  }
+  show();
+}});
+</script></body></html>
