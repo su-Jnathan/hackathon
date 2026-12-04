@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>DevSquad Hackathon Agro</title>
-  <meta name="description" content="DevSquad Hackathon Agro : 24 heures pour coder, semer et faire germer vos idées au service de l'agriculture. Inscrivez votre équipe.">
+  <meta name="description" content="DevSquad Hackathon Agro : 24 heures pour coder, semer et faire germer vos idées au service de l'agriculture. Inscrivez-vous comme participant.">
   <meta name="theme-color" content="#07120a">
   <link rel="icon" type="image/png" href="assets/favicon.png">
 
@@ -35,8 +35,8 @@
   <header class="nav" id="nav">
     <a class="logo" href="#top" aria-label="DevSquad, retour en haut"><span>Dev</span><span>Squad</span><span class="logo__tag">🌱 Agro</span></a>
     <nav class="nav__actions" aria-label="Navigation principale">
-      <a class="nav__cta nav__cta--ghost" href="connexion.php">Connexion</a>
-      <a class="nav__cta" href="inscription.php">Inscription</a>
+      <a class="nav__cta nav__cta--ghost" href="connexion.html">Connexion</a>
+      <a class="nav__cta" href="inscription.html">Inscription</a>
     </nav>
     <button class="menu-btn" id="menu-btn" type="button" aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu">
       <svg viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
@@ -69,8 +69,8 @@
       <li><a href="#apropos"><small>01</small>À propos</a></li>
       <li><a href="#programme"><small>02</small>Programme</a></li>
       <li><a href="#defis"><small>03</small>Défis</a></li>
-      <li><a href="jeux.php"><small>04</small>Jeux</a></li>
-      <li><a href="classement.php"><small>05</small>Classement</a></li>
+      <li><a href="#jeux"><small>04</small>Jeux</a></li>
+      <li><a href="dashboard.html#mes-jeux"><small>05</small>Mes scores</a></li>
       <li><a href="#prix"><small>06</small>Prix</a></li>
       <li><a href="#faq"><small>07</small>FAQ</a></li>
       <li><a href="#inscription"><small>08</small>Inscription</a></li>
@@ -101,9 +101,9 @@
 
         <div class="hero__aside">
           <div>
-            <p>24 heures pour coder, semer et faire germer les meilleures idées, en équipe. Agronomie, agriculture durable et AgriTech au programme.</p>
+            <p>24 heures pour coder, semer et faire germer tes idées en participant individuel. Agronomie, agriculture durable et AgriTech au programme.</p>
             <div class="hero__row">
-              <a class="btn btn--primary" href="inscription.php">Je m'inscris</a>
+              <a class="btn btn--primary" href="inscription.html">Je m'inscris</a>
               <div class="countdown" id="countdown">
                 <!-- À MODIFIER : dates -->
                 <p class="hero__date">21 – 22 novembre 2026</p>
@@ -150,7 +150,7 @@
         <div class="row__body cols-4" data-stagger>
           <div class="cell fact" data-reveal><p class="fact__label">Dates</p><p class="fact__value">21 – 22 nov. 2026</p></div>
           <div class="cell fact" data-reveal><p class="fact__label">Durée</p><p class="fact__value">24 h de code</p></div>
-          <div class="cell fact" data-reveal><p class="fact__label">Équipes</p><p class="fact__value">2 à 5 personnes</p></div>
+          <div class="cell fact" data-reveal><p class="fact__label">Participation</p><p class="fact__value">Individuelle</p></div>
           <div class="cell fact" data-reveal><p class="fact__label">Lieu</p><p class="fact__value">À confirmer</p></div>
         </div>
       </div>
@@ -168,13 +168,13 @@
             </h2>
             <div class="about__text lead" data-reveal style="--d:.2s">
               <p>Le DevSquad Hackathon Agro réunit développeurs, designers, agronomes et passionnés d'agriculture autour d'un même défi : transformer une idée en prototype fonctionnel en seulement 24 heures.</p>
-              <p>Comme un agriculteur qui prépare sa terre avant le semis, chaque projet part de zéro pour faire germer sa récolte. Débutants comme confirmés, tout le monde a sa place dans l'escouade.</p>
+              <p>Comme un agriculteur qui prépare sa terre avant le semis, chaque projet part de zéro pour faire germer sa récolte. Débutants comme confirmés, tout le monde peut participer individuellement.</p>
             </div>
           </div>
           <div class="cell">
             <ol class="pillars" data-stagger>
               <li data-reveal><span class="pillars__num">i.</span><div><h3>Semer</h3><p>Explorez un problème de terrain et développez une solution concrète, du premier croquis à la démo.</p></div></li>
-              <li data-reveal><span class="pillars__num">ii.</span><div><h3>Collaborer</h3><p>Formez une équipe pluridisciplinaire, épaulée par des mentors tout au long de l'aventure.</p></div></li>
+              <li data-reveal><span class="pillars__num">ii.</span><div><h3>Progresser</h3><p>Avance individuellement, avec l’appui des mentors tout au long de l’aventure.</p></div></li>
               <li data-reveal><span class="pillars__num">iii.</span><div><h3>Présenter</h3><p>Pitchez votre projet devant un jury de professionnels et visez l'Épi d'or.</p></div></li>
             </ol>
           </div>
@@ -200,7 +200,7 @@
               <ol class="timeline">
                 <li><time>08:30</time><div><strong>Accueil des participants</strong><span>Enregistrement et petit-déjeuner</span></div></li>
                 <li><time>09:30</time><div><strong>Cérémonie d'ouverture</strong><span>Présentation des défis et du jury</span></div></li>
-                <li><time>10:30</time><div><strong>Formation des équipes</strong><span>Rencontres et choix des défis</span></div></li>
+                <li><time>10:30</time><div><strong>Choix des défis</strong><span>Présentation des sujets et inscriptions individuelles</span></div></li>
                 <li class="is-key"><time>11:00</time><div><strong>Début du hack</strong><span>Le chrono de 24 h est lancé</span></div></li>
                 <li><time>13:00</time><div><strong>Déjeuner</strong></div></li>
                 <li><time>16:00</time><div><strong>Sessions de mentorat</strong><span>Conseils techniques et produit</span></div></li>
@@ -213,7 +213,7 @@
                 <li><time>08:00</time><div><strong>Petit-déjeuner</strong><span>Point d'étape avec les mentors</span></div></li>
                 <li class="is-key"><time>11:00</time><div><strong>Fin du code</strong><span>Rendu des projets</span></div></li>
                 <li><time>12:00</time><div><strong>Déjeuner</strong></div></li>
-                <li><time>13:30</time><div><strong>Pitchs</strong><span>5 minutes par équipe devant le jury</span></div></li>
+                <li><time>13:30</time><div><strong>Pitchs</strong><span>5 minutes par participant devant le jury</span></div></li>
                 <li><time>16:30</time><div><strong>Délibération du jury</strong></div></li>
                 <li class="is-key"><time>17:00</time><div><strong>Remise des prix</strong><span>Clôture de l'événement</span></div></li>
               </ol>
@@ -253,74 +253,74 @@
         <div class="row__body">
           <div class="cell head">
             <h2 class="h2" data-reveal="lines">
-              <span class="line"><span>Entrez dans le champ,</span></span>
+              <span class="line"><span>Révisez vos cours,</span></span>
               <span class="line"><span><em>marquez des points</em></span></span>
             </h2>
-            <p class="lead" data-reveal style="--d:.2s">Entre deux sessions de code, cinq mini-jeux d'agronomie ouverts à toutes les équipes. Chaque jeu dure 7 secondes, ne se joue qu'une seule fois, et ton score file directement au classement.</p>
+            <p class="lead" data-reveal style="--d:.2s">Entre deux sessions, joue à cinq mini-jeux tirés de tes cours (géodynamique, biologie cellulaire, informatique, recherche documentaire). Chaque participant a ses propres essais et ses propres scores sur son tableau de bord.</p>
           </div>
           <div class="cols-3" data-stagger style="row-gap:20px">
             <div class="cell" data-reveal>
               <article class="game">
                 <div class="game__top">
                   <span class="game__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/><circle cx="12" cy="12" r="10"/></svg></span>
-                  <span class="game__pts">10 pts · 7 s</span>
+                  <span class="game__pts">10 questions · 10 s chacune</span>
                 </div>
-                <h3>Quiz Agro</h3>
-                <p>10 questions sur les cultures, les sols et l'agriculture : réponds à un maximum de questions en 7 secondes.</p>
-                <a href="agro/quiz.html" class="game__time">Entrer dans le champ →</a>
+                <h3>Quiz Terre vivante</h3>
+                <p>Dix questions tirées du cours : structure terrestre, plaques, séismes, volcanisme et roches magmatiques. 10 secondes par question.</p>
+                <a href="agro/quiz.html" class="game__time">Jouer →</a>
               </article>
             </div>
             <div class="cell" data-reveal>
               <article class="game">
                 <div class="game__top">
                   <span class="game__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>
-                  <span class="game__pts">10 pts · 7 s</span>
+                  <span class="game__pts">10 paires · 10 s chacune</span>
                 </div>
-                <h3>Memory Cultures</h3>
-                <p>Associe chaque culture à son produit (cacao → chocolat…). 5 paires à retrouver.</p>
-                <a href="agro/memory.html" class="game__time">Entrer dans le champ →</a>
+                <h3>Memory du bureau</h3>
+                <p>Associe dix notions du cours de matériel, Word et Excel. 10 secondes pour chaque paire.</p>
+                <a href="agro/memory.html" class="game__time">Jouer →</a>
               </article>
             </div>
             <div class="cell" data-reveal>
               <article class="game">
                 <div class="game__top">
                   <span class="game__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V9"/><path d="M12 13c-4 0-7-2-7-6 4 0 7 2 7 6z"/><path d="M12 11c0-4 3-6 7-6 0 4-3 6-7 6z"/></svg></span>
-                  <span class="game__pts">10 pts · 7 s</span>
+                  <span class="game__pts">10 séquences · 10 s chacune</span>
                 </div>
-                <h3>Cycle de culture</h3>
-                <p>Classe les étapes de culture dans l'ordre, du labour à la récolte. 5 manches.</p>
-                <a href="agro/cycle.html" class="game__time">Entrer dans le champ →</a>
+                <h3>Cell Lab</h3>
+                <p>Réorganise dix séquences sur l’interphase, les divisions cellulaires et la préparation microscopique.</p>
+                <a href="agro/cycle.html" class="game__time">Jouer →</a>
               </article>
             </div>
             <div class="cell" data-reveal>
               <article class="game">
                 <div class="game__top">
                   <span class="game__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="5"/><path d="M12 8V4"/><path d="m8 6-2-2M16 6l2-2"/><path d="M4 13H2M22 13h-2M6 18l-2 2M18 18l2 2"/></svg></span>
-                  <span class="game__pts">10 pts · 7 s</span>
+                  <span class="game__pts">10 cas · 10 s chacun</span>
                 </div>
-                <h3>Parcelle saine</h3>
-                <p>Un démineur au champ : dégage la parcelle sans tomber sur un foyer de ravageurs.</p>
-                <a href="agro/parcelle.html" class="game__time">Entrer dans le champ →</a>
+                <h3>Atlas tectonique</h3>
+                <p>Identifie la frontière dans dix situations de dorsale, subduction, collision ou faille transformante.</p>
+                <a href="agro/parcelle.html" class="game__time">Jouer →</a>
               </article>
             </div>
             <div class="cell" data-reveal>
               <article class="game">
                 <div class="game__top">
                   <span class="game__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 10 4 20"/><path d="M12 3c5 0 9 3 9 7l-3-1-3 3-1-4-4-1c0-3 1-4 2-4z"/></svg></span>
-                  <span class="game__pts">10 pts · 7 s</span>
+                  <span class="game__pts">10 missions · 10 s chacune</span>
                 </div>
-                <h3>Récolte au champ</h3>
-                <p>Un maximum de coups de bêche pour déterrer ananas et maïs cachés dans la parcelle.</p>
-                <a href="agro/fouille.html" class="game__time">Entrer dans le champ →</a>
+                <h3>Enquête documentaire</h3>
+                <p>Réponds à dix missions sur les outils, mots-clés, documents et critères de fiabilité des sources.</p>
+                <a href="agro/fouille.html" class="game__time">Jouer →</a>
               </article>
             </div>
           </div>
-          <p class="cell note" data-reveal><a class="link-arrow" href="jeux.php">Voir tous les mini-jeux <span aria-hidden="true">→</span></a></p>
+          <p class="cell note" data-reveal><a class="link-arrow" href="#jeux">Voir tous les mini-jeux <span aria-hidden="true">→</span></a></p>
         </div>
       </div>
     </section>
 
-    <!-- ===== Classement (À MODIFIER : remplacez les lignes par les équipes inscrites) ===== -->
+    <!-- ===== Classement individuel ===== -->
     <section class="section" id="classement">
       <div class="row">
         <div class="row__label"><p class="label" data-reveal="label"><span class="label__num">05</span><span class="label__bar"></span><span>Classement</span></p></div>
@@ -330,24 +330,24 @@
               <span class="line"><span>Classement</span></span>
               <span class="line"><span><em>en direct</em></span></span>
             </h2>
-            <p class="lead" data-reveal style="--d:.2s">Suivez la progression des équipes pendant les 24 heures : jalons validés, bonus des jeux et vote du jury.</p>
+            <p class="lead" data-reveal style="--d:.2s">Suivez la progression des participants pendant les 24 heures : jalons validés, bonus des jeux et vote du jury.</p>
           </div>
           <div class="cell" data-reveal>
             <table class="board">
               <caption class="board__status"><span class="board__dot" aria-hidden="true"></span>Ouverture du classement le 21 novembre à 11:00</caption>
               <thead>
-                <tr><th scope="col">Rang</th><th scope="col">Équipe</th><th scope="col">Défi</th><th scope="col" class="board__num">Points</th></tr>
+                <tr><th scope="col">Rang</th><th scope="col">Participant</th><th scope="col">Défi</th><th scope="col" class="board__num">Points</th></tr>
               </thead>
               <tbody>
-                <tr><td class="board__rank">01</td><td class="board__team">Équipe à venir</td><td class="board__muted">—</td><td class="board__num board__muted">—</td></tr>
-                <tr><td class="board__rank">02</td><td class="board__team">Équipe à venir</td><td class="board__muted">—</td><td class="board__num board__muted">—</td></tr>
-                <tr><td class="board__rank">03</td><td class="board__team">Équipe à venir</td><td class="board__muted">—</td><td class="board__num board__muted">—</td></tr>
-                <tr><td class="board__rank">04</td><td class="board__team">Équipe à venir</td><td class="board__muted">—</td><td class="board__num board__muted">—</td></tr>
-                <tr><td class="board__rank">05</td><td class="board__team">Équipe à venir</td><td class="board__muted">—</td><td class="board__num board__muted">—</td></tr>
+                <tr><td class="board__rank">01</td><td class="board__team">Participant à venir</td><td class="board__muted">—</td><td class="board__num board__muted">—</td></tr>
+                <tr><td class="board__rank">02</td><td class="board__team">Participant à venir</td><td class="board__muted">—</td><td class="board__num board__muted">—</td></tr>
+                <tr><td class="board__rank">03</td><td class="board__team">Participant à venir</td><td class="board__muted">—</td><td class="board__num board__muted">—</td></tr>
+                <tr><td class="board__rank">04</td><td class="board__team">Participant à venir</td><td class="board__muted">—</td><td class="board__num board__muted">—</td></tr>
+                <tr><td class="board__rank">05</td><td class="board__team">Participant à venir</td><td class="board__muted">—</td><td class="board__num board__muted">—</td></tr>
               </tbody>
             </table>
           </div>
-          <p class="cell note" data-reveal><a class="link-arrow" href="classement.php">Voir le classement en direct <span aria-hidden="true">→</span></a></p>
+          <p class="cell note" data-reveal><a class="link-arrow" href="dashboard.html#mes-jeux">Voir mes résultats <span aria-hidden="true">→</span></a></p>
         </div>
       </div>
     </section>
@@ -362,7 +362,7 @@
               <span class="line"><span>Quatre récoltes</span></span>
               <span class="line"><span><em>à décrocher</em></span></span>
             </h2>
-            <p class="lead" data-reveal style="--d:.2s">Les meilleures équipes repartent avec un trophée, des récompenses et un accompagnement pour faire décoller leur projet.</p>
+            <p class="lead" data-reveal style="--d:.2s">Les meilleurs participants repartent avec un trophée, des récompenses et un accompagnement pour faire décoller leur projet.</p>
           </div>
           <div class="cols-4" data-stagger>
             <article class="cell prize prize--gold" data-reveal>
@@ -375,13 +375,13 @@
               <div class="prize__media" data-reveal="clip"><svg class="ear" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><path d="M50 96V30" stroke="currentColor" stroke-width="4" stroke-linecap="round" fill="none"/><ellipse cx="50" cy="14" rx="8" ry="13"/><ellipse cx="36" cy="30" rx="8" ry="13" transform="rotate(-28 36 30)"/><ellipse cx="64" cy="30" rx="8" ry="13" transform="rotate(28 64 30)"/><ellipse cx="35" cy="52" rx="8" ry="13" transform="rotate(-28 35 52)"/><ellipse cx="65" cy="52" rx="8" ry="13" transform="rotate(28 65 52)"/><ellipse cx="36" cy="73" rx="7" ry="11" transform="rotate(-28 36 73)"/><ellipse cx="64" cy="73" rx="7" ry="11" transform="rotate(28 64 73)"/></svg></div>
               <p class="prize__rank">Deuxième prix</p>
               <h3>Épi d'argent</h3>
-              <p>Trophée et récompenses pour l'équipe finaliste.</p>
+              <p>Trophée et récompenses pour le participant finaliste.</p>
             </article>
             <article class="cell prize prize--bronze" data-reveal>
               <div class="prize__media" data-reveal="clip"><svg class="ear" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><path d="M50 96V30" stroke="currentColor" stroke-width="4" stroke-linecap="round" fill="none"/><ellipse cx="50" cy="14" rx="8" ry="13"/><ellipse cx="36" cy="30" rx="8" ry="13" transform="rotate(-28 36 30)"/><ellipse cx="64" cy="30" rx="8" ry="13" transform="rotate(28 64 30)"/><ellipse cx="35" cy="52" rx="8" ry="13" transform="rotate(-28 35 52)"/><ellipse cx="65" cy="52" rx="8" ry="13" transform="rotate(28 65 52)"/><ellipse cx="36" cy="73" rx="7" ry="11" transform="rotate(-28 36 73)"/><ellipse cx="64" cy="73" rx="7" ry="11" transform="rotate(28 64 73)"/></svg></div>
               <p class="prize__rank">Troisième prix</p>
               <h3>Épi de bronze</h3>
-              <p>Trophée et récompenses pour l'équipe sur le podium.</p>
+              <p>Trophée et récompenses pour le participant sur le podium.</p>
             </article>
             <article class="cell prize prize--fire" data-reveal>
               <div class="prize__media" data-reveal="clip"><svg class="ear" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><path d="M50 96V30" stroke="currentColor" stroke-width="4" stroke-linecap="round" fill="none"/><ellipse cx="50" cy="14" rx="8" ry="13"/><ellipse cx="36" cy="30" rx="8" ry="13" transform="rotate(-28 36 30)"/><ellipse cx="64" cy="30" rx="8" ry="13" transform="rotate(28 64 30)"/><ellipse cx="35" cy="52" rx="8" ry="13" transform="rotate(-28 35 52)"/><ellipse cx="65" cy="52" rx="8" ry="13" transform="rotate(28 65 52)"/><ellipse cx="36" cy="73" rx="7" ry="11" transform="rotate(-28 36 73)"/><ellipse cx="64" cy="73" rx="7" ry="11" transform="rotate(28 64 73)"/></svg></div>
@@ -412,12 +412,12 @@
                 <p>Tout le monde ! Étudiants, développeurs, designers, chefs de projet ou simples curieux : le hackathon est ouvert à tous les profils et à tous les niveaux.</p>
               </details>
               <details>
-                <summary>Faut-il venir avec une équipe ?</summary>
-                <p>Non. Vous pouvez vous inscrire seul et rejoindre une équipe sur place lors de la formation des équipes. Chaque équipe compte de 2 à 5 personnes.</p>
+                <summary>La participation est-elle individuelle ?</summary>
+                <p>Oui. Chaque personne crée son propre compte, joue individuellement et retrouve ses scores sur son tableau de bord.</p>
               </details>
               <details>
                 <summary>Faut-il savoir coder ?</summary>
-                <p>Pas forcément. Une bonne équipe a aussi besoin de designers, de profils produit et de talents pour le pitch. Toutes les compétences sont les bienvenues.</p>
+                <p>Pas forcément. Les défis accueillent les débutants comme les profils confirmés; toutes les compétences sont les bienvenues.</p>
               </details>
               <details>
                 <summary>La participation est-elle payante ?</summary>
@@ -429,7 +429,7 @@
               </details>
               <details>
                 <summary>À qui appartiennent les projets ?</summary>
-                <p>Les projets restent la propriété des équipes qui les ont créés.</p>
+                <p>Les projets restent la propriété des participants qui les ont créés.</p>
               </details>
             </div>
           </div>
@@ -448,9 +448,9 @@
           <span class="line"><span>Prêts à semer</span></span>
           <span class="line"><span><em>votre idée ?</em></span></span>
         </h2>
-        <p class="cta__text" data-reveal style="--d:.2s">Rejoignez l'escouade DevSquad Agro et vivez 24 heures de création, de partage et de défis.</p>
+        <p class="cta__text" data-reveal style="--d:.2s">Crée ton compte individuel et vis 24 heures de création, de partage et de défis.</p>
         <div class="cta__actions" data-reveal style="--d:.3s">
-          <a class="btn btn--primary" href="inscription.php">
+          <a class="btn btn--primary" href="inscription.html">
             Je m'inscris
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
           </a>
@@ -469,8 +469,8 @@
         <a href="#apropos">À propos</a>
         <a href="#programme">Programme</a>
         <a href="#defis">Défis</a>
-        <a href="jeux.php">Jeux</a>
-        <a href="classement.php">Classement</a>
+        <a href="#jeux">Jeux</a>
+        <a href="dashboard.html#mes-jeux">Mes scores</a>
         <a href="#prix">Prix</a>
         <a href="#faq">FAQ</a>
       </nav>

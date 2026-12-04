@@ -1,0 +1,3262 @@
+--- PAGE 1 ---
+UNIVERSITÉ INTERNATIONALE DE YAMOUSSOUKRO
+Licence 1 – Mines et Géologie / Agriculture
+Année universitaire 2026 – 2027
+INFORMATIQUE GÉNÉRALE
+ET BUREAUTIQUE
+Microsoft Word  •  Microsoft Excel
+Support de cours et fiches de travaux pratiques
+Volume horaire : 20 h (CM 6 h – TP 14 h)
+Dr ALICO Jérôme
+Enseignant-Chercheur en informatique
+
+
+--- PAGE 2 ---
+Informatique générale et bureautique – L1 Mines-Géologie / Agriculture
+UIY – Dr ALICO Jérôme
+Page 2
+Sommaire
+2
+Sommaire
+4
+Avant-propos
+6
+Chapitre 1 – Architecture et matériel de l'ordinateur
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 6
+1.1 Qu'est-ce qu'un ordinateur ?
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 6
+1.2 Architecture générale (modèle de von Neumann)
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 7
+1.3 La carte mère
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 7
+1.4 Le processeur (CPU)
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 8
+1.5 Les mémoires
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 9
+1.6 Les supports de stockage
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 9
+1.7 Les périphériques et la connectique
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 10
+1.8 Alimentation électrique et démarrage
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 11
+1.9 Choisir et entretenir son ordinateur
+13
+Chapitre 2 – Logiciels, Windows et gestion des fichiers
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 13
+2.1 Notion de logiciel
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 14
+2.2 Le système d'exploitation
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 15
+2.3 Fichiers et dossiers
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 17
+2.4 Sauvegarde, synchronisation et impression en PDF
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 17
+TP 1 – Organiser son espace de travail (1 h)
+19
+Chapitre 3 – Le traitement de texte : Microsoft Word
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 19
+3.1 Présentation et interface
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 20
+3.2 Saisie et règles typographiques
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 21
+3.3 Mise en forme des caractères
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 22
+3.4 Mise en forme des paragraphes
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 23
+3.5 Mise en page
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 24
+3.6 Insertion d'objets
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 24
+3.7 Les styles et les documents longs
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 26
+3.8 Publipostage et modèles
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 27
+3.9 Révision, impression et export PDF
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 28
+TP 2 – Mise en forme d'une fiche descriptive (1 h)
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 29
+TP 3 – Compte rendu de sortie de terrain (2 h)
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 30
+TP 4 – Rapport structuré (2 h) – noté
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 31
+TP 5 – Publipostage (2 h)
+
+
+--- PAGE 3 ---
+Informatique générale et bureautique – L1 Mines-Géologie / Agriculture
+UIY – Dr ALICO Jérôme
+Page 3
+33
+Chapitre 4 – Le tableur : Microsoft Excel
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 33
+4.1 Présentation et vocabulaire
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 33
+4.2 Saisie et mise en forme des données
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 34
+4.3 Les formules
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 35
+4.4 Références relatives, absolues et mixtes
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 36
+4.5 Les fonctions
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 38
+4.6 Gérer un tableau de données
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 39
+4.7 Les tableaux croisés dynamiques
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 40
+4.8 Les graphiques
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 41
+4.9 Impression et liaison avec Word
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 42
+TP 6 – Tableau de relevés, formules et statistiques (2 h)
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 44
+TP 7 – Fonctions logiques, de recherche et gestion de données (2 h)
+ .  .  .  .  .  .  .  .  .  .  . 46
+TP 8 – Mini-projet : tableau croisé dynamique, graphiques et rapport (2 h) – noté
+48
+Annexe A – Corrigés des QCM et des exercices
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 48
+Corrigés des QCM
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 48
+Éléments de correction – Chapitre 1
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 48
+Éléments de correction – Chapitre 2
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 48
+Éléments de correction – Chapitre 3
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 49
+Éléments de correction – Chapitre 4
+50
+Annexe B – Résultats attendus des TP Excel
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 50
+TP 6 – Sujet A
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 50
+TP 6 – Sujet B
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 50
+TP 7 – Sujet A
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 51
+TP 7 – Sujet B
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 52
+TP 8 – Tableaux croisés dynamiques
+54
+Annexe C – Glossaire
+55
+Annexe D – Références
+
+
+--- PAGE 4 ---
+Informatique générale et bureautique – L1 Mines-Géologie / Agriculture
+UIY – Dr ALICO Jérôme
+Page 4
+Avant-propos
+Ce support accompagne le cours « Informatique générale et bureautique » destiné aux étudiants de
+Licence 1 des parcours Mines et Géologie et Agriculture de l'Université Internationale de
+Yamoussoukro. Il ne suppose aucune connaissance préalable en informatique.
+Le cours est résolument pratique : sur 20 heures, 14 heures sont des travaux pratiques sur machine. Il
+comporte quatre chapitres :
+• Chapitre 1 – Architecture et matériel : comprendre ce qu'il y a dans un ordinateur, le choisir et
+l'entretenir ;
+• Chapitre 2 – Logiciels, Windows et fichiers : maîtriser son poste de travail et organiser ses
+documents ;
+• Chapitre 3 – Microsoft Word : produire des documents et des rapports de qualité professionnelle ;
+• Chapitre 4 – Microsoft Excel : organiser, calculer, analyser et représenter des données de terrain.
+Le géologue, le technicien des mines ou l'ingénieur agronome rédigent des rapports de terrain,
+étiquettent des échantillons, saisissent des mesures (teneurs, profondeurs, rendements,
+pluviométrie), calculent des indicateurs et produisent des graphiques. Tous les exemples et les travaux
+pratiques sont tirés de ces situations, avec un sujet au choix par filière. Toutes les données utilisées
+sont fictives et servent uniquement à l'apprentissage.
+Comment utiliser ce support
+Encadré
+Rôle
+Définition
+Notion à connaître avec précision (question de cours possible).
+À retenir
+Point essentiel ou résumé d'une section.
+Exemple
+Illustration concrète d'une notion.
+Application au domaine
+Utilisation de la notion en mines, géologie ou agriculture.
+Attention
+Erreur fréquente à éviter.
+Astuce
+Raccourci ou méthode pour gagner du temps.
+Chaque chapitre se termine par des exercices et un QCM d'auto-évaluation, corrigés en annexe. Les
+fiches de TP doivent être lues avant la séance. Les résultats attendus des TP Excel figurent en annexe B
+: consultez-les seulement après avoir fait le travail.
+Organisation des séances
+Séance
+Type
+Contenu
+S1
+CM 2 h
+Chapitre 1 – Architecture et matériel de l'ordinateur
+S2
+CM 1 h + TP 1 h
+Chapitre 2 – Logiciels, Windows et gestion des fichiers ; TP 1
+S3
+CM 1 h + TP 1 h
+Chapitre 3 – Word : interface, saisie, mise en forme ; TP 2
+S4
+TP 2 h
+Word : mise en page, sections, tableaux, images – TP 3
+S5
+TP 2 h
+Word : styles, table des matières, légendes, bibliographie – TP 4 (noté)
+S6
+TP 2 h
+Word : publipostage, modèles, révision – TP 5
+S7
+CM 2 h
+Chapitre 4 – Excel : formules, références, fonctions, tableaux, graphiques
+
+
+--- PAGE 5 ---
+Informatique générale et bureautique – L1 Mines-Géologie / Agriculture
+UIY – Dr ALICO Jérôme
+Page 5
+Séance
+Type
+Contenu
+S8
+TP 2 h
+Excel : formules, références, fonctions statistiques – TP 6
+S9
+TP 2 h
+Excel : fonctions logiques et de recherche, validation, tri, filtres – TP 7
+S10
+TP 2 h
+Excel : tableau croisé dynamique, graphiques, liaison Word – TP 8
+(mini-projet noté)
+Versions de Microsoft Office
+Les menus décrits correspondent à Microsoft 365 et Office 2021. Avec Office 2016 ou 2019, quelques
+noms d'onglets diffèrent légèrement et certaines fonctions récentes (RECHERCHEX, SI.CONDITIONS)
+peuvent manquer : des solutions de remplacement sont indiquées.
+
+
+--- PAGE 6 ---
+Informatique générale et bureautique – L1 Mines-Géologie / Agriculture
+UIY – Dr ALICO Jérôme
+Page 6
+Chapitre 1 – Architecture et matériel de
+l'ordinateur
+Objectifs du chapitre
+• décrire l'architecture générale d'un ordinateur (modèle de von Neumann) ;
+• expliquer le rôle du processeur, de la carte graphique et des différentes mémoires ;
+• classer les périphériques, les supports de stockage et identifier les ports ;
+• décrire le démarrage d'un ordinateur et protéger le matériel contre les coupures ;
+• lire une fiche technique pour choisir un ordinateur et l'entretenir correctement.
+1.1 Qu'est-ce qu'un ordinateur ?
+Définition
+Un ordinateur est une machine électronique programmable capable de recevoir des données (entrée), de
+les mémoriser, de les traiter selon un programme (traitement) et de restituer des résultats (sortie).
+On distingue le matériel (hardware), c'est-à-dire les composants physiques, et le logiciel (software),
+c'est-à-dire les programmes (chapitre 2).
+Étape
+Description
+Exemple (géologie)
+1. Entrée
+Acquisition des données
+Import des coordonnées GPS et des teneurs mesurées au
+laboratoire
+2. Traitement
+Calculs, tris, comparaisons
+Calcul de la teneur moyenne par site ; tri des échantillons
+3. Sortie
+Restitution des résultats
+Tableau et graphique imprimés dans le rapport de
+campagne
+On rencontre plusieurs types d'ordinateurs : l'ordinateur de bureau (unité centrale + écran),
+l'ordinateur portable, la tablette, le smartphone, et les serveurs, ordinateurs puissants qui fournissent
+des services (stockage, messagerie, sites web) à d'autres machines en réseau. Les terminaux durcis («
+rugged ») sont conçus pour le terrain : résistance à la poussière, à l'eau et aux chocs.
+1.2 Architecture générale (modèle de von Neumann)
+Proposé en 1945, le modèle de von Neumann décrit un ordinateur dans lequel le programme et les
+données sont rangés dans la même mémoire. Presque tous les ordinateurs actuels reposent encore
+sur ce principe. Il comprend quatre grands blocs reliés par des bus :
+Bloc
+Rôle
+Unité centrale de traitement (processeur)
+Exécute les instructions des programmes et effectue les calculs.
+Mémoire centrale
+Conserve les programmes et les données en cours d'utilisation.
+Unités d'entrée / sortie (périphériques)
+Permettent les échanges avec l'utilisateur et l'extérieur.
+Bus
+Transportent les données, les adresses et les signaux de commande
+entre les blocs.
+
+
+--- PAGE 7 ---
+Informatique générale et bureautique – L1 Mines-Géologie / Agriculture
+UIY – Dr ALICO Jérôme
+Page 7
+  ENTRÉE  ──►  PROCESSEUR (UAL + unité de commande)  ──►  SORTIE
+                        ▲         │
+                        │   bus   ▼
+            MÉMOIRE CENTRALE (programmes + données)
+                        ▲         │
+                        │         ▼
+            MÉMOIRE DE MASSE (disque dur, SSD)
+ 
+  Entrée : clavier, souris, capteur      Sortie : écran, imprimante
+Le cycle d'exécution d'une instruction
+Le processeur répète sans cesse trois étapes, des milliards de fois par seconde :
+1. Lire (chercher) l'instruction suivante dans la mémoire ;
+2. Décoder l'instruction pour savoir quelle opération effectuer ;
+3. Exécuter l'opération (calcul, comparaison, transfert) et ranger le résultat.
+1.3 La carte mère
+La carte mère est le circuit imprimé principal de l'ordinateur. Tous les composants y sont fixés ou reliés
+:
+• le socket, support du processeur ;
+• les emplacements de mémoire vive (barrettes de RAM) ;
+• le chipset, ensemble de circuits qui gère les échanges entre les composants ;
+• les connecteurs d'extension (PCI Express) pour la carte graphique ou d'autres cartes ;
+• les connecteurs de stockage (SATA, M.2 pour les SSD) ;
+• la puce du BIOS/UEFI, la pile qui conserve l'heure, et les ports externes (USB, HDMI, réseau, audio).
+Astuce
+Sur un ordinateur portable, la plupart des composants sont soudés à la carte mère. Avant l'achat, vérifiez
+si la RAM et le SSD peuvent être remplacés : c'est ce qui permet de faire évoluer la machine plus tard.
+1.4 Le processeur (CPU)
+Définition
+Le processeur (CPU, Central Processing Unit) est le « cerveau » de l'ordinateur. Il lit les instructions en
+mémoire, les décode et les exécute.
+Il comprend principalement :
+• l'Unité Arithmétique et Logique (UAL), qui réalise les calculs (+, −, ×, ÷) et les comparaisons ;
+• l'Unité de Commande (UC), qui lit et décode les instructions et coordonne le fonctionnement ;
+• les registres, petites mémoires ultra-rapides internes au processeur ;
+• la mémoire cache, mémoire rapide qui conserve les données les plus utilisées.
+
+
+--- PAGE 8 ---
+Informatique générale et bureautique – L1 Mines-Géologie / Agriculture
+UIY – Dr ALICO Jérôme
+Page 8
+Caractéristique
+Signification
+Ordre de grandeur
+Fréquence d'horloge
+Nombre de cycles par seconde, en gigahertz (GHz)
+2 à 5 GHz
+Nombre de cœurs
+Unités de calcul indépendantes travaillant en parallèle
+4 à 16 cœurs
+Nombre de threads
+Tâches traitées simultanément (souvent 2 par cœur)
+8 à 32
+Mémoire cache
+Mémoire rapide intégrée au processeur
+8 à 36 Mo
+Génération / gamme
+Indique l'ancienneté et le niveau de performance
+Entrée, milieu, haut de
+gamme
+Attention
+La fréquence seule ne suffit pas à comparer deux processeurs : un processeur récent à 3 GHz est souvent
+plus rapide qu'un ancien à 3,5 GHz. Comparez la génération, le nombre de cœurs et les tests de
+performance publiés.
+La carte graphique (GPU)
+Le processeur graphique (GPU) calcule les images affichées à l'écran. Il est soit intégré au processeur
+(suffisant pour la bureautique), soit placé sur une carte graphique dédiée disposant de sa propre
+mémoire. Une carte dédiée est utile pour la modélisation 3D de gisements, les SIG lourds, le
+traitement d'images satellitaires ou de drones.
+1.5 Les mémoires
+Mémoire
+Caractéristiques
+Volatile ?
+Registres
+Dans le processeur ; extrêmement rapides, très petite capacité
+Oui
+Cache
+Entre processeur et RAM ; très rapide ; quelques Mo
+Oui
+RAM (mémoire vive)
+Contient les programmes ouverts et les données en cours ; 8 à 32
+Go
+Oui
+ROM / mémoire flash du
+BIOS
+Contient le programme de démarrage (BIOS/UEFI)
+Non
+Mémoire de masse
+Disque dur, SSD, clé USB : stockage durable des fichiers ; centaines
+de Go à plusieurs To
+Non
+Définition
+Une mémoire est volatile lorsqu'elle perd son contenu à la coupure de l'alimentation. C'est le cas de la
+RAM : un document non enregistré est perdu en cas de coupure de courant.
+Plus une mémoire est proche du processeur, plus elle est rapide, chère et de faible capacité : c'est la
+hiérarchie des mémoires.
+  Registres ► Cache ► RAM ► SSD ► Disque dur ► Stockage en ligne
+  ◄── plus rapide, plus cher, plus petit
+                       plus lent, moins cher, plus grand ──►
+
+
+--- PAGE 9 ---
+Informatique générale et bureautique – L1 Mines-Géologie / Agriculture
+UIY – Dr ALICO Jérôme
+Page 9
+Exemple : ouvrir un fichier
+Quand vous ouvrez un classeur Excel, il est copié du SSD vers la RAM. Vous travaillez sur la copie en RAM.
+Enregistrer (Ctrl + S) recopie la version modifiée sur le SSD. Si la RAM est trop petite, Windows utilise le
+disque comme mémoire de secours (« mémoire virtuelle ») et l'ordinateur ralentit fortement.
+Unités
+Rappel des unités utilisées dans les fiches techniques : 1 Go (gigaoctet) = 1 000 Mo ; 1 To (téraoctet) = 1
+000 Go.
+1.6 Les supports de stockage
+Support
+Principe
+Avantages
+Inconvénients
+Disque dur (HDD)
+Plateaux magnétiques
+tournants
+Grande capacité, faible coût
+par Go
+Plus lent, fragile aux chocs
+SSD (SATA ou NVMe
+M.2)
+Mémoire flash, sans pièce
+mobile
+Très rapide, résistant,
+silencieux
+Plus cher par Go
+Clé USB / carte SD
+Mémoire flash amovible
+Petite, transportable
+Facile à perdre ; vecteur de
+virus
+Disque dur externe
+HDD ou SSD dans un
+boîtier USB
+Sauvegarde de gros volumes
+À protéger des chocs
+Stockage en ligne
+(cloud)
+Serveurs distants via
+Internet
+Accessible partout ; copie
+hors site
+Nécessite Internet ;
+confidentialité
+Application au domaine
+Une campagne de terrain produit vite des centaines de photos et de fichiers de mesures. Bonne pratique :
+copier chaque soir les données de l'appareil photo et du GPS sur l'ordinateur et sur un disque externe ou
+une clé, puis sur un stockage en ligne dès qu'une connexion est disponible.
+1.7 Les périphériques et la connectique
+Définition
+Un périphérique est un appareil connecté à l'unité centrale qui lui permet de communiquer avec
+l'extérieur.
+Catégorie
+Rôle
+Exemples
+Entrée
+Envoient des données vers
+l'ordinateur
+Clavier, souris, pavé tactile, scanner, microphone, webcam,
+lecteur de code-barres, récepteur GPS, capteurs
+Sortie
+Restituent les résultats
+Écran, imprimante, haut-parleurs, vidéoprojecteur, traceur
+Entrée / sortie
+Échangent dans les deux sens
+Écran tactile, imprimante multifonction, modem, carte
+réseau
+Stockage
+Conservent les données
+Disque dur externe, clé USB, carte SD
+
+
+--- PAGE 10 ---
+Informatique générale et bureautique – L1 Mines-Géologie / Agriculture
+UIY – Dr ALICO Jérôme
+Page 10
+Application au domaine
+Sur le terrain, un GPS de poche, une station météo automatique, un spectromètre portable à fluorescence
+X, un drone ou un capteur d'humidité du sol sont des périphériques d'entrée : ils produisent des données
+que l'on transfère ensuite dans Excel pour les analyser (chapitre 4).
+Ports et connecteurs usuels
+Port
+Usage
+Remarque
+USB-A
+Clé USB, souris, clavier, disque externe
+Le plus répandu ; USB 3 (souvent bleu) plus
+rapide que USB 2
+USB-C
+Charge, données, écran, disque rapide
+Réversible ; certains ports acceptent la charge et
+la vidéo
+HDMI
+Écran, téléviseur, vidéoprojecteur
+Transporte image et son
+VGA
+Anciens écrans et vidéoprojecteurs
+Analogique ; prévoir un adaptateur si absent
+RJ45 (Ethernet)
+Réseau filaire
+Connexion stable, utile pour les gros
+téléchargements
+Jack 3,5 mm
+Casque, microphone
+Lecteur de carte SD
+Cartes d'appareils photo, de drones, de
+GPS
+Très pratique sur le terrain
+1.8 Alimentation électrique et démarrage
+L'alimentation transforme le courant du secteur (230 V alternatif) en basse tension continue pour les
+composants. Un ordinateur portable dispose en plus d'une batterie, dont l'autonomie s'exprime en
+heures.
+Équipement
+Rôle
+Multiprise parafoudre
+Protège contre les surtensions (orages, retours de courant)
+Régulateur de tension
+Stabilise une tension trop basse ou trop haute
+Onduleur (UPS)
+Batterie qui prend le relais lors d'une coupure : laisse le temps d'enregistrer et
+d'éteindre proprement
+Attention
+Les coupures et les variations de tension endommagent les alimentations et peuvent corrompre un fichier
+en cours d'écriture. Pour un ordinateur de bureau, un onduleur est un investissement indispensable.
+Les étapes du démarrage
+1. Mise sous tension : l'alimentation fournit le courant aux composants.
+2. Le BIOS/UEFI (programme stocké sur la carte mère) s'exécute et teste le matériel (le POST :
+Power-On Self-Test).
+3. Le BIOS/UEFI cherche un support de démarrage (SSD, clé USB) selon l'ordre défini.
+4. Le système d'exploitation (Windows) est chargé du SSD vers la RAM.
+5. L'écran de connexion s'affiche ; après l'identification, le bureau apparaît.
+
+
+--- PAGE 11 ---
+Informatique générale et bureautique – L1 Mines-Géologie / Agriculture
+UIY – Dr ALICO Jérôme
+Page 11
+Astuce
+Pour éteindre, utilisez toujours Démarrer → Marche/Arrêt → Arrêter. Un arrêt brutal (bouton maintenu
+enfoncé) ne doit servir qu'en dernier recours, quand la machine est complètement bloquée.
+1.9 Choisir et entretenir son ordinateur
+Pour choisir un ordinateur adapté aux études, on lit sa fiche technique :
+Critère
+Conseil pour un étudiant (Mines, Géologie, Agriculture)
+Processeur
+Processeur récent de milieu de gamme, 4 cœurs ou plus
+Mémoire vive (RAM)
+8 Go minimum ; 16 Go pour les SIG, la modélisation ou le traitement d'images
+Stockage
+SSD de 256 Go minimum (512 Go conseillé) ; complété par un disque externe pour les
+sauvegardes
+Écran
+14 à 15,6 pouces, résolution Full HD (1920 × 1080), écran mat si usage en extérieur
+Carte graphique
+Intégrée suffisante pour la bureautique ; dédiée pour la 3D et la télédétection
+Autonomie, poids, robustesse
+Importants pour un usage sur le terrain
+Connectique
+USB-A et USB-C, HDMI, lecteur de carte SD, Wi-Fi
+Exemple : lire une fiche technique
+« Portable 15,6" Full HD – processeur 6 cœurs jusqu'à 4,4 GHz – 16 Go RAM DDR4 – SSD NVMe 512 Go –
+Wi-Fi 6 – USB-C, HDMI – Windows 11 »
+• écran de 15,6 pouces (diagonale ≈ 39,6 cm) en 1920 × 1080 pixels ;
+• processeur à 6 cœurs, fréquence maximale 4,4 GHz ;
+• 16 Go de mémoire vive (confortable pour la bureautique et les SIG) ;
+• stockage rapide de 512 Go (SSD au format NVMe) ;
+• système d'exploitation Windows 11 déjà installé.
+Entretenir le matériel
+• Chaleur : ne pas obstruer les aérations (pas de portable posé sur un lit ou un coussin) ; éviter le
+soleil direct.
+• Poussière : nettoyer régulièrement les aérations (bombe d'air sec) ; la poussière est abondante
+pendant l'harmattan et sur les chantiers.
+• Humidité et eau : transporter le portable dans une housse étanche ; ne pas le laisser dans un
+véhicule.
+• Batterie : éviter de la laisser constamment à 0 % ou à 100 % sous forte chaleur ; utiliser le chargeur
+d'origine.
+• Logiciel : faire les mises à jour, garder de l'espace libre sur le disque (au moins 15 %), désinstaller
+les programmes inutiles.
+Exercices du chapitre 1
+1. Citez les quatre blocs du modèle de von Neumann et donnez le rôle de chacun.
+2. Quelle différence y a-t-il entre la RAM et le SSD ? Pourquoi perd-on un document non enregistré
+lors d'une coupure de courant ?
+
+
+--- PAGE 12 ---
+Informatique générale et bureautique – L1 Mines-Géologie / Agriculture
+UIY – Dr ALICO Jérôme
+Page 12
+3. Classez en entrée, sortie, entrée/sortie ou stockage : imprimante, scanner, écran tactile, GPS,
+vidéoprojecteur, clé USB, drone, carte SD.
+4. Expliquez chaque caractéristique de l'annonce : « Portable 14", processeur 8 cœurs 4,6 GHz, 8 Go
+RAM, SSD 1 To, carte graphique intégrée ».
+5. Un bureau d'études agricoles subit des coupures fréquentes. Quels équipements
+recommandez-vous et pourquoi ?
+6. Un géologue doit stocker 600 Go de photos de terrain et les consulter depuis plusieurs lieux.
+Quelle solution proposez-vous ?
+7. Décrivez dans l'ordre les étapes du démarrage d'un ordinateur.
+QCM d'auto-évaluation – Chapitre 1
+1. Le composant qui exécute les instructions est : (a) la RAM ; (b) le processeur ; (c) le SSD ; (d) la
+carte mère.
+2. Une mémoire volatile : (a) conserve les données sans courant ; (b) perd les données sans courant ;
+(c) est toujours amovible ; (d) est en lecture seule.
+3. Le programme qui teste le matériel au démarrage est : (a) Windows ; (b) le pilote ; (c) le BIOS/UEFI
+; (d) l'antivirus.
+4. Pour brancher un vidéoprojecteur récent, on utilise en général : (a) RJ45 ; (b) HDMI ; (c) jack 3,5
+mm ; (d) SATA.
+5. L'équipement qui permet d'enregistrer son travail pendant une coupure est : (a) la multiprise ; (b)
+le régulateur ; (c) l'onduleur ; (d) le chipset.
+L'essentiel du chapitre
+• Le processeur (UAL + unité de commande) lit, décode et exécute les instructions.
+• La RAM est rapide mais volatile ; la mémoire de masse (SSD, HDD) est durable.
+• Les périphériques sont d'entrée, de sortie, d'entrée/sortie ou de stockage ; ils se branchent sur des
+ports (USB, HDMI…).
+• Un onduleur protège le travail et le matériel contre les coupures.
+• On choisit un ordinateur d'après sa fiche technique et on l'entretient (chaleur, poussière, humidité).
+
+
+--- PAGE 13 ---
+Informatique générale et bureautique – L1 Mines-Géologie / Agriculture
+UIY – Dr ALICO Jérôme
+Page 13
+Chapitre 2 – Logiciels, Windows et gestion des
+fichiers
+Objectifs du chapitre
+• distinguer les catégories de logiciels et de licences ;
+• expliquer le rôle d'un système d'exploitation et utiliser l'environnement Windows ;
+• installer, mettre à jour et désinstaller un logiciel ;
+• organiser, rechercher et sauvegarder ses fichiers ;
+• choisir le bon format de fichier pour échanger des documents.
+2.1 Notion de logiciel
+Définition
+Un logiciel (ou application) est un ensemble de programmes qui permet à l'ordinateur de réaliser une
+tâche.
+Catégorie
+Rôle
+Exemples
+Logiciels système
+Font fonctionner l'ordinateur et servent de
+base aux autres logiciels
+Windows, Linux, macOS, Android, pilotes
+Logiciels d'application
+Répondent aux besoins de l'utilisateur
+Word, Excel, navigateur web, QGIS, logiciel
+de comptabilité
+Logiciels utilitaires
+Entretiennent et protègent le système
+Antivirus, compresseur (7-Zip), nettoyeur
+de disque
+Définition
+Un pilote (driver) est un petit logiciel qui permet au système d'exploitation de commander un
+périphérique précis (imprimante, carte graphique, GPS). Sans le bon pilote, le périphérique n'est pas
+reconnu ou fonctionne mal.
+Licences de logiciels
+• Logiciel propriétaire : le code source est fermé ; l'utilisation est soumise à une licence, souvent
+payante (Microsoft Office, Windows).
+• Logiciel libre : il peut être utilisé, étudié, modifié et redistribué librement (LibreOffice, Linux, QGIS,
+Firefox).
+• Gratuiciel (freeware) : gratuit mais non libre ; le code n'est pas accessible.
+• Abonnement : droit d'utilisation tant que l'abonnement est payé (Microsoft 365).
+Besoin
+Microsoft (propriétaire)
+Équivalent libre et gratuit
+Traitement de texte
+Word (.docx)
+LibreOffice Writer (.odt, ouvre et enregistre le
+.docx)
+Tableur
+Excel (.xlsx)
+LibreOffice Calc (.ods, ouvre et enregistre le .xlsx)
+Présentation
+PowerPoint (.pptx)
+LibreOffice Impress (.odp)
+
+
+--- PAGE 14 ---
+Informatique générale et bureautique – L1 Mines-Géologie / Agriculture
+UIY – Dr ALICO Jérôme
+Page 14
+Besoin
+Microsoft (propriétaire)
+Équivalent libre et gratuit
+Cartographie (SIG)
+ArcGIS (Esri, propriétaire)
+QGIS
+Attention
+Installer une version « piratée » d'un logiciel est illégal et dangereux : ces copies contiennent souvent des
+logiciels malveillants. Préférez les alternatives libres ou les licences fournies par l'université.
+2.2 Le système d'exploitation
+Définition
+Le système d'exploitation (SE, en anglais OS) est le logiciel principal qui gère le matériel de l'ordinateur et
+sert d'intermédiaire entre l'utilisateur, les applications et les composants.
+Fonction
+Ce que fait le système
+Gestion du processeur
+Répartit le temps de calcul entre les programmes ouverts (multitâche)
+Gestion de la mémoire
+Attribue la RAM à chaque programme et la libère à sa fermeture
+Gestion des fichiers
+Organise l'enregistrement des fichiers sur les supports de stockage
+Gestion des périphériques
+Communique avec le matériel grâce aux pilotes
+Interface utilisateur
+Fournit le bureau, les fenêtres, les menus
+Sécurité
+Comptes utilisateurs, mots de passe, droits d'accès
+Principaux systèmes : Windows (Microsoft, le plus répandu sur les PC), macOS (Apple), Linux (libre ;
+Ubuntu…), et, sur mobile, Android et iOS.
+L'environnement Windows
+Élément
+Description
+Bureau
+Écran principal affiché après la connexion ; contient des icônes et des raccourcis.
+Barre des tâches
+Bande en bas de l'écran : bouton Démarrer, recherche, applications ouvertes et
+épinglées, horloge, notifications.
+Menu Démarrer
+Accès aux applications, aux Paramètres et à l'arrêt de l'ordinateur.
+Fenêtre
+Cadre dans lequel s'exécute une application ; boutons Réduire, Agrandir, Fermer.
+Explorateur de fichiers
+Application qui permet de parcourir et d'organiser les fichiers et dossiers (Windows + E).
+Paramètres
+Réglages du système : affichage, réseau, comptes, mises à jour, applications (Windows +
+I).
+Corbeille
+Contient les fichiers supprimés, que l'on peut encore restaurer.
+Travailler avec plusieurs fenêtres
+Action
+Raccourci
+Passer d'une fenêtre à l'autre
+Alt + Tab
+Ancrer une fenêtre sur la moitié gauche / droite de l'écran
+Windows + ← / Windows + →
+Agrandir / réduire une fenêtre
+Windows + ↑ / Windows + ↓
+
+
+--- PAGE 15 ---
+Informatique générale et bureautique – L1 Mines-Géologie / Agriculture
+UIY – Dr ALICO Jérôme
+Page 15
+Action
+Raccourci
+Afficher le bureau
+Windows + D
+Verrouiller la session (en quittant son poste)
+Windows + L
+Capture d'une partie de l'écran
+Windows + Maj + S
+Ouvrir le Gestionnaire des tâches (programme bloqué)
+Ctrl + Maj + Échap
+Astuce
+Pour comparer un tableau Excel et le rapport Word, ancrez Excel à gauche (Windows + ←) et Word à
+droite (Windows + →).
+Installer, mettre à jour et désinstaller un logiciel
+• Installer : depuis le Microsoft Store ou le site officiel de l'éditeur uniquement ; lire chaque écran de
+l'assistant et décocher les logiciels supplémentaires proposés.
+• Mettre à jour : Paramètres → Windows Update. Les mises à jour corrigent des failles de sécurité et
+des erreurs.
+• Désinstaller : Paramètres → Applications → Applications installées → menu « … » → Désinstaller.
+Ne jamais se contenter de supprimer le dossier du programme.
+2.3 Fichiers et dossiers
+Définition
+Un fichier est un ensemble de données enregistrées sous un nom sur un support de stockage. Un dossier
+(ou répertoire) est un conteneur qui regroupe des fichiers et d'autres dossiers.
+Le nom d'un fichier se compose d'un nom et d'une extension séparés par un point. L'extension indique
+le type de fichier et le logiciel qui l'ouvre.
+Extension
+Type de fichier
+Logiciel
+.docx / .odt
+Document de traitement de texte
+Word / LibreOffice Writer
+.xlsx / .ods
+Classeur de tableur
+Excel / LibreOffice Calc
+.dotx
+Modèle de document Word
+Word
+.pdf
+Document portable, mise en page figée
+Lecteur PDF, navigateur
+.csv
+Données tabulaires en texte (séparateur « ; » ou « , »)
+Excel, éditeur de texte
+.txt
+Texte brut sans mise en forme
+Bloc-notes
+.jpg / .png
+Image (photo / capture d'écran)
+Visionneuse de photos
+.zip
+Archive compressée
+Explorateur Windows, 7-Zip
+.exe / .msi
+Programme ou installateur
+Windows (à manipuler avec
+prudence)
+Choisir le bon format
+Situation
+Format conseillé
+Document à modifier encore (brouillon, travail à plusieurs)
+.docx / .xlsx
+
+
+--- PAGE 16 ---
+Informatique générale et bureautique – L1 Mines-Géologie / Agriculture
+UIY – Dr ALICO Jérôme
+Page 16
+Situation
+Format conseillé
+Document final à envoyer, imprimer ou déposer
+.pdf
+Données à importer dans un autre logiciel (SIG, statistique)
+.csv
+Photo de terrain
+.jpg
+Capture d'écran, schéma avec du texte
+.png
+Plusieurs fichiers à envoyer en une fois
+.zip
+L'arborescence et le chemin d'accès
+Les dossiers s'emboîtent les uns dans les autres et forment une arborescence. Le chemin d'accès
+indique l'emplacement exact d'un fichier :
+C:\Users\Kouassi\Documents\L1_Informatique\TP_Word\TP3_Compte_rendu_KOUASSI.doc
+x
+Ici, C: est le disque, et chaque « \ » sépare un dossier de son sous-dossier. Un clic dans la barre
+d'adresse de l'Explorateur affiche le chemin complet du dossier courant. Clic droit sur un fichier →
+Propriétés : taille, type, dates de création et de modification.
+Bonnes pratiques
+Règles de bon nommage des fichiers :
+• un nom clair et explicite : TP3_Compte_rendu_KOUASSI.docx plutôt que doc1.docx ;
+• éviter les espaces, les accents et les caractères interdits (/ \ : * ? " < > |) ; utiliser le tiret bas « _ » ;
+• dater les versions au format AAAA-MM-JJ, qui se trie correctement : 2026-11-15_releves_pluie.xlsx ;
+• ne pas modifier l'extension d'un fichier.
+Opérations courantes et raccourcis clavier
+Action
+Raccourci
+Remarque
+Copier
+Ctrl + C
+L'original reste en place
+Couper
+Ctrl + X
+Pour déplacer un élément
+Coller
+Ctrl + V
+Annuler / Rétablir
+Ctrl + Z / Ctrl + Y
+Fonctionne dans presque tous les
+logiciels
+Tout sélectionner
+Ctrl + A
+Renommer
+F2
+Après avoir sélectionné le fichier
+Nouveau dossier
+Ctrl + Maj + N
+Dans l'Explorateur
+Rechercher
+Ctrl + E ou F3
+Dans le dossier courant et ses
+sous-dossiers
+Supprimer
+Suppr
+Envoie à la Corbeille
+Supprimer définitivement
+Maj + Suppr
+Sans passer par la Corbeille : prudence
+!
+Ouvrir l'Explorateur
+Windows + E
+
+
+--- PAGE 17 ---
+Informatique générale et bureautique – L1 Mines-Géologie / Agriculture
+UIY – Dr ALICO Jérôme
+Page 17
+Astuce
+Recherche efficace dans l'Explorateur : tapez *.xlsx pour trouver tous les classeurs, ou pluie pour tous les
+fichiers dont le nom contient ce mot. L'onglet Rechercher permet de filtrer par date de modification ou
+par taille.
+Définition
+La compression réduit la taille d'un ou plusieurs fichiers en les regroupant dans une archive (.zip). Dans
+Windows : clic droit sur la sélection → Compresser vers un fichier ZIP. Pour extraire : clic droit → Extraire
+tout.
+2.4 Sauvegarde, synchronisation et impression en PDF
+• Sauvegarde : copie de sécurité des fichiers sur un autre support. Règle 3-2-1 : 3 copies, sur 2
+supports différents, dont 1 hors du lieu habituel.
+• Synchronisation : un dossier en ligne (OneDrive, Google Drive) est maintenu identique sur
+l'ordinateur et sur Internet. Attention : supprimer un fichier synchronisé le supprime aussi en ligne
+; ce n'est donc pas, à lui seul, une sauvegarde.
+• Impression en PDF : depuis n'importe quel logiciel, Imprimer → imprimante Microsoft Print to PDF
+produit un fichier PDF.
+TP 1 – Organiser son espace de travail (1 h)
+Objectif
+Créer une arborescence de travail pour le semestre, manipuler fichiers et dossiers, rechercher et produire
+une archive.
+1. Ouvrez l'Explorateur de fichiers (Windows + E) et placez-vous dans Documents.
+2. Créez l'arborescence suivante (remplacez NOM par votre nom) :
+L1_Informatique_NOM
+├── 01_Cours
+├── 02_TP_Word
+│   └── Images
+├── 03_TP_Excel
+│   └── Donnees
+└── 04_Rendus
+3. Dans 02_TP_Word, créez un document Word vide nommé TP1_Test_NOM.docx (clic droit →
+Nouveau → Document Microsoft Word).
+4. Dans 03_TP_Excel, créez un classeur Excel vide nommé TP1_Test_NOM.xlsx.
+5. Affichez les extensions des fichiers (onglet Affichage → Afficher → Extensions de noms de fichiers).
+6. Copiez le fichier Word dans 01_Cours, puis renommez la copie Notes_chapitre1_NOM.docx.
+7. Déplacez le classeur Excel dans le sous-dossier Donnees.
+8. Supprimez le fichier TP1_Test_NOM.docx, puis restaurez-le depuis la Corbeille.
+9. Faites une capture d'écran de votre arborescence (Windows + Maj + S), collez-la dans
+Notes_chapitre1_NOM.docx et enregistrez.
+
+
+--- PAGE 18 ---
+Informatique générale et bureautique – L1 Mines-Géologie / Agriculture
+UIY – Dr ALICO Jérôme
+Page 18
+10. Depuis le dossier L1_Informatique_NOM, recherchez tous les fichiers *.docx. Combien en
+trouvez-vous ?
+11. Affichez les propriétés du classeur Excel : notez sa taille et son chemin d'accès complet.
+12. Compressez le dossier 01_Cours en une archive ZIP placée dans 04_Rendus. Extrayez-la ensuite
+sur le Bureau pour vérifier son contenu, puis supprimez le dossier extrait.
+13. Ancrez l'Explorateur à gauche et Word à droite de l'écran (Windows + ← et Windows + →).
+Exercices du chapitre 2
+1. Classez en logiciel système, d'application ou utilitaire : Windows 11, Excel, 7-Zip, pilote
+d'imprimante, QGIS, antivirus.
+2. Citez quatre fonctions d'un système d'exploitation.
+3. Donnez l'extension et le logiciel adaptés : un rapport final à déposer ; un tableau de teneurs à
+importer dans un SIG ; un brouillon de mémoire.
+4. Corrigez ces noms de fichiers : « rapport final (2).docx », « Données terrain/Nord.xlsx », « tp.docx
+».
+5. Expliquez pourquoi un dossier synchronisé avec OneDrive ne suffit pas comme sauvegarde.
+QCM d'auto-évaluation – Chapitre 2
+1. Le logiciel qui permet à Windows de piloter une imprimante est : (a) un pilote ; (b) un tableur ; (c)
+un compresseur ; (d) le BIOS.
+2. L'extension d'un classeur Excel récent est : (a) .docx ; (b) .xlsx ; (c) .pdf ; (d) .csv.
+3. Pour supprimer un fichier sans passer par la Corbeille : (a) Suppr ; (b) Ctrl + Z ; (c) Maj + Suppr ; (d)
+F2.
+4. Le format le plus adapté pour envoyer un rapport final est : (a) .docx ; (b) .txt ; (c) .pdf ; (d) .zip.
+5. LibreOffice est : (a) un logiciel libre ; (b) un système d'exploitation ; (c) un pilote ; (d) un antivirus.
+L'essentiel du chapitre
+• Le système d'exploitation gère le processeur, la mémoire, les fichiers, les périphériques et l'interface.
+• On installe les logiciels depuis des sources officielles et on les désinstalle depuis les Paramètres.
+• Un fichier = nom + extension ; l'extension indique son type. On envoie un document final en PDF.
+• Une arborescence claire, des noms explicites et des sauvegardes régulières (3-2-1) évitent les pertes de
+travail.
+
+
+--- PAGE 19 ---
+Informatique générale et bureautique – L1 Mines-Géologie / Agriculture
+UIY – Dr ALICO Jérôme
+Page 19
+Chapitre 3 – Le traitement de texte : Microsoft
+Word
+Objectifs du chapitre
+• se repérer dans l'interface de Word et choisir le bon mode d'affichage ;
+• saisir un texte en respectant les règles typographiques ;
+• mettre en forme caractères, paragraphes, listes et tabulations ;
+• mettre en page un document avec des sections, et insérer tableaux et images ;
+• produire un document long structuré : styles, table des matières, légendes, renvois, notes,
+bibliographie ;
+• réaliser un publipostage et utiliser un modèle ;
+• réviser un document à plusieurs et l'exporter au format PDF.
+3.1 Présentation et interface
+Un traitement de texte est un logiciel qui permet de saisir, modifier, mettre en forme, enregistrer et
+imprimer des documents. Microsoft Word fait partie de la suite Microsoft Office (ou Microsoft 365).
+LibreOffice Writer fonctionne de façon très proche.
+Élément
+Rôle
+Barre de titre
+Affiche le nom du document
+Barre d'outils Accès rapide
+Enregistrer, Annuler, Rétablir en un clic
+Ruban
+Ensemble des onglets et commandes, regroupées en groupes
+Onglet Fichier
+Nouveau, Ouvrir, Enregistrer sous, Imprimer, Exporter, Options
+Règle
+Permet de régler les retraits et les tabulations (Affichage → Règle)
+Zone de saisie
+La page sur laquelle on écrit ; le curseur clignotant indique le point d'insertion
+Barre d'état
+Numéro de page, nombre de mots, langue, zoom, modes d'affichage
+Onglet du ruban
+Principales commandes
+Accueil
+Presse-papiers, police, paragraphe, styles, rechercher / remplacer
+Insertion
+Page de garde, saut de page, tableau, image, formes, SmartArt, graphique, lien,
+en-tête, pied de page, numéro de page, équation, symbole
+Conception (Création)
+Thèmes, couleurs, polices du document, filigrane, bordure de page
+Mise en page (Disposition)
+Marges, orientation, taille, colonnes, sauts, retraits et espacements
+Références
+Table des matières, notes de bas de page, citations et bibliographie, légendes,
+renvois
+Publipostage
+Lettres, étiquettes et enveloppes personnalisées à partir d'une liste
+Révision
+Orthographe et grammaire, nombre de mots, commentaires, suivi des modifications,
+comparer
+Affichage
+Modes d'affichage, règle, volet de navigation, zoom, fractionner
+
+
+--- PAGE 20 ---
+Informatique générale et bureautique – L1 Mines-Géologie / Agriculture
+UIY – Dr ALICO Jérôme
+Page 20
+Modes d'affichage et outils de navigation
+• Page : mode par défaut, montre la page telle qu'elle sera imprimée.
+• Mode Lecture : lecture confortable à l'écran, sans le ruban.
+• Web et Plan : le mode Plan affiche uniquement la structure des titres et permet de déplacer des
+parties entières.
+• Volet de navigation (Affichage → Volet de navigation, ou Ctrl + F) : liste des titres pour se déplacer
+d'un clic dans un long document.
+• Afficher les marques de mise en forme (Accueil → ¶, ou Ctrl + Maj + 8) : rend visibles les espaces,
+tabulations, sauts de paragraphe et de section. Indispensable pour comprendre une mise en page
+qui « ne marche pas ».
+Créer, enregistrer, ouvrir
+• Nouveau document : Fichier → Nouveau → Document vierge (Ctrl + N).
+• Enregistrer : Ctrl + S. La première fois, choisir le dossier et le nom (voir chapitre 2).
+• Enregistrer sous (F12) : créer une copie sous un autre nom ou un autre format (.pdf, .odt, .dotx).
+• Ouvrir : Ctrl + O. Fermer le document : Ctrl + W.
+Astuce
+Fichier → Options → Enregistrement : réglez l'enregistrement des informations de récupération
+automatique toutes les 5 minutes. En cas de coupure, Word propose de récupérer le document à la
+réouverture.
+3.2 Saisie et règles typographiques
+Word gère seul le retour à la ligne : on appuie sur Entrée uniquement pour changer de paragraphe.
+Pour un simple retour à la ligne sans nouveau paragraphe : Maj + Entrée. Pour changer de page : Ctrl +
+Entrée (saut de page).
+Attention
+Ne jamais utiliser une série d'espaces ou de « Entrée » pour aligner un texte ou passer à la page suivante :
+la mise en page se décale dès que l'on modifie le texte. On utilise l'alignement, les retraits, les tabulations
+et les sauts de page.
+Règles typographiques françaises essentielles :
+Signe
+Règle
+Exemple
+. ,
+Pas d'espace avant, une espace après
+Le sol, la roche.
+; : ! ?
+Une espace (insécable) avant, une espace après
+Attention : roche friable !
+« »
+Espace insécable à l'intérieur
+« latérite »
+( )
+Espace à l'extérieur, pas à l'intérieur
+le quartz (SiO2) est
+Majuscules
+Les majuscules s'accentuent
+ÉROSION, À propos
+Nombres
+Espace insécable entre milliers ; virgule décimale ;
+espace avant l'unité
+12 500 t ; 2,4 g/t ; 25 °C
+
+
+--- PAGE 21 ---
+Informatique générale et bureautique – L1 Mines-Géologie / Agriculture
+UIY – Dr ALICO Jérôme
+Page 21
+Astuce
+Espace insécable : Ctrl + Maj + Espace. Elle empêche qu'un nombre et son unité (12 500 t) ou un signe de
+ponctuation se retrouvent sur deux lignes différentes.
+Sélectionner du texte
+Pour sélectionner…
+Action
+un mot
+Double-clic sur le mot
+un paragraphe
+Triple-clic dans le paragraphe
+une ligne
+Clic dans la marge de gauche, face à la ligne
+tout le document
+Ctrl + A
+une zone précise
+Clic au début, puis Maj + clic à la fin
+des éléments non contigus
+Maintenir Ctrl pendant la sélection
+un bloc vertical (colonne de texte)
+Maintenir Alt en glissant la souris
+Corriger le texte
+• Les mots soulignés en rouge signalent une faute d'orthographe probable ; en bleu (ou double trait),
+une faute de grammaire. Clic droit pour voir les suggestions.
+• Révision → Grammaire et orthographe (F7) vérifie tout le document.
+• Vérifier que la langue du texte est bien « Français » (barre d'état ou Révision → Langue).
+• Correction automatique (Fichier → Options → Vérification) : Word remplace automatiquement
+certaines saisies ; on peut y ajouter ses propres abréviations.
+Rechercher et remplacer
+Rechercher (Ctrl + F) ouvre le volet de navigation ; Remplacer (Ctrl + H) permet de corriger un terme
+dans tout le document. Le bouton Plus >> donne accès aux options avancées : respecter la casse, mots
+entiers, recherche d'une mise en forme, et caractères spéciaux.
+Code
+Caractère spécial
+Exemple d'usage
+^p
+Marque de paragraphe
+Remplacer ^p^p par ^p pour supprimer les lignes vides
+^t
+Tabulation
+Repérer des tabulations parasites
+^s
+Espace insécable
+Remplacer « :» par « ^s:»
+^m
+Saut de page manuel
+Supprimer tous les sauts de page
+3.3 Mise en forme des caractères
+Onglet Accueil, groupe Police (ou Ctrl + D pour la boîte de dialogue complète) :
+Mise en forme
+Raccourci
+Usage conseillé
+Police et taille
+—
+Police lisible (Calibri, Arial, Times New Roman), 11
+ou 12 pt pour le corps du texte
+Gras
+Ctrl + G
+Mots très importants (avec modération)
+
+
+--- PAGE 22 ---
+Informatique générale et bureautique – L1 Mines-Géologie / Agriculture
+UIY – Dr ALICO Jérôme
+Page 22
+Mise en forme
+Raccourci
+Usage conseillé
+Italique
+Ctrl + I
+Termes étrangers, noms scientifiques : Theobroma
+cacao
+Souligné
+Ctrl + U
+À éviter dans un document imprimé (évoque un
+lien)
+Indice / Exposant
+Ctrl + = / Ctrl + Maj + +
+CO2, m3, 106
+Majuscules / minuscules
+Maj + F3
+Bascule entre minuscules, MAJUSCULES et
+Majuscule en début
+Petites majuscules
+Ctrl + Maj + K
+Noms d'auteurs dans une bibliographie
+Reproduire la mise en forme
+Ctrl + Maj + C / V
+Copie la mise en forme d'un texte vers un autre
+(icône pinceau)
+Effacer la mise en forme
+Ctrl + Espace
+Revient à la police du style
+Application au domaine
+En géologie et en chimie, l'indice est indispensable pour écrire correctement les formules des minéraux :
+SiO2 (quartz), Fe2O3 (hématite), Al2O3, CaCO3 (calcite), FeS2 (pyrite). En agriculture, les engrais NPK
+s'expriment en N-P2O5-K2O et les noms d'espèces s'écrivent en italique : Zea mays, Oryza sativa, Manihot
+esculenta.
+3.4 Mise en forme des paragraphes
+Onglet Accueil, groupe Paragraphe. Un paragraphe s'étend jusqu'au prochain appui sur Entrée ; sa
+mise en forme s'applique au paragraphe entier.
+• Alignement : à gauche (Ctrl + Maj + G), centré (Ctrl + E), à droite (Ctrl + Maj + D), justifié (Ctrl + J),
+usuel dans les rapports.
+• Interligne : espace entre les lignes (1,15 ou 1,5 dans un rapport).
+• Espacement avant / après : espace entre les paragraphes (par exemple 6 pt après), à préférer aux
+lignes vides.
+• Retraits : décalage du paragraphe par rapport aux marges (retrait de première ligne, retrait
+gauche, retrait négatif).
+• Enchaînements (Paragraphe → onglet Enchaînements) : « Paragraphes solidaires » garde un titre
+avec le paragraphe suivant ; « Éviter veuves et orphelines » évite une ligne isolée en haut ou en bas
+de page.
+• Bordures et trame : encadrer ou colorer le fond d'un paragraphe.
+Listes à puces et numérotées
+• Liste à puces : éléments sans ordre particulier (matériel de terrain).
+• Liste numérotée : étapes dans un ordre précis (protocole d'échantillonnage).
+• Liste à plusieurs niveaux : plan détaillé (1., 1.1, 1.1.1). Tab pour descendre d'un niveau, Maj + Tab
+pour remonter.
+Astuce
+Sur une liste, appuyer deux fois sur Entrée met fin à la liste. Clic droit sur un numéro → Recommencer à 1
+ou Continuer la numérotation.
+
+
+--- PAGE 23 ---
+Informatique générale et bureautique – L1 Mines-Géologie / Agriculture
+UIY – Dr ALICO Jérôme
+Page 23
+Les tabulations
+Une tabulation est une position d'arrêt du curseur sur la ligne (touche Tab). On la règle en cliquant sur
+la règle ou par Paragraphe → Tabulations. Il existe des tabulations gauche, centrée, droite et décimale
+(alignement sur la virgule).
+Exemple : tabulation droite avec points de suite
+Pour aligner des intitulés et des valeurs avec des points de suite, comme dans un sommaire manuscrit :
+Paragraphe → Tabulations → position 15 cm, alignement Droite, points de suite 2 ...... → Définir.
+Saisir alors : « Profondeur du sondage » + Tab + « 42 m » donne : Profondeur du sondage ........................
+42 m
+3.5 Mise en page
+Onglet Mise en page (ou Disposition) :
+• Marges : 2,5 cm de chaque côté est une valeur courante pour un rapport (prévoir une marge de
+reliure si le document est relié).
+• Orientation : Portrait (vertical) ou Paysage (horizontal), utile pour un grand tableau.
+• Taille : A4 (21 × 29,7 cm), le format standard.
+• Colonnes : texte sur 2 ou 3 colonnes (dépliant, fiche technique, poster).
+• Sauts : saut de page, saut de colonne et saut de section.
+• Filigrane (Conception → Filigrane) : texte en fond de page, par exemple « BROUILLON » ou «
+CONFIDENTIEL ».
+Définition
+Une section est une partie du document qui peut avoir sa propre mise en page : orientation, marges,
+colonnes, en-têtes et numérotation. Pour mettre une seule page en paysage au milieu d'un rapport, on
+insère un saut de section (page suivante) avant et après cette page.
+En-têtes, pieds de page et numéros de page
+Insertion → En-tête / Pied de page / Numéro de page. Le texte saisi dans l'en-tête se répète sur
+toutes les pages de la section. On y place par exemple le titre du rapport, le nom de l'auteur et le
+numéro de page.
+• Cocher Première page différente pour que la page de garde n'affiche ni en-tête ni numéro.
+• Pour une numérotation différente par section (pages liminaires en i, ii, iii puis corps en 1, 2, 3) :
+désactiver Lier au précédent dans l'en-tête de la nouvelle section, puis Format des numéros de
+page.
+• Le format « Page X sur Y » s'obtient par Numéro de page → Position actuelle → Page X sur Y.
+• Double-clic dans le corps du texte pour sortir de l'en-tête.
+
+
+--- PAGE 24 ---
+Informatique générale et bureautique – L1 Mines-Géologie / Agriculture
+UIY – Dr ALICO Jérôme
+Page 24
+3.6 Insertion d'objets
+Les tableaux
+Insertion → Tableau, puis choisir le nombre de colonnes et de lignes. Deux onglets contextuels
+apparaissent quand le curseur est dans le tableau : Création de tableau (styles, bordures, trame) et
+Disposition (insérer/supprimer des lignes ou colonnes, fusionner ou fractionner des cellules,
+alignement, sens du texte, répéter la ligne d'en-tête, trier, formule).
+• Convertir du texte en tableau : sélectionner un texte dont les colonnes sont séparées par des
+tabulations → Insertion → Tableau → Convertir le texte en tableau.
+• Trier : Disposition → Trier (par exemple par ordre alphabétique des parcelles).
+• Calcul simple : Disposition → Formule, par exemple =SUM(ABOVE) pour totaliser une colonne.
+Pour des calculs réels, préférer Excel.
+• Ajuster : Disposition → Ajustement automatique → Ajuster au contenu ou à la fenêtre.
+Astuce
+Dans la dernière cellule d'un tableau, la touche Tab ajoute une nouvelle ligne. Pour un tableau sur
+plusieurs pages : Disposition → Répéter les lignes d'en-tête.
+Images, formes, SmartArt et équations
+• Insertion → Images : insérer une photo de terrain depuis l'ordinateur.
+• Habillage du texte : « Aligné sur le texte », « Carré », « Haut et bas »… L'habillage « Aligné sur le
+texte » est le plus stable dans un rapport.
+• Rogner, redimensionner (en tirant un angle pour garder les proportions), ajouter une bordure ;
+Compresser les images (Format de l'image) pour alléger un rapport contenant beaucoup de
+photos.
+• Formes : flèches, rectangles pour un schéma simple ; grouper les formes (Ctrl + clic puis Grouper)
+pour les déplacer ensemble.
+• SmartArt : organigrammes, cycles (cycle cultural), processus (chaîne de traitement du minerai).
+• Équation (Alt + Maj + =) : écrire des formules ; Symbole : insérer °, ±, µ, ‰, ≥, ≈.
+• Lien hypertexte (Ctrl + K) : lien vers une page web, un fichier ou un titre du document.
+Exemple : équations dans un rapport
+Le rendement R d'une parcelle est le rapport entre la production P et la surface S : R = P / S (en t/ha).
+La teneur moyenne pondérée d'un sondage s'écrit : T = Σ (tᵢ × lᵢ) / Σ lᵢ, où tᵢ est la teneur et lᵢ la longueur de
+chaque passe.
+3.7 Les styles et les documents longs
+Définition
+Un style est un ensemble de mises en forme (police, taille, couleur, espacements, enchaînements…)
+enregistré sous un nom et applicable en un clic. Les styles Titre 1, Titre 2, Titre 3 définissent la structure
+(le plan) du document ; le style Normal s'applique au texte courant.
+
+
+--- PAGE 25 ---
+Informatique générale et bureautique – L1 Mines-Géologie / Agriculture
+UIY – Dr ALICO Jérôme
+Page 25
+Utiliser les styles présente trois avantages majeurs :
+1. Cohérence : tous les titres de même niveau ont exactement la même apparence.
+2. Rapidité : modifier un style (clic droit sur le style → Modifier) met à jour tous les textes qui
+l'utilisent.
+3. Automatisation : la table des matières, le volet de navigation et le mode Plan se construisent à
+partir des styles de titre.
+Astuce
+Raccourcis : Ctrl + Alt + 1, 2, 3 appliquent Titre 1, 2, 3 ; Ctrl + Maj + N applique le style Normal. Pour créer
+un style à partir d'un texte déjà mis en forme : volet Styles → Nouveau style.
+Numéroter les titres
+Sélectionner un Titre 1, puis Accueil → Liste à plusieurs niveaux et choisir le modèle lié aux styles de
+titre (1 Titre 1 ; 1.1 Titre 2 ; 1.1.1 Titre 3). Tous les titres sont alors numérotés automatiquement et la
+numérotation se met à jour quand on déplace une partie.
+La table des matières automatique
+1. Appliquer les styles Titre 1, Titre 2, Titre 3 à tous les titres du document.
+2. Placer le curseur à l'endroit voulu (souvent après la page de garde).
+3. Références → Table des matières → choisir un modèle automatique (ou Table des matières
+personnalisée pour choisir le nombre de niveaux).
+4. Après toute modification du document : clic droit sur la table → Mettre à jour les champs →
+Mettre à jour toute la table (ou F9).
+Légendes, renvois, notes et bibliographie
+• Légende : clic droit sur une image ou un tableau → Insérer une légende (« Figure 1 : Coupe
+géologique du site », « Tableau 2 : Rendements par parcelle »). Les légendes se numérotent seules
+; Références → Insérer une table des illustrations en dresse la liste.
+• Renvoi : Références → Renvoi insère « voir Figure 3 » ou « voir section 2.1, page 7 ». Si la figure
+change de numéro, le renvoi se met à jour (F9).
+• Note de bas de page : Références → Insérer une note de bas de page (Ctrl + Alt + F). Le numéro
+d'appel et la note sont gérés automatiquement.
+• Citations et bibliographie : Références → Insérer une citation → Ajouter une nouvelle source
+(auteur, titre, année, éditeur), choisir un style (APA, ISO 690…), puis Bibliographie pour générer la
+liste.
+Le rapport académique
+Structure type d'un rapport (stage, sortie de terrain, TP) :
+• page de garde (université, filière, titre, auteur, encadreur, date) ;
+• remerciements, résumé (facultatifs) ; table des matières ; liste des figures et tableaux ;
+• introduction ; développement en parties (Titre 1) et sous-parties (Titre 2) ; conclusion ;
+• bibliographie ; annexes.
+
+
+--- PAGE 26 ---
+Informatique générale et bureautique – L1 Mines-Géologie / Agriculture
+UIY – Dr ALICO Jérôme
+Page 26
+Erreur fréquente
+Bonne pratique
+Titres mis en forme « à la main » (gras, taille 14)
+Appliquer les styles Titre 1, Titre 2
+Table des matières tapée manuellement
+Table automatique mise à jour par F9
+« Entrée » répété pour changer de page
+Saut de page (Ctrl + Entrée)
+Figures numérotées à la main
+Légendes automatiques + renvois
+Photos de 5 Mo chacune dans le rapport
+Compresser les images
+Numéro de page sur la page de garde
+Première page différente
+3.8 Publipostage et modèles
+Définition
+Le publipostage (ou fusion) produit automatiquement une série de documents personnalisés (lettres,
+étiquettes, enveloppes, attestations) en combinant un document principal (texte commun) et une source
+de données (liste Excel) dont chaque ligne fournit les informations propres à un destinataire.
+1. Préparer la source de données dans Excel : une ligne d'en-tête (Nom, Prenom, Village…), puis une
+ligne par destinataire, sans ligne vide.
+2. Dans Word : Publipostage → Démarrer la fusion et le publipostage → Lettres (ou Étiquettes).
+3. Sélection des destinataires → Utiliser une liste existante → choisir le classeur et la feuille.
+4. Rédiger le texte commun et placer les champs variables avec Insérer un champ de fusion :
+«Nom», «Prenom»…
+5. Facultatif : Règles → Si… Alors… Sinon pour adapter le texte (Monsieur / Madame selon le champ
+Civilite).
+6. Aperçu des résultats pour vérifier chaque document.
+7. Terminer et fusionner → Modifier des documents individuels : Word crée un nouveau document
+contenant toutes les lettres, que l'on enregistre ou exporte en PDF.
+Astuce
+Pour des étiquettes, après avoir choisi le modèle d'étiquettes (marque et référence de la planche), insérez
+les champs dans la première étiquette, puis cliquez sur Mettre à jour les étiquettes pour les recopier dans
+toutes les autres.
+Définition
+Un modèle (.dotx) est un document de départ contenant la mise en page, les styles et les textes fixes
+(logo, en-tête, page de garde). Ouvrir un modèle crée un nouveau document sans modifier le modèle.
+Fichier → Enregistrer sous → type Modèle Word (*.dotx).
+Application au domaine
+Un modèle « Rapport de sortie de terrain » avec page de garde, styles et sections prêtes fait gagner
+beaucoup de temps à une équipe ; le publipostage produit en quelques secondes 200 étiquettes
+d'échantillons ou les lettres d'invitation des producteurs à une journée de démonstration.
+
+
+--- PAGE 27 ---
+Informatique générale et bureautique – L1 Mines-Géologie / Agriculture
+UIY – Dr ALICO Jérôme
+Page 27
+3.9 Révision, impression et export PDF
+• Révision → Suivi des modifications (Ctrl + Maj + E) : chaque modification est visible et peut être
+acceptée ou refusée, ce qui est pratique pour corriger un rapport avec son encadreur.
+• Révision → Nouveau commentaire : annoter un passage sans le modifier ; répondre puis
+Résoudre.
+• Révision → Comparer : montre les différences entre deux versions d'un document.
+• Révision → Statistiques : nombre de mots, de pages et de caractères (utile quand une longueur est
+imposée).
+• Fichier → Imprimer (Ctrl + P) : vérifier l'aperçu, choisir les pages (ex. « 1-3;7 »), le recto-verso.
+• Fichier → Exporter → Créer un document PDF/XPS (ou Enregistrer sous → type PDF). Dans
+Options, cocher Créer des signets à l'aide des titres.
+Astuce
+Envoyez toujours un rapport finalisé en PDF : la mise en page reste identique sur tous les ordinateurs et le
+fichier ne peut pas être modifié par erreur. Conservez le .docx pour pouvoir le corriger.
+Récapitulatif des raccourcis Word
+Action
+Raccourci
+Action
+Raccourci
+Nouveau
+Ctrl + N
+Gras
+Ctrl + G
+Ouvrir
+Ctrl + O
+Italique
+Ctrl + I
+Enregistrer
+Ctrl + S
+Souligné
+Ctrl + U
+Enregistrer sous
+F12
+Rechercher
+Ctrl + F
+Imprimer
+Ctrl + P
+Remplacer
+Ctrl + H
+Saut de page
+Ctrl + Entrée
+Espace insécable
+Ctrl + Maj + Espace
+Saut de ligne
+Maj + Entrée
+Note de bas de page
+Ctrl + Alt + F
+Titre 1 / 2 / 3
+Ctrl + Alt + 1 / 2 / 3
+Marques de mise en forme
+Ctrl + Maj + 8
+Mettre à jour les champs
+F9
+Suivi des modifications
+Ctrl + Maj + E
+Annuler
+Ctrl + Z
+Orthographe
+F7
+Exercices du chapitre 3
+1. Quelle est la différence entre Entrée, Maj + Entrée et Ctrl + Entrée ?
+2. Corrigez la typographie : « La teneur moyenne est de 2.4g/t ;le site Nord ( 12 échantillons ) est le
+plus riche ! »
+3. Expliquez comment mettre une seule page en orientation paysage au milieu d'un rapport.
+4. Citez trois avantages des styles de titre.
+5. Vous déplacez la figure 4 avant la figure 2. Que devez-vous faire pour que les numéros, les renvois
+et la table des illustrations soient justes ?
+6. Décrivez les étapes d'un publipostage destiné à produire une attestation de participation pour 40
+producteurs.
+
+
+--- PAGE 28 ---
+Informatique générale et bureautique – L1 Mines-Géologie / Agriculture
+UIY – Dr ALICO Jérôme
+Page 28
+QCM d'auto-évaluation – Chapitre 3
+1. Pour qu'une table des matières soit automatique, les titres doivent : (a) être en gras ; (b) avoir un
+style de titre ; (c) être soulignés ; (d) être en majuscules.
+2. Pour passer à la page suivante, on utilise : (a) plusieurs Entrée ; (b) Maj + Entrée ; (c) Ctrl + Entrée ;
+(d) Tab.
+3. Pour avoir une page en paysage au milieu d'un document, il faut : (a) un saut de page ; (b) des
+sauts de section ; (c) deux colonnes ; (d) un filigrane.
+4. La source de données d'un publipostage est généralement : (a) un PDF ; (b) une image ; (c) une
+liste Excel ; (d) un modèle .dotx.
+5. Pour mettre à jour une table des matières : (a) F7 ; (b) F9 ; (c) F12 ; (d) Ctrl + S.
+TP 2 – Mise en forme d'une fiche descriptive (1 h)
+Objectif
+Saisir un texte, appliquer une mise en forme de caractères et de paragraphes, créer des listes et des
+tabulations.
+Choisissez le sujet A (Mines et Géologie) ou le sujet B (Agriculture). Enregistrez votre document sous le
+nom TP2_Fiche_NOM.docx dans le dossier 02_TP_Word.
+Texte à saisir – Sujet A : Fiche descriptive d'un échantillon de roche
+FICHE DESCRIPTIVE D'ÉCHANTILLON
+Référence : E12 – Site de prospection, secteur Est
+Date de prélèvement : 14 octobre 2026
+Description macroscopique
+Roche grenue de teinte gris clair, composée principalement de quartz, de feldsp
+aths
+et de micas. La texture est équante. Présence de veinules de quartz de 2 à 5 mm
+d'épaisseur contenant de la pyrite (FeS2).
+Caractéristiques
+Profondeur  42 m
+Teneur en or  3,9 g/t
+Masse prélevée  2,5 kg
+Matériel utilisé
+Marteau de géologue / Loupe x10 / Boussole / GPS / Sachets d'échantillonnage
+Protocole
+Repérer le point au GPS / Nettoyer l'affleurement / Prélever 2 kg de roche sain
+e /
+Étiqueter le sachet / Photographier l'affleurement avec une échelle
+Texte à saisir – Sujet B : Fiche technique d'une culture
+
+
+--- PAGE 29 ---
+Informatique générale et bureautique – L1 Mines-Géologie / Agriculture
+UIY – Dr ALICO Jérôme
+Page 29
+FICHE TECHNIQUE : CULTURE DU MAÏS
+Parcelle : P07 – Superficie : 3 ha
+Date de semis : 2 avril 2026
+Présentation
+Le maïs (Zea mays) est une céréale cultivée pour son grain, destiné à l'aliment
+ation
+humaine et animale. Il exige un sol profond et bien drainé et un apport d'engra
+is NPK
+(15-15-15) au semis, complété par de l'urée (CO(NH2)2) au stade de la montaison
+.
+Caractéristiques
+Densité de semis  31 250 poquets/ha
+Dose de NPK  200 kg/ha
+Rendement visé  3,5 t/ha
+Matériel nécessaire
+Semences certifiées / Engrais NPK / Urée / Pulvérisateur / Daba
+Itinéraire technique
+Préparer le sol / Semer à 80 cm x 40 cm / Apporter l'engrais de fond /
+Désherber à 3 semaines / Apporter l'urée / Récolter à maturité
+Travail demandé
+1. Saisissez le texte de votre sujet sans aucune mise en forme. Les « / » séparent des éléments qui
+deviendront des éléments de liste.
+2. Corrigez l'orthographe (F7) et appliquez les règles typographiques (espace insécable avant « : », «
+× » à la place de « x »).
+3. Titre principal : Arial 16 pt, gras, centré, couleur bleu foncé, bordure inférieure, 12 pt
+d'espacement après.
+4. Lignes de référence et de date : 11 pt, italique, alignées à droite.
+5. Intertitres : 13 pt, gras, couleur bleue, 12 pt d'espacement avant, 6 pt après, option « Paragraphes
+solidaires ».
+6. Corps du texte : Calibri 11 pt, justifié, interligne 1,15, retrait de première ligne de 1 cm.
+7. Écrivez correctement les formules chimiques avec l'indice et le nom scientifique en italique (sujet
+B).
+8. Section « Caractéristiques » : remplacez les doubles espaces par une tabulation droite à 15 cm
+avec points de suite.
+9. Transformez la liste du matériel en liste à puces et le protocole / l'itinéraire en liste numérotée.
+10. Encadrez le paragraphe de présentation (bordure et trame gris clair). Harmonisez avec «
+Reproduire la mise en forme ». Enregistrez.
+TP 3 – Compte rendu de sortie de terrain (2 h)
+Objectif
+Mettre en page un document de plusieurs pages avec sections, tableau, image, en-têtes et pieds de page.
+Vous rédigez le compte rendu d'une sortie de terrain (visite d'une carrière, d'un site minier ou d'une
+exploitation agricole). Enregistrez sous TP3_Compte_rendu_NOM.docx.
+
+
+--- PAGE 30 ---
+Informatique générale et bureautique – L1 Mines-Géologie / Agriculture
+UIY – Dr ALICO Jérôme
+Page 30
+1. Réglez les marges à 2,5 cm, le format A4 portrait, la police Calibri 11 pt, justifié, interligne 1,15.
+2. Rédigez (ou adaptez à partir d'un texte fourni) au moins 5 paragraphes : contexte et objectifs ;
+localisation ; déroulement ; observations ; conclusion.
+3. Première page : titre, votre nom, votre filière et la date ; puis saut de page.
+4. Insérez une photo (fournie). Redimensionnez-la à 10 cm de large en conservant les proportions,
+centrez-la, habillage « Aligné sur le texte », bordure fine, puis compressez-la.
+5. Insérez le tableau des observations ci-dessous, appliquez un style de tableau, centrez-le, mettez la
+ligne d'en-tête en gras sur fond coloré et répétez-la en haut de page.
+6. En-tête : « Compte rendu de sortie – L1 » à gauche et votre nom à droite (tabulation droite). Pied
+de page : « Page X sur Y » centré. Page de garde sans en-tête ni numéro.
+7. Insérez une note de bas de page pour expliquer un terme technique.
+8. Ajoutez une dernière page en orientation paysage (sauts de section) contenant un tableau large
+de 6 colonnes ; vérifiez que les autres pages restent en portrait.
+9. Affichez les marques de mise en forme (¶) et repérez les sauts de section.
+10. Ajoutez un filigrane « BROUILLON », vérifiez l'aperçu, puis retirez-le et exportez en PDF.
+Point
+Coordonnées GPS
+Observation
+Échantillon / mesure
+P1
+N 6°49' – O 5°16'
+Affleurement de latérite, épaisseur 3 m
+E1 – 2 kg
+P2
+N 6°49' – O 5°17'
+Granite altéré, nombreuses fractures
+E2 – 2,5 kg
+P3
+N 6°50' – O 5°17'
+Bas-fond humide, sol argileux
+pH = 5,6
+TP 4 – Rapport structuré (2 h) – noté
+Objectif
+Produire un document long structuré : styles, titres numérotés, table des matières, légendes, renvois et
+bibliographie.
+Reprenez votre TP 3 et transformez-le en un véritable rapport. À rendre en PDF et en .docx sous le
+nom TP4_Rapport_NOM.
+1. Créez une page de garde complète : université, filière, titre, auteur, enseignant, année.
+2. Appliquez Titre 1 (parties) et Titre 2 (sous-parties) à tous les titres ; modifiez ces styles (police,
+couleur, espacements) et le style Normal (Calibri 11, justifié, interligne 1,15).
+3. Numérotez automatiquement les titres (1, 1.1, 1.2, 2…).
+4. Insérez une table des matières automatique après la page de garde, sur une page à part.
+5. Ajoutez des légendes numérotées à toutes les figures et à tous les tableaux, puis une table des
+illustrations.
+6. Insérez dans le texte au moins deux renvois (« voir Figure 1 », « voir Tableau 2 »).
+7. Ajoutez au moins deux sources via Références → Insérer une citation, puis générez la
+bibliographie en fin de document.
+8. Numérotation : pages liminaires sans numéro ou en chiffres romains, corps du rapport à partir de
+1 (sections, « Lier au précédent »).
+9. Déplacez une figure, ajoutez une sous-partie, puis mettez tout à jour (Ctrl + A puis F9).
+
+
+--- PAGE 31 ---
+Informatique générale et bureautique – L1 Mines-Géologie / Agriculture
+UIY – Dr ALICO Jérôme
+Page 31
+10. Enregistrez votre rapport comme modèle (.dotx) vidé de son texte, pour vos prochains rapports.
+Exportez le rapport en PDF avec signets.
+Critère d'évaluation
+Points
+Page de garde complète et soignée
+2
+Styles de titres appliqués, modifiés et numérotés
+4
+Table des matières automatique et à jour
+2
+Légendes, table des illustrations et renvois
+4
+Citations et bibliographie générées par Word
+2
+Sections, en-têtes, pieds de page et numérotation
+3
+Orthographe, typographie, présentation générale
+2
+Respect des consignes de dépôt (nom du fichier, PDF, délai)
+1
+Total
+20
+TP 5 – Publipostage (2 h)
+Objectif
+Produire des documents en série à partir d'une liste Excel ; utiliser une règle conditionnelle ; réviser un
+document.
+Enregistrez 
+vos 
+fichiers 
+dans 
+02_TP_Word 
+sous 
+les 
+noms 
+TP5_Source_NOM.xlsx,
+TP5_Principal_NOM.docx et TP5_Resultat_NOM.pdf.
+Sujet A – Étiquettes d'échantillons
+Saisissez dans Excel la liste suivante (feuille « Echantillons ») :
+Code
+Site
+Lithologie
+Profondeur_m
+Date
+Prelevement
+E01
+Nord
+Granite
+8
+14/10/2026
+KOUASSI A.
+E02
+Nord
+Filon de quartz
+15
+14/10/2026
+KOUASSI A.
+E03
+Nord
+Schiste
+22
+14/10/2026
+KOUASSI A.
+E04
+Nord
+Filon de quartz
+30
+14/10/2026
+KOUASSI A.
+E05
+Sud
+Latérite
+5
+14/10/2026
+KOUASSI A.
+E06
+Sud
+Schiste
+12
+14/10/2026
+KOUASSI A.
+1. Dans Word : Publipostage → Démarrer la fusion → Étiquettes, choisissez un modèle de planche
+A4 de 3 × 7 étiquettes (ou 2 × 7).
+2. Sélectionnez la liste Excel comme source de données.
+3. Dans la première étiquette, composez : « Échantillon «Code» » en gras sur la première ligne, puis
+Site, Lithologie, « Profondeur : «Profondeur_m» m », Date et préleveur.
+4. Cliquez sur Mettre à jour les étiquettes, puis sur Aperçu des résultats.
+5. Filtrez les destinataires (Modifier la liste de destinataires → Filtrer) pour n'imprimer que les
+échantillons du site Nord.
+6. Terminez la fusion vers un nouveau document et exportez-le en PDF.
+
+
+--- PAGE 32 ---
+Informatique générale et bureautique – L1 Mines-Géologie / Agriculture
+UIY – Dr ALICO Jérôme
+Page 32
+Sujet B – Lettres d'invitation aux producteurs
+Saisissez dans Excel la liste suivante (feuille « Producteurs ») :
+Civilite
+Nom
+Prenom
+Village
+Culture
+Telephone
+M.
+KOUAKOU
+Yao
+Kossou
+Maïs
+07 00 00 00 01
+Mme
+KONÉ
+Awa
+Attiégouakro
+Riz
+07 00 00 00 02
+M.
+N'GUESSAN
+Koffi
+Lolobo
+Manioc
+07 00 00 00 03
+Mme
+TRAORÉ
+Mariam
+Kossou
+Maïs
+07 00 00 00 04
+M.
+BAMBA
+Seydou
+Lolobo
+Riz
+07 00 00 00 05
+1. Rédigez dans Word une lettre d'invitation à une journée de démonstration sur la fertilisation du
+«Culture», le 20 novembre 2026, à 8 h.
+2. Utilisez la source Excel et insérez les champs «Prenom», «Nom», «Village», «Culture».
+3. Formule d'appel avec Règles → Si… Alors… Sinon : si Civilite = « Mme », écrire « Chère Madame »,
+sinon « Cher Monsieur ».
+4. Vérifiez l'aperçu de chaque lettre ; corrigez la source si nécessaire.
+5. Terminez la fusion vers un nouveau document (une lettre par page) et exportez-le en PDF.
+Partie commune – Révision
+1. Échangez votre document principal avec votre voisin. Activez le suivi des modifications et
+apportez trois corrections ; ajoutez un commentaire.
+2. Récupérez votre document, acceptez ou refusez chaque modification, répondez au commentaire
+puis résolvez-le.
+L'essentiel du chapitre
+• On structure avec des styles, on met en page avec les marges, sections et sauts, jamais avec des
+espaces ou des lignes vides.
+• Table des matières, légendes, renvois et bibliographie se génèrent automatiquement et se mettent à
+jour avec F9.
+• Le publipostage combine un document principal et une liste Excel ; un modèle (.dotx) évite de refaire la
+mise en page.
+• On diffuse en PDF ; on conserve le .docx.
+
+
+--- PAGE 33 ---
+Informatique générale et bureautique – L1 Mines-Géologie / Agriculture
+UIY – Dr ALICO Jérôme
+Page 33
+Chapitre 4 – Le tableur : Microsoft Excel
+Objectifs du chapitre
+• se repérer dans un classeur Excel et saisir des données correctement typées ;
+• écrire des formules avec des références relatives, absolues et mixtes ;
+• utiliser les fonctions statistiques, logiques, conditionnelles, de recherche, de date et de texte ;
+• gérer un tableau de données : tri, filtres, validation, mise en forme conditionnelle ;
+• synthétiser des données avec un tableau croisé dynamique ;
+• créer des graphiques adaptés, avec courbe de tendance, et les intégrer dans un rapport Word.
+4.1 Présentation et vocabulaire
+Un tableur est un logiciel qui permet d'organiser des données dans des tableaux et d'effectuer
+automatiquement des calculs, des analyses et des graphiques. Lorsqu'une donnée change, tous les
+calculs qui en dépendent sont mis à jour.
+Terme
+Définition
+Classeur
+Le fichier Excel (.xlsx) ; il contient une ou plusieurs feuilles
+Feuille
+Un onglet du classeur (Feuil1, Feuil2…), que l'on peut renommer, colorer, ajouter, déplacer
+Colonne
+Identifiée par une lettre : A, B, …, Z, AA, AB…
+Ligne
+Identifiée par un numéro : 1, 2, 3…
+Cellule
+Intersection d'une colonne et d'une ligne ; identifiée par sa référence, par exemple B3
+Plage
+Ensemble rectangulaire de cellules, noté A1:C5 (de A1 à C5)
+Zone Nom
+À gauche de la barre de formule : affiche la référence de la cellule active ; permet aussi de
+nommer une cellule
+Barre de formule
+Affiche et permet de modifier le contenu réel de la cellule active (valeur ou formule)
+4.2 Saisie et mise en forme des données
+Types de données
+• Nombres : alignés à droite par défaut. En français, la virgule est le séparateur décimal : 2,4 et non
+2.4.
+• Texte : aligné à gauche par défaut.
+• Dates : saisies sous la forme 14/10/2026 ; Excel les stocke comme des nombres (nombre de jours
+depuis le 1er janvier 1900), ce qui permet de calculer des durées.
+• Formules : commencent toujours par le signe =.
+Attention
+Si un nombre est aligné à gauche, Excel l'a probablement interprété comme du texte (par exemple « 2.4 »
+avec un point, ou un espace avant le nombre). Il ne sera alors pas pris en compte dans les calculs. Un petit
+triangle vert dans l'angle de la cellule le signale.
+
+
+--- PAGE 34 ---
+Informatique générale et bureautique – L1 Mines-Géologie / Agriculture
+UIY – Dr ALICO Jérôme
+Page 34
+Saisie efficace
+• Valider avec Entrée (descend) ou Tab (va à droite) ; modifier une cellule avec F2 ou dans la barre de
+formule.
+• Poignée de recopie : petit carré en bas à droite de la cellule. En le tirant, on recopie une valeur,
+une formule ou une série (lundi, mardi… ; janv., févr.… ; 1, 2, 3 après avoir saisi 1 et 2).
+• Double-clic sur la poignée : recopie la formule jusqu'à la fin des données de la colonne voisine.
+• Remplissage instantané (Ctrl + E) : Excel devine un motif à partir d'un exemple (extraire le nom
+d'une liste « Prénom Nom »).
+• Ajuster la largeur d'une colonne : double-clic sur la bordure droite de l'en-tête de colonne.
+Mise en forme des cellules
+Accueil ou clic droit → Format de cellule (Ctrl + 1) :
+Onglet
+Utilisation
+Nombre
+Nombre de décimales, séparateur de milliers, pourcentage, monétaire, date, format
+personnalisé
+Alignement
+Alignement horizontal et vertical, renvoi à la ligne automatique, fusion, orientation du texte
+Police
+Police, taille, gras, couleur
+Bordure
+Quadrillage du tableau à l'impression
+Remplissage
+Couleur de fond des cellules (en-têtes)
+Exemple : formats personnalisés
+Pour afficher l'unité sans gêner les calculs, on utilise un format personnalisé (Ctrl + 1 → Personnalisée) :
+0,0" g/t" affiche 2,4 g/t ; # ##0" FCFA" affiche 450 000 FCFA ; 0,00" t/ha" affiche 3,20 t/ha.
+La cellule contient toujours le nombre : on peut calculer avec. Ne tapez jamais « 2,4 g/t » dans une cellule
+: ce serait du texte.
+Attention
+Le format ne modifie pas la valeur : une cellule contenant 2,456 affichée avec 1 décimale (« 2,5 ») vaut
+toujours 2,456 dans les calculs. Pour arrondir réellement une valeur, on utilise la fonction ARRONDI.
+4.3 Les formules
+Définition
+Une formule est une expression qui commence par = et qui calcule un résultat à partir de valeurs, de
+références de cellules, d'opérateurs et de fonctions.
+Opérateur
+Signification
+Exemple
+Résultat
++ -
+Addition, soustraction
+=B2+C2
+Somme de B2 et C2
+* /
+Multiplication, division
+=C2/B2
+C2 divisé par B2
+^
+Puissance
+=2^10
+1024
+%
+Pourcentage
+=B2*15%
+15 % de B2
+
+
+--- PAGE 35 ---
+Informatique générale et bureautique – L1 Mines-Géologie / Agriculture
+UIY – Dr ALICO Jérôme
+Page 35
+Opérateur
+Signification
+Exemple
+Résultat
+&
+Concaténation (joindre du texte)
+=A2&" - "&B2
+Texte de A2 et B2
+réunis
+= <> > < >= <=
+Comparaison
+=B2>=10
+VRAI ou FAUX
+Les priorités sont celles des mathématiques : puissance, puis multiplication et division, puis addition et
+soustraction. On utilise des parenthèses pour imposer l'ordre : =(B2+C2)/2 calcule la moyenne de B2 et
+C2, alors que =B2+C2/2 n'ajoute que la moitié de C2.
+4.4 Références relatives, absolues et mixtes
+Lorsqu'on recopie une formule, Excel adapte automatiquement les références : c'est la référence
+relative. Si D4 contient =B4*C4, la recopie vers le bas donne =B5*C5 en D5, =B6*C6 en D6, etc.
+Parfois, une formule doit toujours pointer vers la même cellule (un taux, un prix unitaire, un total). On
+« fige » alors la référence avec le signe $ : c'est la référence absolue.
+Notation
+Type
+Lors de la recopie…
+A1
+Relative
+la colonne et la ligne changent
+$A$1
+Absolue
+rien ne change
+$A1
+Mixte
+la colonne reste A, la ligne change
+A$1
+Mixte
+la ligne reste 1, la colonne change
+Astuce
+Pendant la saisie d'une formule, placez le curseur sur une référence et appuyez sur F4 : Excel fait défiler
+A1 → $A$1 → A$1 → $A1.
+Exemple : calcul du coût de l'engrais pour plusieurs parcelles, le prix unitaire étant saisi une seule fois
+en B1.
+A
+B
+C
+D
+1
+Prix engrais (FCFA/kg)
+1500
+2
+3
+Parcelle
+Surface (ha)
+Dose (kg/ha)
+Coût (FCFA)
+4
+P01
+2,0
+150
+450 000
+5
+P02
+1,5
+150
+337 500
+6
+P03
+3,0
+200
+900 000
+7
+P04
+1,5
+150
+337 500
+D4 :  =B4*C4*$B$1        (recopiée vers le bas : =B5*C5*$B$1, =B6*C6*$B$1 …)
+Attention
+Sans le $, la formule recopiée en D5 deviendrait =B5*C5*B2, et B2 est vide : le résultat serait 0. C'est
+l'erreur la plus fréquente des débutants.
+
+
+--- PAGE 36 ---
+Informatique générale et bureautique – L1 Mines-Géologie / Agriculture
+UIY – Dr ALICO Jérôme
+Page 36
+Nommer une cellule
+Plutôt que $B$1, on peut donner un nom à la cellule : sélectionner B1, taper Prix_engrais dans la Zone
+Nom puis Entrée. La formule devient =B4*C4*Prix_engrais, plus lisible, et le nom se comporte comme
+une référence absolue. Les noms se gèrent dans Formules → Gestionnaire de noms.
+4.5 Les fonctions
+Définition
+Une fonction est une formule prédéfinie. Syntaxe : =NOM_FONCTION(argument1;argument2;…). Dans la
+version française d'Excel, les arguments sont séparés par un point-virgule.
+Fonctions statistiques et mathématiques
+Fonction
+Rôle
+Exemple
+SOMME
+Additionne les valeurs d'une plage
+=SOMME(C2:C20)
+MOYENNE
+Calcule la moyenne arithmétique
+=MOYENNE(C2:C20)
+MEDIANE
+Valeur centrale (moins sensible aux valeurs
+extrêmes)
+=MEDIANE(C2:C20)
+ECARTYPE.STANDARD
+Écart-type d'un échantillon (dispersion des
+valeurs)
+=ECARTYPE.STANDARD(C2:C20)
+MIN / MAX
+Plus petite / plus grande valeur
+=MAX(C2:C20)
+NB
+Compte les cellules contenant un nombre
+=NB(C2:C20)
+NBVAL / NB.VIDE
+Compte les cellules non vides / vides
+=NB.VIDE(C2:C20)
+ARRONDI
+Arrondit à n décimales
+=ARRONDI(E2/D2;2)
+Application au domaine
+Sur des teneurs en or, quelques valeurs très fortes (« pépites ») tirent la moyenne vers le haut : comparer
+la moyenne et la médiane, et calculer l'écart-type, donne une idée de la dispersion des résultats. En
+agriculture, l'écart-type des rendements entre parcelles mesure l'hétérogénéité d'une exploitation.
+Fonctions logiques
+=SI(condition ; valeur_si_vrai ; valeur_si_faux)
+=ET(condition1 ; condition2 ; …)      → VRAI si toutes les conditions sont vrai
+es
+=OU(condition1 ; condition2 ; …)      → VRAI si au moins une condition est vrai
+e
+=SI.CONDITIONS(cond1 ; val1 ; cond2 ; val2 ; … ; VRAI ; val_sinon)
+=SIERREUR(formule ; valeur_si_erreur)
+
+
+--- PAGE 37 ---
+Informatique générale et bureautique – L1 Mines-Géologie / Agriculture
+UIY – Dr ALICO Jérôme
+Page 37
+Exemple
+Classer un échantillon selon sa teneur en or (colonne E, en g/t) :
+=SI(E2>=1;"Minéralisé";"Stérile")
+Avec trois classes, on imbrique deux SI, ou on utilise SI.CONDITIONS (Excel 2019 et ultérieur) :
+=SI(E2>=3;"Riche";SI(E2>=1;"Moyen";"Pauvre"))
+=SI.CONDITIONS(E2>=3;"Riche";E2>=1;"Moyen";VRAI;"Pauvre")
+Combiner deux critères : =SI(ET(E2>=1;D2<=30);"Oui";"Non") (minéralisé et peu profond).
+Attention
+Le texte se met entre guillemets droits ("Riche"), mais pas les nombres ni les références de cellules. Les
+seuils utilisés dans ce cours sont des exemples pédagogiques, pas des normes.
+Fonctions conditionnelles de dénombrement et de somme
+Fonction
+Rôle
+Exemple
+NB.SI
+Compte les cellules qui respectent
+un critère
+=NB.SI(B2:B13;"Nord")
+NB.SI.ENS
+Compte selon plusieurs critères
+=NB.SI.ENS(B2:B13;"Nord";E2:E13;"&gt;=1
+")
+SOMME.SI
+Additionne selon un critère
+=SOMME.SI(B2:B11;"Maïs";D2:D11)
+SOMME.SI.ENS
+Additionne selon plusieurs critères
+=SOMME.SI.ENS(I2:I11;B2:B11;"Riz";I2:I1
+1;"&gt;0")
+MOYENNE.SI
+Moyenne selon un critère
+=MOYENNE.SI(B2:B13;"Sud";E2:E13)
+MOYENNE.SI.ENS
+Moyenne selon plusieurs critères
+=MOYENNE.SI.ENS(E2:E13;B2:B13;"Est";C2:
+C13;"QZ")
+Attention
+Attention à l'ordre des arguments : dans SOMME.SI, la plage à additionner est en dernier ; dans
+SOMME.SI.ENS et MOYENNE.SI.ENS, elle est en premier. Un critère de comparaison s'écrit entre
+guillemets : ">=1". Pour utiliser une cellule comme seuil : ">="&H1.
+Fonctions de recherche
+Une fonction de recherche va chercher une information dans une table de référence : par exemple le
+nom complet d'une lithologie à partir de son code, ou le prix d'une culture.
+=RECHERCHEX(valeur_cherchée ; plage_où_chercher ; plage_à_renvoyer ; [si_non_tr
+ouvé])
+=RECHERCHEV(valeur_cherchée ; table ; n°_de_colonne ; FAUX)
+Exemple : retrouver le nom d'une lithologie
+Table de référence en K2:L5 : codes GR, SC, LA, QZ en colonne K, noms en colonne L. Le code de
+l'échantillon est en C2.
+=RECHERCHEX(C2;$K$2:$K$5;$L$2:$L$5;"Code inconnu") → « Granite » si C2 = GR
+Version compatible Excel 2016/2019 : =RECHERCHEV(C2;$K$2:$L$5;2;FAUX)
+
+
+--- PAGE 38 ---
+Informatique générale et bureautique – L1 Mines-Géologie / Agriculture
+UIY – Dr ALICO Jérôme
+Page 38
+Attention
+Avec RECHERCHEV, le dernier argument doit être FAUX (correspondance exacte), sinon Excel peut
+renvoyer une valeur voisine sans prévenir. La table de référence doit être en référence absolue ($) pour
+que la formule puisse être recopiée.
+Fonctions de date et de texte
+Fonction
+Rôle
+Exemple → résultat
+AUJOURDHUI
+Date du jour (mise à jour à chaque
+ouverture)
+=AUJOURDHUI()
+ANNEE / MOIS / JOUR
+Extrait une partie d'une date
+=MOIS("14/10/2026") → 10
+Différence de dates
+Nombre de jours entre deux dates
+=C2-B2 (récolte − semis)
+CONCAT
+Assemble des textes
+=CONCAT(A2;"-";B2) → E01-Nord
+MAJUSCULE
+Met en majuscules
+=MAJUSCULE("koné") → KONÉ
+GAUCHE / DROITE
+Extrait des caractères au début / à la fin
+=GAUCHE("GR-042";2) → GR
+NBCAR
+Nombre de caractères
+=NBCAR("Latérite") → 8
+Application au domaine
+Le cycle d'une culture se calcule directement : avec la date de semis en B2 (02/04/2026) et la date de
+récolte en C2 (15/07/2026), =C2-B2 renvoie 104 jours (format Nombre).
+Messages d'erreur courants
+Erreur
+Cause probable
+Solution
+#####
+Colonne trop étroite pour afficher le nombre
+Élargir la colonne
+#DIV/0!
+Division par zéro ou par une cellule vide
+Vérifier le diviseur ; SIERREUR
+#NOM?
+Nom de fonction mal orthographié ou texte sans
+guillemets
+Corriger (MOYENE → MOYENNE)
+#VALEUR!
+Calcul sur du texte
+Vérifier que les cellules contiennent des
+nombres
+#REF!
+La formule pointe vers une cellule supprimée
+Corriger la référence
+#N/A
+Valeur introuvable (fonctions de recherche)
+Vérifier la valeur cherchée et la table
+Astuce
+Formules → Afficher les formules montre toutes les formules au lieu des résultats. Repérer les
+antécédents dessine des flèches vers les cellules utilisées par une formule : idéal pour trouver une erreur.
+4.6 Gérer un tableau de données
+Un tableau de données bien construit a une ligne d'en-tête (un titre par colonne), un enregistrement
+par ligne, pas de ligne ni de colonne vide, pas de cellules fusionnées et un seul type de donnée par
+colonne.
+
+
+--- PAGE 39 ---
+Informatique générale et bureautique – L1 Mines-Géologie / Agriculture
+UIY – Dr ALICO Jérôme
+Page 39
+• Mettre sous forme de tableau (Accueil → Mettre sous forme de tableau, ou Ctrl + L) : style
+automatique, filtres, nom du tableau, et formules qui s'étendent seules aux nouvelles lignes.
+• Trier : Données → Trier. Tri sur plusieurs niveaux (par site, puis par teneur décroissante).
+Sélectionnez tout le tableau, sinon les lignes se mélangent.
+• Filtrer : Données → Filtrer (Ctrl + Maj + L). Filtres textuels, numériques (« supérieur ou égal à 1 »),
+par couleur.
+• Mise en forme conditionnelle (Accueil) : colorer automatiquement les cellules selon leur valeur,
+barres de données, échelles de couleurs, jeux d'icônes, ou règle par formule.
+• Validation des données (Données → Validation) : n'autoriser qu'une liste de valeurs (liste
+déroulante Nord / Sud / Est), un nombre dans un intervalle (teneur entre 0 et 100), une date ;
+afficher un message d'erreur sinon.
+• Supprimer les doublons (Données → Supprimer les doublons) : par exemple un échantillon saisi
+deux fois.
+• Figer les volets (Affichage) : garder la ligne d'en-tête visible quand on fait défiler un long tableau.
+Application au domaine
+La validation des données évite les fautes de saisie qui faussent les synthèses : « Nord », « nord » et «
+Nord » (avec une espace) seraient comptés comme trois sites différents. Une liste déroulante règle le
+problème à la source.
+Importer des données (fichier CSV)
+Les GPS, stations météo et appareils de laboratoire exportent souvent leurs mesures en CSV. Pour les
+importer proprement : Données → À partir d'un fichier texte/CSV, choisir le fichier, vérifier le
+délimiteur (point-virgule ou virgule) et l'origine du fichier (UTF-8 pour les accents), puis Charger.
+Attention
+Si les nombres d'un CSV utilisent le point décimal (2.4), Excel en version française peut les lire comme des
+dates ou du texte. Dans l'assistant (Transformer les données), choisir le type « Nombre décimal » avec les
+paramètres régionaux « Anglais (États-Unis) », ou utiliser Rechercher/Remplacer « . » par « , » sur la
+colonne concernée.
+4.7 Les tableaux croisés dynamiques
+Définition
+Un tableau croisé dynamique (TCD) résume en quelques clics un grand tableau de données : il regroupe
+les lignes par catégorie (site, culture, mois) et calcule pour chaque groupe une somme, une moyenne, un
+nombre, un maximum…
+1. Cliquer dans le tableau de données (bien construit, avec en-têtes).
+2. Insertion → Tableau croisé dynamique → Nouvelle feuille de calcul → OK.
+3. Dans le volet Champs de tableau croisé dynamique, faire glisser les champs dans les quatre zones
+:
+Zone
+Rôle
+Exemple
+Lignes
+Catégories affichées en lignes
+Site
+
+
+--- PAGE 40 ---
+Informatique générale et bureautique – L1 Mines-Géologie / Agriculture
+UIY – Dr ALICO Jérôme
+Page 40
+Zone
+Rôle
+Exemple
+Colonnes
+Catégories affichées en colonnes
+Classe (Riche, Moyen, Pauvre)
+Valeurs
+Ce que l'on calcule
+Nombre de Code ; Moyenne de Teneur
+Filtres
+Restreindre l'ensemble du TCD
+Lithologie = Filon de quartz
+4. Pour changer le calcul (somme → moyenne), clic droit sur une valeur → Synthétiser les valeurs
+par → Moyenne ; Paramètres des champs de valeurs → Format de nombre pour régler les
+décimales.
+5. Si les données sources changent : clic droit dans le TCD → Actualiser.
+6. Insertion → Graphique croisé dynamique produit un graphique lié au TCD ; les segments (Analyse
+du TCD → Insérer un segment) ajoutent des boutons de filtre.
+Exemple
+À partir de 500 échantillons, un TCD avec Site en lignes, Lithologie en colonnes et « Moyenne de Teneur »
+en valeurs donne immédiatement la teneur moyenne de chaque lithologie sur chaque site, sans écrire une
+seule formule.
+4.8 Les graphiques
+Sélectionner les données (en-têtes compris), puis Insertion → Graphiques (ou Graphiques
+recommandés). Choisissez le type selon ce que vous voulez montrer :
+Type
+Montre…
+Exemple
+Histogramme / barres
+Une comparaison entre catégories
+Production par culture ; teneur moyenne par
+site
+Courbe
+Une évolution dans le temps
+Pluviométrie mensuelle ; production annuelle
+Secteurs
+La répartition d'un total (peu de
+catégories)
+Part de chaque culture dans la surface totale
+Nuage de points
+La relation entre deux variables
+numériques
+Teneur en fonction de la profondeur ;
+rendement en fonction de la dose d'engrais
+Graphique combiné
+Deux séries de nature différente
+Pluie (histogramme) et température (courbe)
+Un graphique doit comporter : un titre explicite, des titres d'axes avec les unités, une légende si
+plusieurs séries, et des étiquettes de données si utile. Ces éléments s'ajoutent avec le bouton + à côté
+du graphique ou l'onglet Création de graphique. Sélectionner des données permet de modifier les
+séries ; Intervertir les lignes et colonnes change le regroupement.
+Courbe de tendance et coefficient R²
+Sur un nuage de points, clic droit sur la série → Ajouter une courbe de tendance → Linéaire (ou
+Polynomiale d'ordre 2), puis cocher Afficher l'équation sur le graphique et Afficher le coefficient de
+détermination (R²).
+Définition
+Le coefficient de détermination R² (entre 0 et 1) indique la part de la variation de y expliquée par la
+courbe de tendance. Plus il est proche de 1, plus les points sont proches de la courbe. Un R² élevé montre
+une liaison statistique, pas nécessairement une relation de cause à effet.
+
+
+--- PAGE 41 ---
+Informatique générale et bureautique – L1 Mines-Géologie / Agriculture
+UIY – Dr ALICO Jérôme
+Page 41
+Figure 1 : Nuage de points avec courbe de tendance linéaire (R² = 0,907) – résultat attendu au TP 8, sujet A
+Lecture : la pente vaut environ 0,106 g/t par mètre ; sur ces données, la teneur augmente avec la
+profondeur, et la droite explique environ 91 % de la variation des teneurs.
+Attention
+Évitez les graphiques en secteurs pour des données qui ne forment pas un total (comme des rendements),
+les effets 3D qui déforment la lecture, et les axes verticaux qui ne commencent pas à zéro sur un
+histogramme.
+4.9 Impression et liaison avec Word
+• Mise en page : orientation, ajuster à une page en largeur (Mise en page → Ajuster), zone
+d'impression, répéter les lignes de titre en haut de chaque page (Imprimer les titres), en-tête et
+pied de page.
+• Affichage → Aperçu des sauts de page : déplacer les lignes bleues pour contrôler le découpage en
+pages.
+• Fichier → Imprimer : toujours vérifier l'aperçu ; on peut aussi exporter la feuille en PDF.
+• Copier un tableau vers Word : sélectionner la plage, Ctrl + C, puis dans Word Ctrl + V (options de
+collage : conserver la mise en forme source, ou Lier pour que le tableau se mette à jour avec Excel).
+• Copier un graphique vers Word : sélectionner le graphique, Ctrl + C, puis coller dans Word ; ajouter
+une légende (« Figure 3 : … »).
+Attention
+Un objet collé avec liaison dépend du chemin du classeur : si vous déplacez ou renommez le classeur, la
+liaison est rompue. Pour un rapport final, collez plutôt une image (Collage spécial → Image) ou rompez les
+liaisons avant l'envoi.
+
+
+--- PAGE 42 ---
+Informatique générale et bureautique – L1 Mines-Géologie / Agriculture
+UIY – Dr ALICO Jérôme
+Page 42
+Récapitulatif des raccourcis Excel
+Action
+Raccourci
+Action
+Raccourci
+Modifier la cellule
+F2
+Format de cellule
+Ctrl + 1
+Basculer $ (référence)
+F4
+Somme automatique
+Alt + =
+Recopier vers le bas
+Ctrl + B
+Mettre sous forme de
+tableau
+Ctrl + L (ou Ctrl + T)
+Aller au bout des données
+Ctrl + flèche
+Filtrer
+Ctrl + Maj + L
+Sélectionner jusqu'au bout
+Ctrl + Maj + flèche
+Nouvelle feuille
+Maj + F11
+Date du jour (valeur fixe)
+Ctrl + ;
+Remplissage instantané
+Ctrl + E
+Insérer une ligne / colonne
+Ctrl + +
+Annuler
+Ctrl + Z
+Exercices du chapitre 4
+1. La cellule A1 contient 2,456 et est affichée « 2,5 ». Que vaut =A1*10 ? Comment obtenir
+réellement 2,5 ?
+2. En C2, on saisit =A2*$B$1, puis on recopie la formule en D3. Quelle formule obtient-on en D3 ?
+3. Écrivez la formule qui affiche « Bénéfice » si la marge en I2 est positive, « Perte » sinon.
+4. Écrivez la formule qui compte les parcelles de riz dont le rendement (F2:F11) est supérieur ou égal
+à 3 t/ha, la culture étant en B2:B11.
+5. Une RECHERCHEV renvoie #N/A. Citez deux causes possibles.
+6. Quel type de graphique choisir pour : (a) la pluviométrie mensuelle ; (b) la production par culture ;
+(c) le rendement en fonction de la dose d'engrais ?
+QCM d'auto-évaluation – Chapitre 4
+1. Une formule commence toujours par : (a) + ; (b) = ; (c) $ ; (d) #.
+2. Dans =B4*$B$1, la référence $B$1 est : (a) relative ; (b) mixte ; (c) absolue ; (d) nommée.
+3. Le séparateur d'arguments dans Excel en français est : (a) la virgule ; (b) le point ; (c) le
+point-virgule ; (d) les deux-points.
+4. Pour obtenir la teneur moyenne par site sans formule, on utilise : (a) un filtre ; (b) un tableau
+croisé dynamique ; (c) un tri ; (d) une liste déroulante.
+5. Pour montrer la relation entre profondeur et teneur, on choisit : (a) un graphique en secteurs ; (b)
+un nuage de points ; (c) un histogramme empilé ; (d) un anneau.
+TP 6 – Tableau de relevés, formules et statistiques (2 h)
+Objectif
+Saisir et mettre en forme un tableau de mesures, écrire des formules, utiliser références relatives et
+absolues et les fonctions statistiques.
+Choisissez le sujet correspondant à votre filière. Enregistrez sous TP6_Releves_NOM.xlsx dans
+03_TP_Excel.
+
+
+--- PAGE 43 ---
+Informatique générale et bureautique – L1 Mines-Géologie / Agriculture
+UIY – Dr ALICO Jérôme
+Page 43
+Sujet A – Teneurs en or d'échantillons de sondage
+Échantillon
+Site
+Profondeur (m)
+Masse (kg)
+Teneur Au (g/t)
+S1
+Nord
+12
+25,0
+0,8
+S2
+Nord
+24
+22,5
+1,6
+S3
+Nord
+36
+24,0
+3,2
+S4
+Sud
+10
+20,0
+0,4
+S5
+Sud
+22
+26,0
+2,1
+S6
+Sud
+35
+23,5
+4,5
+S7
+Est
+15
+21,0
+1,1
+S8
+Est
+30
+25,5
+2,8
+1. Saisissez le tableau à partir de la cellule A3 (en-têtes en ligne 3, données en lignes 4 à 11). En A1,
+saisissez le titre « Relevés de sondage – Campagne 2026 » ; fusionnez et centrez A1:G1.
+2. Ajoutez une colonne F « Or contenu (mg) » = masse (kg) × teneur (g/t). (Rappel : 1 g/t = 1 mg/kg.)
+3. En J1, saisissez « Prix de l'or (FCFA/g) » et en K1 la valeur 50 000 (fictive). Colonne G « Valeur
+(FCFA) » = or contenu (mg) / 1000 × prix, avec une référence absolue à K1. Refaites le calcul en
+nommant K1 Prix_or.
+4. Sous le tableau, calculez : nombre d'échantillons, teneur moyenne, médiane, écart-type, minimale
+et maximale, masse totale et or contenu total.
+5. Appliquez le format personnalisé 0,0" g/t" aux teneurs et un séparateur de milliers aux valeurs
+en FCFA ; en-têtes en gras sur fond bleu, bordures, largeurs ajustées.
+6. Comparez la moyenne et la médiane des teneurs : que constatez-vous ? Renommez la feuille «
+Sondages ». Enregistrez.
+Sujet B – Pluviométrie et températures mensuelles
+Mois
+Janv.
+Févr.
+Mars
+Avr.
+Mai
+Juin
+Pluie (mm)
+15
+50
+110
+140
+160
+175
+T min (°C)
+20
+21
+22
+22
+22
+21
+T max (°C)
+33
+34
+34
+33
+32
+30
+Mois
+Juil.
+Août
+Sept.
+Oct.
+Nov.
+Déc.
+Pluie (mm)
+90
+70
+180
+140
+45
+20
+T min (°C)
+21
+21
+21
+21
+21
+20
+T max (°C)
+28
+28
+29
+30
+32
+32
+1. Saisissez les données en colonnes : A = Mois, B = Pluie, C = T min, D = T max, en-têtes en ligne 3,
+données en lignes 4 à 15. Utilisez la poignée de recopie pour les mois.
+2. Ajoutez une colonne E « T moyenne (°C) » = moyenne de T min et T max, avec 1 décimale.
+3. Ajoutez une colonne F « Amplitude (°C) » = T max − T min.
+4. Calculez le total annuel des pluies en B16. Ajoutez une colonne G « Part des pluies annuelles » =
+pluie du mois / total annuel, au format pourcentage (1 décimale), avec une référence absolue à
+B16.
+
+
+--- PAGE 44 ---
+Informatique générale et bureautique – L1 Mines-Géologie / Agriculture
+UIY – Dr ALICO Jérôme
+Page 44
+5. Calculez : mois le plus pluvieux (valeur), pluie mensuelle moyenne et médiane, écart-type des
+pluies, température maximale de l'année, moyenne annuelle des T moyennes.
+6. Mise en forme comme pour le sujet A ; renommez la feuille « Climat ». Enregistrez.
+TP 7 – Fonctions logiques, de recherche et gestion de données (2 h)
+Objectif
+Construire une petite base de données, utiliser RECHERCHEX, SI, ET, SI.CONDITIONS, NB.SI.ENS,
+SOMME.SI.ENS, MOYENNE.SI.ENS ; valider, trier, filtrer, mettre en forme conditionnellement.
+Enregistrez sous TP7_Base_NOM.xlsx. Les solutions de remplacement pour Excel 2016 sont
+RECHERCHEV et des SI imbriqués.
+Sujet A – Base d'échantillons de prospection
+Feuille « Echantillons », en-têtes en ligne 1 (A1:E1), données en lignes 2 à 13 :
+Code (A)
+Site (B)
+Code litho (C)
+Profondeur m (D)
+Teneur g/t (E)
+E01
+Nord
+GR
+8
+0,6
+E02
+Nord
+QZ
+15
+1,4
+E03
+Nord
+SC
+22
+1,9
+E04
+Nord
+QZ
+30
+3,6
+E05
+Sud
+LA
+5
+0,3
+E06
+Sud
+SC
+12
+0,9
+E07
+Sud
+QZ
+26
+2,8
+E08
+Sud
+GR
+38
+3,1
+E09
+Est
+LA
+6
+0,5
+E10
+Est
+SC
+18
+1,2
+E11
+Est
+QZ
+34
+4,2
+E12
+Est
+GR
+42
+3,9
+Table de référence en K1:L5 :
+Code (K)
+Lithologie (L)
+GR
+Granite
+SC
+Schiste
+LA
+Latérite
+QZ
+Filon de quartz
+1. Colonne F « Lithologie » : nom complet de la roche avec RECHERCHEX (ou RECHERCHEV) à partir
+du code en C.
+2. Colonne G « Classe » : « Riche » si teneur ≥ 3 g/t, « Moyen » si ≥ 1 g/t, sinon « Pauvre »
+(SI.CONDITIONS ou SI imbriqués).
+3. Colonne H « Prioritaire » : « Oui » si la teneur est ≥ 1 g/t et la profondeur ≤ 30 m, sinon « Non » (SI
++ ET).
+
+
+--- PAGE 45 ---
+Informatique générale et bureautique – L1 Mines-Géologie / Agriculture
+UIY – Dr ALICO Jérôme
+Page 45
+4. Synthèse (à partir de N1) : pour chaque site, nombre d'échantillons (NB.SI), nombre d'échantillons
+minéralisés (NB.SI.ENS, teneur ≥ 1) et teneur moyenne (MOYENNE.SI).
+5. Calculez la teneur moyenne des filons de quartz du site Est (MOYENNE.SI.ENS) et le nombre
+d'échantillons « Riche ».
+6. Ajoutez une validation des données sur la colonne Site (liste : Nord;Sud;Est) et sur la colonne
+Teneur (décimal entre 0 et 100). Testez en saisissant « nord » et « -2 ».
+7. Mise en forme conditionnelle : cellules « Riche » sur fond vert, « Pauvre » sur fond gris ; échelle de
+couleurs sur les teneurs.
+8. Mettez les données sous forme de tableau. Triez par site puis par teneur décroissante ; filtrez les
+échantillons prioritaires ; notez leurs codes, puis effacez le filtre.
+Sujet B – Base de suivi des parcelles
+Feuille « Parcelles », en-têtes en ligne 1 (A1:E1), données en lignes 2 à 11 :
+Parcelle (A)
+Culture (B)
+Surface ha (C)
+Production t (D)
+Coût FCFA (E)
+P01
+Maïs
+2,0
+5,0
+520 000
+P02
+Riz
+1,5
+6,0
+610 000
+P03
+Manioc
+3,0
+36,0
+900 000
+P04
+Maïs
+1,5
+2,7
+450 000
+P05
+Riz
+2,5
+7,5
+1 050 000
+P06
+Manioc
+2,0
+18,0
+640 000
+P07
+Maïs
+3,0
+9,6
+780 000
+P08
+Riz
+1,0
+2,5
+520 000
+P09
+Manioc
+1,5
+16,5
+430 000
+P10
+Maïs
+2,5
+5,5
+640 000
+Table des prix de vente (fictifs) en M1:N4 :
+Culture (M)
+Prix FCFA/t (N)
+Maïs
+150 000
+Riz
+200 000
+Manioc
+40 000
+1. Colonne F « Rendement (t/ha) » = production / surface, arrondi à 2 décimales.
+2. Colonne G « Prix (FCFA/t) » avec RECHERCHEX (ou RECHERCHEV) dans la table des prix.
+3. Colonne H « Chiffre d'affaires » = production × prix ; colonne I « Marge » = chiffre d'affaires − coût.
+4. Colonne J « Résultat » : « Bénéfice » si la marge est positive, sinon « Perte ».
+5. Colonne K « À suivre » : « Oui » si la marge est négative ou si la marge par hectare est inférieure à
+100 000 FCFA/ha, sinon « Non » (SI + OU).
+6. Synthèse (à partir de P1) : pour chaque culture, nombre de parcelles, surface totale, production
+totale, marge totale (SOMME.SI) et rendement moyen (MOYENNE.SI).
+7. Comptez les parcelles de maïs dont le rendement est ≥ 3 t/ha (NB.SI.ENS) et calculez la somme des
+marges positives du riz (SOMME.SI.ENS).
+
+
+--- PAGE 46 ---
+Informatique générale et bureautique – L1 Mines-Géologie / Agriculture
+UIY – Dr ALICO Jérôme
+Page 46
+8. Validation des données sur Culture (liste Maïs;Riz;Manioc) et Surface (décimal > 0). Mise en forme
+conditionnelle : marges négatives en rouge, barres de données sur la production.
+9. Mettez sous forme de tableau, triez par culture puis par marge décroissante ; filtrez les parcelles «
+À suivre » et notez-les.
+TP 8 – Mini-projet : tableau croisé dynamique, graphiques et rapport (2 h)
+– noté
+Objectif
+Réaliser une chaîne complète : données Excel → synthèse par TCD → graphiques → rapport Word en PDF.
+Reprenez votre classeur du TP 7 (même sujet). Enregistrez sous TP8_Projet_NOM.xlsx et
+TP8_Projet_NOM.pdf.
+Partie 1 – Tableaux croisés dynamiques
+• Sujet A : TCD 1 : Site en lignes, Classe en colonnes, Nombre de Code en valeurs. TCD 2 : Lithologie
+en lignes, Moyenne de Teneur (2 décimales) et Maximum de Teneur en valeurs ; ajoutez un
+segment sur le Site.
+• Sujet B : TCD 1 : Culture en lignes ; Somme de Surface, Somme de Production et Somme de Marge
+en valeurs. TCD 2 : Culture en lignes, Résultat en colonnes, Nombre de Parcelle en valeurs.
+Partie 2 – Graphiques
+• Sujet A : (1) graphique croisé dynamique (histogramme) de la teneur moyenne par lithologie ; (2)
+nuage de points teneur en fonction de la profondeur avec courbe de tendance linéaire, équation et
+R² (comparez avec la figure 1).
+• Sujet B : (1) histogramme de la marge totale par culture ; (2) nuage de points de l'essai de
+fertilisation ci-dessous, avec courbe de tendance polynomiale d'ordre 2, équation et R².
+Dose NPK (kg/ha)
+0
+50
+100
+150
+200
+250
+300
+Rendement maïs (t/ha)
+1,7
+2,7
+3,2
+3,9
+4,0
+4,4
+4,2
+
+
+--- PAGE 47 ---
+Informatique générale et bureautique – L1 Mines-Géologie / Agriculture
+UIY – Dr ALICO Jérôme
+Page 47
+Figure 2 : Courbe de tendance polynomiale d'ordre 2 (R² = 0,989) – résultat attendu au TP 8, sujet B
+Lecture : le rendement augmente avec la dose, mais de moins en moins : au-delà d'environ 250 kg/ha,
+un apport supplémentaire n'apporte presque plus rien. C'est la loi des rendements décroissants, que
+la courbe polynomiale traduit mieux qu'une droite.
+Partie 3 – Rapport Word
+1. Mettez les feuilles en page pour l'impression (une page en largeur, titres répétés, en-tête avec
+votre nom).
+2. Rédigez dans Word un rapport de 3 à 4 pages à partir de votre modèle du TP 4 : page de garde,
+table des matières, introduction, présentation des données (tableau de synthèse collé depuis
+Excel), analyse (graphiques légendés et commentés), conclusion et recommandations.
+3. Utilisez des renvois vers les figures et tableaux dans le texte.
+4. Déposez le classeur .xlsx et le rapport en PDF.
+Critère d'évaluation
+Points
+Formules du TP 7 justes (recherche, logiques, conditionnelles, références)
+4
+Tableaux croisés dynamiques corrects et mis en forme
+3
+Graphiques adaptés : titre, axes, unités, courbe de tendance, R²
+4
+Mise en page du classeur pour l'impression
+1
+Intégration dans Word : tableau, figures légendées, renvois
+3
+Analyse et interprétation des résultats
+4
+Présentation générale et respect des consignes
+1
+Total
+20
+L'essentiel du chapitre
+• Une formule commence par = ; en français, les arguments sont séparés par « ; ».
+• Référence relative (A1) : s'adapte à la recopie ; absolue ($A$1) : reste fixe (F4) ; un nom rend la formule
+lisible.
+• SI, ET, OU, SI.CONDITIONS décident ; NB.SI.ENS, SOMME.SI.ENS, MOYENNE.SI.ENS calculent selon des
+critères ; RECHERCHEX va chercher dans une table.
+• Un tableau de données propre (une ligne d'en-tête, une ligne par enregistrement) se trie, se filtre, se
+valide et se résume par TCD.
+• Le type de graphique dépend du message ; la courbe de tendance et le R² décrivent une relation entre
+deux variables.
+
+
+--- PAGE 48 ---
+Informatique générale et bureautique – L1 Mines-Géologie / Agriculture
+UIY – Dr ALICO Jérôme
+Page 48
+Annexe A – Corrigés des QCM et des exercices
+Corrigés des QCM
+Chapitre
+Q1
+Q2
+Q3
+Q4
+Q5
+1 – Matériel
+b
+b
+c
+b
+c
+2 – Logiciels et fichiers
+a
+b
+c
+c
+a
+3 – Word
+b
+c
+b
+c
+b
+4 – Excel
+b
+c
+c
+b
+b
+Éléments de correction – Chapitre 1
+Ex. 4 : écran de 14 pouces (≈ 35,6 cm) ; processeur 8 cœurs, fréquence maximale 4,6 GHz ; 8 Go de
+RAM (suffisant pour la bureautique, juste pour les SIG) ; SSD de 1 To (grande capacité et rapide) ; carte
+graphique intégrée (pas adaptée à la 3D lourde).
+Ex. 5 : onduleur pour chaque poste (temps d'enregistrer et d'éteindre), multiprises parafoudres,
+régulateur si la tension est instable, enregistrement automatique activé et sauvegardes régulières.
+Ex. 6 : disque dur externe de 1 To ou plus pour la copie principale, et stockage en ligne pour l'accès
+depuis plusieurs lieux et la copie hors site (règle 3-2-1).
+Éléments de correction – Chapitre 2
+Ex. 1 : système : Windows 11, pilote d'imprimante ; application : Excel, QGIS ; utilitaire : 7-Zip,
+antivirus.
+Ex. 3 : rapport final → .pdf ; tableau pour un SIG → .csv ; brouillon de mémoire → .docx.
+Ex. 4 : Rapport_final_v2.docx ; Donnees_terrain_Nord.xlsx (le « / » est interdit) ;
+TP4_Rapport_KOUASSI.docx (nom explicite).
+Ex. 5 : la synchronisation reproduit aussi les suppressions et les fichiers abîmés ; il faut en plus une
+copie indépendante (disque externe).
+Éléments de correction – Chapitre 3
+Ex. 2 : « La teneur moyenne est de 2,4 g/t ; le site Nord (12 échantillons) est le plus riche ! »
+Ex. 3 : insérer un saut de section (page suivante) avant et après la page, placer le curseur dans la
+section créée, puis Mise en page → Orientation → Paysage (la modification ne s'applique qu'à cette
+section).
+Ex. 5 : rien à renuméroter à la main ; sélectionner tout (Ctrl + A) puis F9 met à jour les numéros de
+légendes, les renvois et la table des illustrations.
+
+
+--- PAGE 49 ---
+Informatique générale et bureautique – L1 Mines-Géologie / Agriculture
+UIY – Dr ALICO Jérôme
+Page 49
+Éléments de correction – Chapitre 4
+Ex. 1 : =A1*10 vaut 24,56. Pour obtenir réellement 2,5 : =ARRONDI(A1;1).
+Ex. 2 : en D3 on obtient =B3*$B$1 (A devient B et 2 devient 3 ; $B$1 ne change pas).
+Ex. 3 : =SI(I2>0;"Bénéfice";"Perte"). Ex. 4 : =NB.SI.ENS(B2:B11;"Riz";F2:F11;">=3").
+Ex. 5 : valeur cherchée absente de la table (faute de frappe, espace en trop) ; dernier argument oublié ;
+table non figée par $ lors de la recopie.
+Ex. 6 : (a) courbe ou histogramme ; (b) histogramme ; (c) nuage de points.
+
+
+--- PAGE 50 ---
+Informatique générale et bureautique – L1 Mines-Géologie / Agriculture
+UIY – Dr ALICO Jérôme
+Page 50
+Annexe B – Résultats attendus des TP Excel
+TP 6 – Sujet A
+Échantillon
+Masse (kg)
+Teneur (g/t)
+Or contenu (mg)
+Valeur (FCFA)
+S1
+25,0
+0,8
+20,00
+1 000
+S2
+22,5
+1,6
+36,00
+1 800
+S3
+24,0
+3,2
+76,80
+3 840
+S4
+20,0
+0,4
+8,00
+400
+S5
+26,0
+2,1
+54,60
+2 730
+S6
+23,5
+4,5
+105,75
+5 288
+S7
+21,0
+1,1
+23,10
+1 155
+S8
+25,5
+2,8
+71,40
+3 570
+F4 : =D4*E4                  G4 : =F4/1000*$K$1   (ou =F4/1000*Prix_or)
+Nombre d'échantillons : =NB(E4:E11)                → 8
+Teneur moyenne        : =MOYENNE(E4:E11)           → 2,062 g/t
+Teneur médiane        : =MEDIANE(E4:E11)           → 1,85 g/t
+Écart-type            : =ECARTYPE.STANDARD(E4:E11) → 1,377 g/t
+Teneur min / max      : =MIN(E4:E11) / =MAX(E4:E11) → 0,4 / 4,5 g/t
+Masse totale          : =SOMME(D4:D11)             → 187,5 kg
+Or contenu total      : =SOMME(F4:F11)             → 395,65 mg
+La moyenne (2,06 g/t) est légèrement supérieure à la médiane (1,85 g/t) : quelques fortes teneurs
+tirent la moyenne vers le haut.
+TP 6 – Sujet B
+E4 : =MOYENNE(C4:D4)      F4 : =D4-C4      G4 : =B4/$B$16
+Total annuel (B16)     : =SOMME(B4:B15)             → 1195 mm
+Mois le plus pluvieux  : =MAX(B4:B15)               → 180 mm (Sept.)
+Pluie moyenne / médiane: =MOYENNE / =MEDIANE        → 99,6 mm / 100,0 mm
+Écart-type des pluies  : =ECARTYPE.STANDARD(B4:B15) → 59,6 mm
+T max de l'année       : =MAX(D4:D15)               → 34 °C
+Moyenne des T moyennes : =MOYENNE(E4:E15)           → 26,17 °C
+Part de septembre      : 180 / 1195                  → 15,1 %
+TP 7 – Sujet A
+Code
+Site
+Lithologie
+Classe
+Prioritaire
+E01
+Nord
+Granite
+Pauvre
+Non
+E02
+Nord
+Filon de quartz
+Moyen
+Oui
+E03
+Nord
+Schiste
+Moyen
+Oui
+E04
+Nord
+Filon de quartz
+Riche
+Oui
+
+
+--- PAGE 51 ---
+Informatique générale et bureautique – L1 Mines-Géologie / Agriculture
+UIY – Dr ALICO Jérôme
+Page 51
+Code
+Site
+Lithologie
+Classe
+Prioritaire
+E05
+Sud
+Latérite
+Pauvre
+Non
+E06
+Sud
+Schiste
+Pauvre
+Non
+E07
+Sud
+Filon de quartz
+Moyen
+Oui
+E08
+Sud
+Granite
+Riche
+Non
+E09
+Est
+Latérite
+Pauvre
+Non
+E10
+Est
+Schiste
+Moyen
+Oui
+E11
+Est
+Filon de quartz
+Riche
+Non
+E12
+Est
+Granite
+Riche
+Non
+F2 : =RECHERCHEX(C2;$K$2:$K$5;$L$2:$L$5;"Code inconnu")   ou  =RECHERCHEV(C2;$K
+$2:$L$5;2;FAUX)
+G2 : =SI.CONDITIONS(E2>=3;"Riche";E2>=1;"Moyen";VRAI;"Pauvre")
+H2 : =SI(ET(E2>=1;D2<=30);"Oui";"Non")
+Site
+NB.SI
+Minéralisés (NB.SI.ENS)
+Teneur moyenne (g/t)
+Nord
+4
+3
+1,875
+Sud
+4
+2
+1,775
+Est
+4
+3
+2,450
+Teneur 
+moyenne 
+des 
+filons 
+de 
+quartz 
+du 
+site 
+Est 
+: 
+4,20 
+g/t
+(=MOYENNE.SI.ENS(E2:E13;B2:B13;"Est";C2:C13;"QZ")) ; nombre d'échantillons « Riche » : 4 ;
+échantillons prioritaires : E02, E03, E04, E07, E10.
+TP 7 – Sujet B
+Parcelle
+Culture
+Rendement
+(t/ha)
+CA (FCFA)
+Marge (FCFA)
+Résultat
+À suivre
+P01
+Maïs
+2,50
+750 000
+230 000
+Bénéfice
+Non
+P02
+Riz
+4,00
+1 200 000
+590 000
+Bénéfice
+Non
+P03
+Manioc
+12,00
+1 440 000
+540 000
+Bénéfice
+Non
+P04
+Maïs
+1,80
+405 000
+− 45 000
+Perte
+Oui
+P05
+Riz
+3,00
+1 500 000
+450 000
+Bénéfice
+Non
+P06
+Manioc
+9,00
+720 000
+80 000
+Bénéfice
+Oui
+P07
+Maïs
+3,20
+1 440 000
+660 000
+Bénéfice
+Non
+P08
+Riz
+2,50
+500 000
+− 20 000
+Perte
+Oui
+P09
+Manioc
+11,00
+660 000
+230 000
+Bénéfice
+Non
+P10
+Maïs
+2,20
+825 000
+185 000
+Bénéfice
+Oui
+
+
+--- PAGE 52 ---
+Informatique générale et bureautique – L1 Mines-Géologie / Agriculture
+UIY – Dr ALICO Jérôme
+Page 52
+F2 : =ARRONDI(D2/C2;2)     G2 : =RECHERCHEX(B2;$M$2:$M$4;$N$2:$N$4)
+H2 : =D2*G2               I2 : =H2-E2
+J2 : =SI(I2>0;"Bénéfice";"Perte")
+K2 : =SI(OU(I2<0;I2/C2<100000);"Oui";"Non")
+Culture
+Nb parcelles
+Surface (ha)
+Production (t)
+Marge totale
+(FCFA)
+Rendement
+moyen (t/ha)
+Maïs
+4
+9,0
+22,8
+1 030 000
+2,425
+Riz
+3
+5,0
+16,0
+1 020 000
+3,167
+Manioc
+3
+6,5
+70,5
+850 000
+10,667
+Parcelles de maïs avec un rendement ≥ 3 t/ha : 1 (=NB.SI.ENS(B2:B11;"Maïs";F2:F11;">=3")) ; somme
+des marges positives du riz : 1 040 000 FCFA (=SOMME.SI.ENS(I2:I11;B2:B11;"Riz";I2:I11;">0")) ;
+parcelles « À suivre » : P04, P06, P08, P10.
+Remarque agronomique
+Le manioc a naturellement un rendement en tonnes bien supérieur à celui des céréales : on ne compare
+donc les rendements qu'entre parcelles d'une même culture. La marge par hectare permet en revanche
+de comparer les cultures entre elles.
+TP 8 – Tableaux croisés dynamiques
+Sujet A – TCD 1 (nombre d'échantillons par site et par classe) :
+Étiquettes de lignes
+Moyen
+Pauvre
+Riche
+Total général
+Est
+1
+1
+2
+4
+Nord
+2
+1
+1
+4
+Sud
+1
+2
+1
+4
+Total général
+4
+4
+4
+12
+Sujet A – TCD 2 (teneurs par lithologie) :
+Lithologie
+Moyenne de Teneur (g/t)
+Max de Teneur (g/t)
+Filon de quartz
+3,00
+4,2
+Granite
+2,53
+3,9
+Latérite
+0,40
+0,5
+Schiste
+1,33
+1,9
+
+
+--- PAGE 53 ---
+Informatique générale et bureautique – L1 Mines-Géologie / Agriculture
+UIY – Dr ALICO Jérôme
+Page 53
+Figure 3 : Histogramme attendu au TP 8, sujet A
+Équation de la courbe de tendance (figure 1) : y = 0,1062x + -0,233 ; R² = 0,907.
+Sujet B – TCD 1 : identique au tableau de synthèse du TP 7 (surface, production et marge totales par
+culture).
+Sujet B – TCD 2 (nombre de parcelles par culture et par résultat) :
+Étiquettes de lignes
+Bénéfice
+Perte
+Total général
+Maïs
+3
+1
+4
+Manioc
+3
+0
+3
+Riz
+2
+1
+3
+Total général
+8
+2
+10
+Équation de la courbe de tendance polynomiale (figure 2) : y = -0,00004x² + 0,0194x + 1,731 ; R² =
+0,989.
+Remarque
+Excel peut afficher les coefficients avec un nombre de décimales différent ; augmentez le format de
+l'étiquette de la courbe de tendance (clic droit → Format de l'étiquette) pour comparer.
+
+
+--- PAGE 54 ---
+Informatique générale et bureautique – L1 Mines-Géologie / Agriculture
+UIY – Dr ALICO Jérôme
+Page 54
+Annexe C – Glossaire
+Terme
+Définition
+Arborescence
+Organisation hiérarchique des dossiers et fichiers.
+BIOS / UEFI
+Programme de la carte mère qui teste le matériel et lance le système
+d'exploitation.
+Cellule
+Case d'une feuille Excel, à l'intersection d'une colonne et d'une ligne (ex. B3).
+Cloud (nuage)
+Stockage ou services informatiques accessibles à distance via Internet.
+Courbe de tendance
+Courbe ajustée à un nuage de points pour décrire la relation entre deux variables.
+Extension
+Suffixe du nom de fichier indiquant son type (.docx, .xlsx, .pdf).
+Fonction
+Formule prédéfinie d'Excel (SOMME, SI, RECHERCHEX…).
+Logiciel libre
+Logiciel que l'on peut utiliser, étudier, modifier et redistribuer librement.
+Modèle (.dotx)
+Document de départ réutilisable contenant mise en page, styles et textes fixes.
+Onduleur
+Appareil à batterie qui alimente l'ordinateur pendant une coupure de courant.
+Périphérique
+Appareil relié à l'unité centrale (clavier, écran, imprimante…).
+Pilote
+Logiciel qui permet au système d'exploitation de piloter un périphérique.
+Plage
+Ensemble rectangulaire de cellules (A1:C10).
+Processeur
+Composant qui exécute les instructions des programmes.
+Publipostage
+Production de documents personnalisés à partir d'un document principal et d'une
+liste.
+R²
+Coefficient de détermination : part de la variation expliquée par une courbe de
+tendance.
+RAM
+Mémoire vive, rapide et volatile, contenant les programmes en cours.
+Référence absolue
+Référence de cellule figée par le signe $ ($B$1).
+Renvoi
+Référence automatique à une figure, un tableau ou un titre (« voir Figure 2 »).
+Section
+Partie d'un document Word ayant sa propre mise en page.
+SSD
+Support de stockage à mémoire flash, rapide et sans pièce mobile.
+Style
+Ensemble de mises en forme enregistré sous un nom (Titre 1, Normal…).
+Système d'exploitation
+Logiciel de base qui gère le matériel et les autres logiciels (Windows, Linux).
+Tableau croisé dynamique
+Outil d'Excel qui résume un tableau de données par catégories.
+Validation des données
+Règle qui limite ce que l'on peut saisir dans une cellule.
+
+
+--- PAGE 55 ---
+Informatique générale et bureautique – L1 Mines-Géologie / Agriculture
+UIY – Dr ALICO Jérôme
+Page 55
+Annexe D – Références
+• Tanenbaum A. S., Austin T., Architecture de l'ordinateur, Pearson Education (édition française).
+• Éditions ENI, collection « Référence Bureautique » : ouvrages consacrés à Word et à Excel (versions
+Microsoft 365).
+• Microsoft, Aide et formation Word et Aide et formation Excel, support.microsoft.com.
+• LibreOffice, documentation en français de Writer et Calc, documentation.libreoffice.org.
+• Pix, plateforme publique d'évaluation et de développement des compétences numériques, pix.fr.

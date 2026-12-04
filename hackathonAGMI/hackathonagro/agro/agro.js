@@ -1,15 +1,13 @@
 /* Moteur commun des jeux « Hackathon Agro » :
-   - UNE seule partie par jeu (verrou serveur + navigateur)
-   - 7 secondes pour TOUT le jeu (un seul minuteur global)
-   - à la fin : score envoyé, puis redirection directe vers le classement (pas de rejeu) */
+   - une tentative par jeu et par joueur dans le navigateur
+   - un minuteur de 10 secondes par partie du jeu
+   - le score est gardé localement puis affiché sur le tableau de bord */
 (() => {
   'use strict';
-  const BASE = 'php/';
-  const CLASSEMENT = '../index.html#classement';   // ← à remplacer par '../classement.php' si cette page existe
-  const DUREE = 7000;                              // 7 secondes pour tout le jeu
+  const DASHBOARD = '../dashboard.html';
   const MAX = 10;
   const REDIRECTION_MS = 1400;                     // courte pause pour voir son score, puis classement
-  const RANGS = [[2,'Graine'],[5,'Jeune pousse'],[8,'Agronome confirmé'],[10,'Maître agronome']];
+  const RANGS = [[2,'Débutant'],[5,'Apprenti'],[8,'Confirmé'],[10,'Expert']];
 
   window.addEventListener('pointermove', e => {
     document.documentElement.style.setProperty('--mx', e.clientX + 'px');
@@ -17,50 +15,82 @@
   }, { passive: true });
 
   const $ = (s, r = document) => r.querySelector(s);
+  const formatDuree = secondes => {
+    if (secondes < 60) return `${secondes} s`;
+    const minutes = Math.floor(secondes / 60);
+    const reste = secondes % 60;
+    return reste ? `${minutes} min ${reste} s` : `${minutes} min`;
+  };
+  const formatHorloge = millisecondes => {
+    const secondes = Math.ceil(millisecondes / 1000);
+    return `${String(Math.floor(secondes / 60)).padStart(2, '0')}:${String(secondes % 60).padStart(2, '0')}`;
+  };
 
   window.Agro = {
-    DUREE, MAX,
+    MAX,
     shuffle: a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => x[1]),
 
     init(cfg) {
       const jeu = cfg.jeu;
-      const flag = 'agro-joue-' + jeu;
+      if (!window.DevSquad?.currentUser()) {
+        const retour = encodeURIComponent(`agro/${jeu}.html`);
+        window.location.replace(`../connexion.html?retour=${retour}`);
+        return;
+      }
+
+      const dureeSecondes = Math.max(1, Math.floor(Number(cfg.dureeSecondes) || 180));
+      const DUREE = dureeSecondes * 1000;
+      const nombreParties = Math.max(1, Math.floor(Number(cfg.partCount) || 1));
+      const nomPartie = String(cfg.partName || 'Partie');
       const app = $('#app');
-      let actif = false, fini = false, score = 0, local = false, raf = 0;
+      let actif = false, fini = false, score = 0, raf = 0, partieCourante = 1;
+      const etiquettePartie = () => nombreParties > 1
+        ? `${nomPartie} ${partieCourante}/${nombreParties} · temps restant`
+        : `Temps restant · ${nomPartie.toLocaleLowerCase('fr')}`;
 
       app.innerHTML = `
         <span class="tag">${cfg.niveau}</span>
         <h1>${cfg.titre}</h1>
         <p class="lead">${cfg.lead}</p>
         <div class="rules">
-          <span class="rule">⏱ 7 secondes en tout</span>
+          <span class="rule">⏱ ${formatDuree(dureeSecondes)} par ${nomPartie.toLocaleLowerCase('fr')}</span>
           <span class="rule">🔒 Une seule partie</span>
-          <span class="rule">🏁 Score direct au classement</span>
+          <span class="rule">💾 Score gardé sur cet appareil</span>
         </div>
-        <div class="card" id="intro"><button class="btn" id="go">🌱 Entrer dans le champ</button><p class="notice" id="note"></p></div>
+        <div class="card" id="intro"><button class="btn" id="go">▶ Lancer le jeu</button><p class="notice" id="note"></p></div>
         <div class="card hidden" id="stage">
           <div class="sun" id="sun"><i id="sun-bar"></i></div>
-          <div class="clock"><span>Temps restant</span><b id="clock">7.0</b><span class="sc">Points <b id="pts">0</b>/${MAX}</span></div>
+          <div class="clock"><span id="part-label">${etiquettePartie()}</span><b id="clock">${formatHorloge(DUREE)}</b><span class="sc">Points <b id="pts">0</b>/${MAX}</span></div>
           <div id="arena"></div>
         </div>
         <div class="card end hidden" id="end"></div>`;
 
       const go = $('#go'), note = $('#note');
 
-      const lock = (pts) => {
+      const lock = (record) => {
         go.disabled = true; go.textContent = '🔒 Déjà joué';
-        note.innerHTML = (Number.isInteger(pts) ? `Ton score de <b>${pts}/${MAX}</b> est enregistré. ` : 'Une seule partie par jeu. ') +
-          `<a href="${CLASSEMENT}">Voir le classement →</a>`;
+        const points = Math.max(0, Math.min(MAX, Math.round(Number(record?.score) || 0)));
+        note.textContent = record
+          ? `Ton essai est déjà utilisé (${points}/${MAX} points). `
+          : 'Une seule partie par jeu. ';
+        const link = document.createElement('a');
+        link.href = DASHBOARD;
+        link.textContent = 'Voir mon tableau de bord →';
+        note.append(link);
       };
 
-      /* Un seul minuteur pour tout le jeu : à 0, la partie s'arrête. */
+      /* Chaque étape possède son propre minuteur ; à 0, la tentative s'arrête. */
       function lancerMinuteur() {
+        cancelAnimationFrame(raf);
         const t0 = performance.now(), bar = $('#sun-bar'), clock = $('#clock'), sun = $('#sun');
+        bar.style.transform = 'scaleX(1)';
+        clock.textContent = formatHorloge(DUREE);
+        sun.classList.remove('hot');
         const tick = (now) => {
           const left = Math.max(0, DUREE - (now - t0));
           bar.style.transform = `scaleX(${left / DUREE})`;
-          clock.textContent = (left / 1000).toFixed(1);
-          sun.classList.toggle('hot', left < 1500);
+          clock.textContent = formatHorloge(left);
+          sun.classList.toggle('hot', left < Math.min(15000, DUREE / 10));
           if (left <= 0) { terminer(false); return; }
           raf = requestAnimationFrame(tick);
         };
@@ -72,50 +102,43 @@
         setScore(n) { if (fini) return; score = Math.max(0, Math.min(MAX, Math.round(n))); $('#pts').textContent = score; },
         get score() { return score; },
         get over() { return fini; },
-        finish() { terminer(false); }          // fin anticipée (tout est terminé avant 7 s)
+        nextPart() {
+          if (!actif || fini || partieCourante >= nombreParties) return false;
+          partieCourante++;
+          $('#part-label').textContent = etiquettePartie();
+          lancerMinuteur();
+          return true;
+        },
+        finish() { terminer(false); }          // fin anticipée (tout est terminé avant la fin du chrono)
       };
-
-      function envoyer() {
-        if (local) return;
-        const payload = JSON.stringify({ points_obtenus: score });
-        const url = BASE + 'enregistrer_score.php?jeu=' + jeu;
-        let ok = false;
-        try { ok = navigator.sendBeacon && navigator.sendBeacon(url, new Blob([payload], { type: 'application/json' })); } catch (e) {}
-        if (!ok) fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload, keepalive: true, credentials: 'same-origin' }).catch(() => {});
-      }
 
       function terminer(parti) {
         if (!actif || fini) return;
         fini = true; actif = false;
         cancelAnimationFrame(raf);
-        try { localStorage.setItem(flag, String(score)); } catch (e) {}
-        envoyer();
+        window.DevSquad.finishGame(jeu, score, parti);
         if (parti) return;
         const rang = (RANGS.find(r => score <= r[0]) || RANGS[RANGS.length - 1])[1];
         $('#stage').classList.add('hidden');
         const end = $('#end');
         end.classList.remove('hidden');
-        end.innerHTML = `<p>Récolte terminée</p><div class="big">${score}/${MAX}</div><p class="rank">${rang}</p>
-          <p class="lead" style="margin:6px 0 0">Score enregistré. Direction le classement…</p>`;
-        // replace : le bouton « retour » ne ramène pas dans la partie terminée
-        setTimeout(() => { location.replace(CLASSEMENT); }, REDIRECTION_MS);
+        end.innerHTML = `<p>Partie terminée</p><div class="big">${score}/${MAX}</div><p class="rank">${rang}</p>
+          <p class="lead" style="margin:6px 0 0">Score enregistré. Retour au tableau de bord…</p>`;
+        // replace : revenir en arrière ne relance pas la partie terminée
+        setTimeout(() => { location.replace(DASHBOARD); }, REDIRECTION_MS);
       }
 
-      async function demarrer() {
+      function demarrer() {
         go.disabled = true; note.textContent = '';
-        let mode = 'ok';
         try {
-          const r = await fetch(BASE + 'commencer_partie.php?jeu=' + jeu, { method: 'POST', credentials: 'same-origin', cache: 'no-store' });
-          const d = await r.json();
-          if (r.status === 409) { lock(d.points); return; }
-          if (r.status === 401) { note.textContent = d.message || 'Connecte-toi avant de jouer.'; go.disabled = false; return; }
-          if (!r.ok || !d.success) { note.textContent = d.message || 'Impossible de démarrer la partie.'; go.disabled = false; return; }
-        } catch (e) { mode = 'local'; }
-        if (mode === 'local') {
-          // Pas de serveur PHP (test en local) : on bloque quand même le rejeu via le navigateur.
-          let deja = null; try { deja = localStorage.getItem(flag); } catch (e) {}
-          if (deja !== null) { lock(Number(deja)); return; }
-          local = true;
+          if (!window.DevSquad.reserveGame(jeu, dureeSecondes, nombreParties)) {
+            lock(window.DevSquad.gameRecord(jeu));
+            return;
+          }
+        } catch (error) {
+          note.textContent = 'Le navigateur ne peut pas enregistrer cet essai. Ouvre le site sur localhost et réessaie.';
+          go.disabled = false;
+          return;
         }
         $('#intro').classList.add('hidden');
         $('#stage').classList.remove('hidden');
@@ -128,10 +151,8 @@
       window.addEventListener('pagehide', () => terminer(true));
       document.addEventListener('visibilitychange', () => { if (document.hidden) terminer(true); });
 
-      // Déjà joué ?
-      try { const d = localStorage.getItem(flag); if (d !== null) lock(Number(d)); } catch (e) {}
-      fetch(BASE + 'commencer_partie.php?jeu=' + jeu, { credentials: 'same-origin', cache: 'no-store' })
-        .then(r => r.json()).then(d => { if (d.deja_joue) lock(d.points); }).catch(() => {});
+      const existingRecord = window.DevSquad.gameRecord(jeu);
+      if (existingRecord) lock(existingRecord);
     }
   };
 })();

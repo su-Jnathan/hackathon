@@ -1,0 +1,1878 @@
+--- PAGE 1 ---
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+COURS DE BIOLOGIE CELLULAIRE 
+ENSEIGNANT: Dr (MC) AMON Yao Nicolas 
+TEL : 07 77 33 33 31 
+
+
+--- PAGE 2 ---
+ 
+  
+   
+  
+ 
+  
+ 
+ 
+ 
+I- Enjeux de la biologie cellulaire 
+La biologie cellulaire est la discipline scientifique qui étudie les unités structurales et fonctionnelles de 
+base de tous les organismes vivants : les cellules. Aujourd'hui, elle se trouve au carrefour de la médecine 
+de précision, des biotechnologies et de la compréhension de l'évolution. 
+ 
+1-1- Enjeux médicaux et de santé publique 
+C'est le domaine où les attentes sont les plus fortes. La quasi-totalité des maladies humaines découlent 
+d'un dysfonctionnement au niveau cellulaire ou moléculaire. 
+- 
+La lutte contre le cancer : Comprendre les mécanismes cellulaires de la division incontrôlée 
+(mitose), de l'angiogenèse (formation de nouveaux vaisseaux sanguins pour nourrir la tumeur) et 
+de la métastase (migration des cellules cancéreuses). 
+- 
+Les maladies neurodégénératives : Décrypter la mort cellulaire programmée (apoptose) ou les 
+défauts de nettoyage cellulaire (autophagie) dans des pathologies comme Alzheimer, Parkinson 
+ou la SLA (Sclérose Latérale Amyotrophique). 
+- 
+Les thérapies avancées : 
+ Thérapie cellulaire : Remplacer des cellules détruites ou malades (par exemple, injecter des 
+cellules bêta du pancréas pour le diabète). 
+ Thérapie génique : Corriger un gène défectueux directement à l'intérieur de la cellule à l'aide 
+d'outils comme CRISPR-Cas9. 
+ Médecine régénérative : Utiliser des cellules souches pour recréer des tissus ou des organes 
+fonctionnels en laboratoire. 
+1-2- Enjeux biotechnologiques et industriels 
+La cellule n'est plus seulement un objet d'étude, elle est devenue une "usine miniature" capable de 
+produire des molécules complexes. 
+- 
+La bioproduction de médicaments : Utiliser des cultures pour synthétiser des anticorps 
+monoclonaux, des vaccins ou des protéines thérapeutiques (insuline, hormones de croissance). 
+- 
+Les bio-énergies : Optimiser les processus cellulaires des micro-algues ou des bactéries pour 
+produire des biocarburants de troisième génération à haut rendement. 
+- 
+L'agriculture cellulaire : Développer la viande de culture (cultivée in vitro à partir de cellules 
+satellites musculaires) pour répondre aux défis environnementaux et éthiques de l'élevage 
+intensif. 
+ 
+CHAPITRE I :  INTRODUCTION À LA CELLULE 
+
+
+--- PAGE 3 ---
+2 
+ 
+1-3- Enjeux fondamentaux et cognitifs 
+Il s'agit de repousser les frontières de nos connaissances sur le vivant. 
+ Le décodage de la signalisation cellulaire : Comprendre comment les cellules communiquent 
+entre elles et réagissent à leur environnement. Une mauvaise interprétation d'un signal chimique 
+peut entraîner des maladies auto-immunes ou des anomalies de développement. 
+ L'épigénétique : Comprendre comment l'environnement (stress, alimentation, pollution) modifie 
+l'expression des gènes sans changer la séquence d'ADN, et comment ces modifications se 
+transmettent lors des divisions cellulaires. 
+ L'énigme des origines et de la complexité : Retracer l'évolution de la première cellule 
+procaryote (sans noyau) vers la cellule eucaryote (avec noyau et organites), un événement 
+fondateur de la vie complexe sur Terre. 
+1-4- Enjeux technologiques et méthodologiques 
+Pour progresser, la biologie cellulaire doit constamment inventer de nouveaux outils d'observation et de 
+manipulation. 
+ L'imagerie à haute résolution : Dépasser les limites de la microscopie optique classique grâce 
+à la microscopie à super-résolution (nanoscopie) ou la cryo-microscopie électronique, permettant 
+de voir des molécules individuelles en action dans une cellule vivante. 
+ L'analyse sur cellule unique (Single-cell) : Analyser l'ADN, l'ARN et les protéines cellule par 
+cellule (et non plus sur un tissu broyé) pour comprendre l'hétérogénéité cellulaire, essentielle 
+pour comprendre pourquoi certaines cellules tumorales résistent aux traitements. 
+ Les organoïdes et puces tissulaires : Recréer des "mini-organes" en 3D à partir de cellules 
+humaines pour tester la toxicité des nouveaux médicaments et réduire drastiquement 
+l'expérimentation animale. 
+ 
+II- Historique de la Notion de Cellule et définition de la cellule 
+2-1- Découverte des cellules par Robert HOOKE (1635-1703): 
+C’est un chimiste, mathématicien, physicien et inventeur anglais. En 1665, il publie Micrographia, un 
+ouvrage dans lequel il décrit un certain nombre d'objets tels qu'il les a observés à l'aide d'un microscope 
+de sa fabrication. Il observe un fragment d'écorce à l'aide d'un microscope (Figure 1) et découvre que 
+cette écorce contient une multitude de petites chambres. Pour les qualifier, il utilise le terme " cellules ". 
+Il décrit également des structures similaires dans des échantillons provenant d'autres végétaux. Dans 
+certaines cellules, il observe la présence d'un liquide. Il en conclut erronément que les cellules dans les 
+plantes servent au transport de substances. En réalité, les structures observées par Hooke ne sont que 
+
+
+--- PAGE 4 ---
+3 
+ 
+des parois cellulaires: les cellules constitutives de l'écorce sont des cellules mortes. Les cellules n'ayant 
+été observées que dans des plantes, on imaginait que seules les plantes étaient constituées de cellules.  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Figure 1 : Microscope utilisé par Robert HOOKE 
+ 
+2-2- Antoni van LEEUWENHOEK (1632-1723) 
+Van Leeuwenhoek n'a pas une formation scientifique. Il n'est, au départ, qu'un artisan habile dans la 
+fabrication de lentilles. Il exerce, à Delft, la profession de drapier, pour laquelle il doit pouvoir examiner 
+les fibres des textiles qu'il achète. Il met ainsi au point un grand nombre de lentilles de grande qualité. 
+Les observations et les descriptions qu'il fait, le mènent à entrer en contact avec des scientifiques. Il 
+fabrique des microscopes qui permettent des grossissements de 50 à 300 fois et qui lui permettent de 
+découvrir toutes sortes d'" animalcules ". Avec lui, le monde des êtres vivants microscopiques 
+unicellulaires devient accessible. Il réalise de nombreuses observations de spermatozoïdes. Ces 
+observations mèneront à l'idée que ces spermatozoïdes contiennent l'être vivant entièrement formé, mais 
+en miniature. Dans le cas de l'être humain, on parle de l'homuncule.  
+ 2-3- Invention de la théorie cellulaire 
+D'autres scientifiques vont utiliser les microscopes pour étudier plus avant les cellules mises en évidence 
+par Hooke et van Leeuwenhoek. En 1838, Matthias Schleiden, un botaniste allemand suggère que tous 
+les tissus végétaux sont faits de cellules. Un an plus tard, le zoologiste Théodore Schwann en arrive à la 
+même hypothèse au sujet des animaux. En 1855, Rudolf Virchow suggère que toute cellule provient d'une 
+autre cellule, préexistante. Les contributions de ces trois scientifiques ont mené à la théorie cellulaire qui 
+comporte trois grands aspects:  
+
+
+--- PAGE 5 ---
+4 
+ 
+- 
+La cellule est la plus petite entité vivante.   
+- 
+Tout être vivant est composé de cellules.   
+- 
+Toute cellule provient d'une autre cellule.  
+2-4- Evolution  
+- 
+Buchner (1897): Préparation d’extraits acellulaires de levures permettant la fermentation et 
+ouvrant ainsi la voie à une approche biochimique analytique du processus. 
+- 
+1920: Premiers développements des techniques cytochimiques et cytoenzymologiques. 
+- 
+1924: Mise au point de la réaction « nucléale » de Feulgen (détection de l’ADN) ; détection du 
+polonium sur des coupes de tissus animaux par Lacassagne (invention de l’autoradiographie).  
+- 
+1931-1940: Mise au point du microscope électronique à transmission (Ruska) ; la première image 
+d’une cellule paraît en 1945 (Porter). 
+- 
+1935-1940: Développement des méthodes utilisant les isotopes pour l’analyse du métabolisme. 
+- 
+1936-1939: Invention de la cytophotométrie en UV (détection des acides nucléiques; 
+Casperson); Mise au point d’un test permettant de localiser de façon différentielle l’ADN et l’ARN 
+grâce à des enzymes (Brachet). 
+- 
+1938-1950: Développement des techniques de fractionnement cellulaire et de purification 
+d’organites (Claude, Brachet). 
+- 
+1950-1955: Préparation d’extraits acellulaires spécifiques assurant des fonctions biologiques 
+complexes: contraction de myofibrilles isolées, battement des cils, synthèse protéique. 
+ 
+III- Définition de la biologie cellulaire 
+   
+La Biologie Cellulaire est une discipline qui étudie les cellules et leurs organites, les processus vitaux 
+qui s'y déroulent ainsi que les mécanismes permettant leur survie. Elle intègre la Biochimie qui est une 
+discipline scientifique qui étudie les réactions chimiques ayant lieu au sein des cellules.et également la 
+Biologie Moléculaire qui est une discipline dont l'objet est la compréhension des mécanismes de 
+fonctionnement de la cellule au niveau moléculaire (Acide nucléique ADN, ARN). 
+ La Cellule (du latin cellula, petite chambre, monastique par ex.) est l'unité structurale, fonctionnelle et 
+reproductrice constituant tout ou une partie d'un être vivant. 
+- 
+Au plan organisationnel 
+C’est aussi une unité morphologique et structurale plus ou moins autonome délimité par une membrane 
+et comportant ou non des organites. Elle peut être définie comme une unité physiologique fonctionnelle 
+au sein de laquelle se manifestent toutes les fonctions du vivant à savoir reproduction, nutrition, 
+respiration excrétion et croissance. 
+
+
+--- PAGE 6 ---
+5 
+ 
+- 
+Au plan génétique 
+La cellule se définit comme une unité génétique c’est dire une entité comportant un système de mémoire 
+chimique moléculaire représenté par les gènes (dépositaire de l’information génétique). 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+--- PAGE 7 ---
+6 
+ 
+ 
+ 
+ 
+I- Microscopie  
+La biologie cellulaire, s’est dotée d’instruments d’analyse de plus en plus puissants pour explorer les 
+processus internes à la cellule. Elle utilise souvent de grands instruments d’analyse très sophistiqués et 
+coûteux. Le souci du cytologiste reste d’observer et de décrire la matière vivante de la matière inanimée 
+et son outil fondamental est le microscope.  
+ Notion de pouvoir de résolution ou de pouvoir séparateur: La résolution est définie comme 
+la distance minimale séparant deux points individualisables.   
+ 
+1-1- Description des microscopes  
+ Le microscope photonique (ou à lumière) 
+Il comprend un pied, un tube optique le long duquel existe un système de lentilles en verre et à son 
+extrémité: Un oculaire qui permet de recueillir l’image, des objectifs qui servent à agrandir l’image un 
+certain nombre de fois, une platine percée d’un trou et une source lumineuse (Figure 2).  
+ 
+ Le microscope électronique à transmission 
+ Il comprend un canon à électrons (filament de tungstène porté à une haute tension 200 000V), un tube 
+ou une pompe à vide, une série de lentilles électromagnétiques, une grille porte objet et un écran 
+fluorescent relié à un écran de télévision.  
+ Le microscope électronique à balayage 
+Il comprend un canon à électrons, un tube à vide, une grille porte objet et un circuit de balayage et un 
+écran de tv.  
+  
+1-2- Principe de fonctionnement des microscopes  
+Deux types d’observations sont réalisables en microscopie : l’observation par transmission pour le (MP) 
+et le (MET) et l’observation par réflexion pour le (MEB).   
+a- Observation par transmission: L’échantillon est traversé par des photons (MP) ou des électrons 
+(MET). Les lentilles de verre (MP) ou les lentilles magnétiques (MET) permettent d’obtenir une image qui 
+est reprise par l’oculaire (MP) ou l’écran fluorescent (MET).  
+b- Observation par réflexion: Seuls les électrons émis par la surface de l’objet seront utilisés pour la 
+formation de l’image sur l’écran.  
+  
+ 
+CHAPITRE II : OUTILS ET MÉTHODES DE LA CYTOLOGIE 
+
+
+--- PAGE 8 ---
+7 
+ 
+1- 3- Conditions d’observation en microscopie 
+Pour effectuer une observation en microscopie deux conditions sont requises:  
+a- L’épaisseur de l’échantillon: Pour permettre le passage des électrons ou des photons l’épaisseur de 
+l’échantillon doit être faible d’où la nécessité de couper l’échantillon. L’épaisseur convenable pour le MP 
+est de 2 à10 µm et 300 à 500A° pour le ME.  
+b- Le contraste: L’observation par transmission n’est possible que si certaines régions de la coupe 
+absorbent les photons ou les électrons plus que d’autres: C’est l’effet contraste.  
+  
+  
+  
+Figure 2 : Schéma d’un microscope optique (photonique) 
+ 
+II- Techniques de préparation des échantillons 
+Afin d’étudier les structures cellulaires on utilise un certain nombre de techniques à savoir :  
+- 
+La préparation des Couches Fines 
+- 
+La Coloration négative; 
+- 
+L’Ombrage métallique; 
+ 
+2-1- Préparation des Couches Fines 
+Elle se déroule en plusieurs étapes : 
+a- Le prélèvement de l’organe (de l’ordre des cm3) se fait de façon rapide. 
+
+
+--- PAGE 9 ---
+8 
+ 
+b- La fixation (elle tue les cellules) a pour but de bloquer la lyse des cellules et des tissus et d’en 
+préserver la structure. Elle utilise le formaldéhyde et le glutaraldéhyde (aldéhydes très réactifs) 
+c- Le lavage consiste à éliminer l'excès de fixateur chimique non fixé pour stopper la réaction de fixation 
+et éviter les artefacts d'imagerie. 
+d- La déshydratation permet l’élimination de l’eau dans les cellules en vu de son remplaçant par des 
+solvants de types xylène et toluène. 
+e- La Clarification se fait dans des solvants de type xylène et toluène  
+f- L’inclusion dans de la résine, cire ou paraffine, permet une solidification de l’échantillon, par leur 
+polymérisation. 
+g- La formation des coupes ultrafines (3-10µm) à l’aide de microtome (Figure 3). 
+ 
+ 
+Figure 3: Microtome 
+ 
+h- La distension des tranches sur des lames de verre: elle s’obtient en plaçant les tranches sur la 
+surface de l'eau à une température comprise entre 40-50 ° C. 
+i- La coloration des coupes se fait par différents types de colorants:  
+ Les colorants métachromatiques qui changent de couleur suivant la nature des 
+structures colorées.  ex: May-Grunwald-Giemsa (MGG: association d’éosine et de bleu 
+de méthylène pour la coloration des frottis sanguins). 
+ Les colorants histochimiques: l’acide périodique de Schiff qui colore les polysaccharides 
+et le noir soudan qui colore les lipides. 
+ La méthode histo-enzymatique qui permet la formation d’un produit coloré par action 
+d’une enzyme sur son substrat incolore. 
+
+
+--- PAGE 10 ---
+9 
+ 
+j- Le montage consiste à fixer l’échantillon définitivement entre la lame de verre et une lamelle couvre-
+objet à l'aide d'un milieu de montage. 
+La Coloration Négative permet de mettre en évidence le contour de petits objets, grâce à des projections 
+de métaux lourds sur la préparation. 
+Les Ombrages Métalliques permettent d’accentuer les reliefs d’un objet en vaporisant sous vide une très 
+fine couche métallique avec un certain angle d’incidence entraînant la formation d’ombre portée.  
+ 
+2-2- Coloration Négative et Ombrages Métalliques 
+La culture cellulaire est obtenue après le maintien en vie des cellules, plus de 24 heures dans un milieu 
+de culture artificielle. On met en évidence deux types de cultures :  
+(i) Les Cultures Organotypiques: les cellules sont soumises à un maintien de la différentiation 
+morphologique et fonctionnelle. Ces fragments d’organes ou tissus sont appelés des explants. 
+(ii) Les Cultures Histiotypiques correspondent à une multiplication active mais sans maintien de 
+l’organisation de la cellule. 
+ 
+III- Méthodes de Fractionnement Subcellulaire 
+Le fractionnement subcellulaire est une technique de biologie cellulaire qui permet de séparer les 
+différents constituants d'une cellule (organites, membranes, molécules) tout en préservant leur fonction 
+et leur structure, afin de pouvoir les étudier individuellement. Cette technique s’effectue en trois grandes 
+étapes : le cryodécapage, l’homogénéisation et la séparation par centrifugation. 
+ 
+3-1- Cryodécapage 
+Cette technique constitue un développement de la technique dite d’Ombrage Métallique. Elle est d’abord 
+basée sur la congélation très rapide d’un tout petit échantillon biologique (moins de 1 mm3), dans de 
+l’azote liquide (–196 °C).  
+Il s’agit donc d’une fixation physique qui supprime tous les problèmes potentiels d’artefacts, liés aux 
+altérations ou interactions chimiques survenant au cours de la fixation chimique, de la déshydratation et 
+de l’inclusion, dans les méthodes classiques. 
+L’étape cruciale du protocole est la fracture, et non la coupure, de l’échantillon congelé, et ceci à très 
+basse température. Cette cryofracture dégage une surface irrégulière à travers l’échantillon, et c’est cette 
+surface qui sera observée. 
+ 
+ 
+ 
+ 
+
+
+--- PAGE 11 ---
+10 
+ 
+3-2- L’Homogénéisation 
+L'objectif est de rompre la membrane plasmique pour libérer le contenu cellulaire sans détruire la structure 
+des organites internes. Le milieu doit être maintenu à 4°C, à un pH neutre et en isotonie (souvent du 
+saccharose à 0,25 M) pour éviter les chocs osmotiques ou thermiques. 
+ Choc osmotique : Plonger les cellules dans un milieu hypotonique pour provoquer leur 
+gonflement et leur éclatement. 
+ Broyage mécanique (Potter-Elvehjem) : Utilisation d'un piston en téflon qui tourne dans un 
+tube en verre. Les forces de cisaillement brisent les membranes cellulaires. 
+ Ultrasons (Sonication) : Émission d'ondes sonores à haute fréquence qui créent des bulles 
+microscopiques détruisant mécaniquement les membranes. 
+ Congélation/Décongélation : Cycles répétés formant des cristaux de glace qui percent les 
+structures membranaires externes. 
+ Lyse chimique ou enzymatique : Utilisation de détergents doux ou d'enzymes (lysozyme, 
+cellulase) pour digérer la paroi ou les membranes. 
+Le mélange résultant contenant tous les organites libres est appelé l'homogénat ou le lysat cellulaire. 
+ 
+3-3- Séparation par Centrifugation 
+Une fois l'homogénat obtenu, deux techniques majeures de centrifugation permettent de séparer les 
+constituants selon leur taille, leur forme et leur densité. 
+A- Centrifugation différentielle (Figure 5) 
+Cette méthode sépare les organites de manière séquentielle en augmentant progressivement la force 
+centrifuge et le temps de sédimentation. A chaque étape, on sépare le culot (les éléments qui ont 
+sédimenté au fond) du surnageant (la phase liquide restante). 
+ Basse vitesse (~1 000 g pendant 10 min) : Sédimentation des éléments les plus lourds : 
+noyaux et débris cellulaires non broyés. 
+ Vitesse moyenne (~10 000 à 20 000 g pendant 20 min) : Isolement des mitochondries, 
+chloroplastes (végétaux), lysosomes et peroxysomes. 
+ Haute vitesse (~100 000 g pendant 1 h - Ultracentrifugation) : Sédimentation des fragments 
+de membranes, du réticulum endoplasmique et de l'appareil de Golgi (qui forment des 
+microsomes). 
+ Très haute vitesse (~150 000 g pendant 3 h) : Sédimentation des ribosomes et des 
+macromolécules complexes. Le surnageant final correspond au cytosol pur. 
+ 
+ 
+
+
+--- PAGE 12 ---
+11 
+ 
+B- Centrifugation en gradient de densité 
+Pour affiner la séparation d'organites de tailles similaires (par exemple, séparer les lysosomes des 
+mitochondries), on utilise un gradient de concentration (souvent du saccharose ou du chlorure de césium). 
+ Centrifugation de zone (Zonale) : Les composants migrent à travers le gradient sous l'action 
+de la force centrifuge et se séparent en bandes distinctes selon leur vitesse de sédimentation 
+(liée à leur taille). 
+ Centrifugation isopycnique (À l'équilibre) : Les composants migrent jusqu'à atteindre la zone 
+du gradient où la densité du milieu est strictement égale à leur propre densité propre. Ils s'y 
+immobilisent, indépendamment du temps de centrifugation. 
+ 
+Figure 5 : Fractionnement subcellulaire d’un homogénat de foie par centrifugation différentielle 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+--- PAGE 13 ---
+12 
+ 
+ 
+ 
+Les organismes vivants peuvent être multicellulaires (plusieurs cellules) ou unicellulaire (une seule 
+cellule). On reconnaît deux grands types de cellules: cellules procaryotes (= bactéries) et cellules 
+eucaryotes (= toutes les autres cellules).   
+ Les procaryotes sont des cellules non compartimentalisées. Ils englobent les organismes 
+unicellulaires à multiplication rapide et vivant en symbiose avec un organisme supérieur.   
+ Les eucaryotes sont des cellules à compartiments. On retrouve un noyau et un cytoplasme. Les 
+eucaryotes comprennent:   
+- 
+Toutes les plantes et tous les animaux,   
+- 
+Les protistes (micro-organismes unicellulaires),   
+- 
+Les champignons.   
+ Les Acaryotes  
+I- Procaryotes 
+Les procaryotes englobent toutes les bactéries, ce sont des organismes unicellulaires, leurs cellules sont 
+de structure simple mais variée biochimiquement. Les bactéries sont les plus simples de tous les 
+organismes que l’on trouve dans la plupart des environnements naturels. Elles sont de forme sphérique 
+(coques), de bâtonnet (bacilles) ou en forme de spirale.   
+Leur dimension est de quelque micron (µ).  Elles sont souvent entourées d’une coque protectrice, la 
+paroi, sous laquelle se trouve la membrane plasmique qui délimité le cytoplasme qui est un compartiment 
+interne unique (Figure 6). Dans le cytoplasme se trouve l’ADN, l’ARN, les protéines et d’autres petites 
+molécules: toutes les molécules nécessaires à la cellule. Par microscopie électronique, le cytoplasme 
+apparaît comme une matrice de texture variable sans aucune structure interne organisée évidente.   
+Les bactéries peuvent se répliquer rapidement en se divisant simplement en deux par scissiparité, cela 
+est un avantage pour s’adapter aux modifications de l’environnement.  
+On distingue deux grands groupes de parentés éloignées: les eubactéries (forme courante, habitant le 
+sol, l’eau, et les organismes vivants) et les archéobactéries (qui vivent dans les environnements très 
+inhospitaliers (fonds océaniques, source chaude acide, marée…). Il existe des espèces bactériennes 
+capables d’utiliser éventuellement n’importe qu’elle molécule organique comme aliment (glucides, acides 
+aminées, graisses, hydrocarbures). Certaines bactéries peuvent utiliser le CO2 ambiant comme source 
+de carbone et d’autres utilisent le gaz N2 ambiant comme source d’azote.  
+ 
+ 
+ 
+CHAPITRE III :   DIVERSITÉ DU MONDE VIVANT 
+
+
+--- PAGE 14 ---
+13 
+ 
+1-1- Classification des bactéries 
+En fonction de la coloration de Gram (solution de violet de gentiane et une solution de Lugol), on distingue 
+deux types de bactéries.  
+ Les bactéries Gram-négatives 
+Elles sont non colorables par la technique de Gram et comportent deux membranes à leur périphérie.   
+- membrane interne, la vraie membrane plasmique qui est une barrière de perméabilité.   
+- membrane externe, perméable à de nombreuses molécules > 1000 Da.   
+Les deux membranes sont séparées par la paroi cellulaire faites de peptidoglycanes et qui confère à la 
+celle sa rigidité et par l’espace périplasmique.   
+ Les bactéries Gram-positives 
+Elles n’ont que la membrane plasmique et une paroi cellulaire de peptidoglycanes.   
+a. Les différents types de bactéries:  
+- 
+Relations symbiotiques  
+Certaines bactéries peuvent vivre en symbiose (= vivre avec) ; 
+- 
+Bactéries auxiliaires industrielles  
+Étant donné leurs capacités métaboliques, les bactéries sont utilisées dans l’alimentation (fromage, 
+yaourt). En biotechnologie, les bactéries sont utilisées pour fabriquer des antibiotiques, des vitamines, 
+pour digérer nos déchets des huiles lourdes. On peut les transformer génétiquement pour leur faire 
+fabriquer l’insuline humaine ou encore l’hormone de croissance.  
+- 
+Bactéries « de laboratoires »  
+En recherche, les travaux portent sur plusieurs espèces mais l’espèce de laboratoire type est 
+l’Escherichia coli qui se trouve normalement dans le côlon.  
+ 
+1-2 - Organisation générale des cellules bactériennes 
+ Éléments principaux 
+ - Enveloppe  
+On distingue les bactéries en deux groupes sur la base d’une technique de coloration: la coloration de 
+Gram, technique mise en place en 1884 par Christian Gram. Les bactéries sont appelées « bactéries 
+Gram+ », « bactéries à Gram positif », pour les unes, et les autres « bactéries Gram- », « bactéries à 
+Gram négatif ».  
+Les bactéries Gram+ (Staphylocoque, Streptocoque, par exemple) sont des bactéries qui sont entourées 
+en plus de la membrane plasmique d’une couche épaisse appelée « la paroi». Elle est rigide, très 
+résistante, et pourtant élastique. Elle protège la cellule et lui donne sa forme. Les bactéries Gram- (ex: E. 
+
+
+--- PAGE 15 ---
+14 
+ 
+coli) sont caractérisées par une paroi beaucoup plus mince (qui laisse passer l’alcool dans la coloration 
+de Gram) et en plus ses bactéries ont une membrane externe, on y trouve des lypopolysaccharides (LPS).  
+-   Chromosomes bactériens  
+Le cytoplasme sous-jacent à cette enveloppe est en général très homogène, il contient de nombreuses 
+granulations: ribosomes, substances de réserve (glycogène) et surtout l’appareil nucléaire ou nucléoïde. 
+On le distingue par son aspect fibrillaire, il n’est pas entouré d’une membrane (donc n’est pas un noyau). 
+De plus, il occupe une grande partie de l’espace cellulaire. Il est constitué d’ADN. En général, le 
+chromosome bactérien est un filament unique, circulaire et former d’une double hélice d’ADN fermement 
+empaquetée.  
+ Éléments supplémentaires  
+ Au niveau de l’enveloppe  
+En plus de la paroi, les bactéries peuvent s’entourer de couches supplémentaires plus ou moins 
+structurées qui vont participer à la protection de la cellule.  
+-  La capsule (glycocalyx)  
+C’est la plus anciennement décrite, c’est une couche fortement hydratée (80%) et riche en 
+polysaccharides. En fonction des espèces bactériennes qui la possède et de l’environnement des 
+cellules, cette capsule peut avoir différents aspects. Les polysaccharides sont le support de propriété 
+immunologique, la capsule joue aussi dans la pathogénisité de la bactérie.   
+-  Les couches S  
+Plus récemment décrite grâce au progrès de la microscopie électronique. Elle est constituée de protéines 
+qui forment un rayonnage cristallin à deux dimensions. Les bactéries qui possèdent une couche S ont 
+certains avantages sélectifs grâce aux fonctions de protection, de tamisage molécule ou encore 
+d’adhésion des protéines.  
+-  Les filaments (les flagelles)    
+La mobilité est très répandue dans le domaine bactérien. A ne pas confondre avec le flagelle eucaryote 
+qui est différent du point de vue de la structure et du mode de fonctionnement. Chez les eucaryotes, c’est 
+l’ondulation du flagelle qui fait avancer, tandis que chez les procaryotes, il s’agit d’une rotation.  
+L’appareil flagellaire des bactéries se distingue par le nombre de flagelles et leur arrangement autour de 
+la cellule. Les flagelles sont des filaments fins: diamètre d’environ 20 nm, rigides, dont la longueur peut 
+atteindre 10 mm, c'est-à-dire une dizaine de fois la taille de la bactérie. Ils ne sont pas rectilignes, ni 
+courbés au hasard, ils forment une hélice parfaite. Cette hélice est actionnée au niveau d’un moteur 
+basal, inséré dans l’enveloppe de la bactérie.  
+
+
+--- PAGE 16 ---
+15 
+ 
+Le flagelle est composé de sous-unités protéiques formant une seule protéine, la flagelline ; grâce au 
+mouvement de cette protéine, les bactéries avancent à des vitesses de quelques microns par seconde, 
+à quelques dizaines de mm/sec voir quelques centaines. 
+- Fimbriae et pili  
+Les Fimbriaes sont exprimés chez toutes les bactéries Gram- et on les observe rarement chez les Gram+.    
+ En dehors de l’enveloppe  
+- Les mésosomes  
+Les mésosomes sont des structures membranaires intra-cytoplasmiques qui sont une invagination de la 
+membrane plasmique. Leur forme peut être vésiculaire, tubulaire ou lamellaire. Il semblerait pourtant que 
+ce soit des artefacts, c'est-à-dire que leur présence serait le résultat des opérations de fixation des 
+cellules qui précède l’observation en microscopie électronique.   
+- Les plasmides  
+L’essentiel des informations génétiques dans une bactérie est porté par le chromosome bactérien. Des 
+informations importantes peuvent être apportées par des molécules d’ADN bicaténaires 
+extrachromosomiques, on les appelle plasmides: Ils sont généralement circulaires et représentent 1 à 3% 
+du génome. C'est-à-dire peu, c’est pourquoi on parle de « minichromosomes facultatifs ».   
+Leurs rôles: Ils apportent aux bactéries qui les possèdent un avantage sélectif.  
+Exemple: Des plasmides de résistance aux antibiotiques, ce sont des plasmides qui ont des gènes qui 
+sont à l’origine de protéines permettant à la bactérie de survivre aux antibiotiques. On ne connaît pas le 
+rôle de tous les plasmides.   
+ 
+II- Eucaryotes 
+Le régime des eucaryotes comprend des organismes unicellulaires qu’on appelle protistes et les 
+champignons, les végétaux et les animaux (pluricellulaires). Les cellules eucaryotes, par définition, et 
+contrairement aux procaryotes, possèdent un noyau (caryon en grec).   
+Dans ce noyau se trouve la majeure partie de l’ADN cellulaire qui est séparé du reste du contenu 
+cellulaire. Dans le cytoplasme se trouve de nombreux organites : mitochondries (organites presque 
+universels à toutes les cellules eucaryotes) étant le siège de la respiration ; les chloroplastes (organites 
+spécifiques des cellules végétales) qui sont le siège de la photosynthèse. Ces deux organites auraient 
+une origine symbiotique appuyée par plusieurs signes: la forme, leur taille, leur mode de reproduction et 
+également la présence d’ADN.  
+On peut proposer une classification du monde vivant en six règnes: Eubactéries, - archéobactéries, - 
+protistes, - champignons, - végétaux, - animaux.  
+ 
+
+
+--- PAGE 17 ---
+16 
+ 
+2- 1- Eucaryotes unicellulaires (les protistes) 
+Les premiers protistes sont de 1,5 milliards d’années. On les caractérise par une organisation complexe, 
+liée à de nombreux organites intracellulaires spécialisés. Ils ont évolué de diverses façons et on peut le 
+voir au niveau de la variété de formes et de comportements qui est présente: 
+- Variété de formes   
+- Variété de comportement : certains sont photosynthétiques, d’autres carnivores ; certains sont mobiles, 
+et d’autres sédentaires.   
+a- Les protozoaires 
+C’est un groupe très hétérogène, il est fait d’organismes majoritairement mobiles, leurs formes sont très 
+diverses et la taille peut varier de 1 à 600 µm. Ils ont des vacuoles spécialisées (en plus de tous les 
+organites habituels) dans l’absorption de nourriture, dans le transport de cette nourriture vers des 
+vacuoles digestives. Chez les protozoaires d’eau douce, on trouve des vacuoles contractiles qui servent 
+à éliminer l’eau qui entre par osmose dans la cellule. La reproduction est en général asexuée par fission 
+lunaire.  
+b- Les levures 
+L’homme utilise les levures depuis des siècles dans la fabrication des boissons telles le vin ou la bière. 
+Aujourd’hui, elles sont largement utilisées en biotechnologie. Elles sont capables de synthétiser des 
+vitamines et des enzymes. Elles sont intéressantes dans la production industrielle car elles sont robustes, 
+peu exigeantes et on peut facilement les séparer de leur milieu de culture. Ce sont des organismes assez 
+diversifiés, largement distribués dans le sol ou dans l’air. Leurs formes cellulaires sont variables en 
+fonction des espèces et du milieu mais les cellules typiques sont des cellules ovulaires. Les levures sont 
+toujours des cellules immobiles et, du point de vue de la reproduction, elles peuvent se reproduire par 
+scission binaire, par sporulation ou par bourgeonnement.   
+ 
+2-2- Eucaryotes pluricellulaires   
+Les cellules végétales dépourvues de centrioles possèdent des constituants spécifiques:   
+- 
+Une paroi, elle est constituée en grande partie de la cellulose (polymère du glucose). Cette paroi 
+est une couche poreuse qui recouvre entièrement la membrane plasmique qui donne à la cellule sa 
+forme et sa rigidité.  
+- 
+Les vacuoles, même si des cellules animales ou les protistes ont des vacuoles, cet organite est 
+spécifique aux cellules végétales. Elles occupent un grand espace dans le cytoplasme (à 80%) et 
+contiennent le liquide des vacuoles.  
+- 
+Les chloroplastes, siège de la photosynthèse, et par conséquent absents chez les animaux et les 
+champignons (Tableau 2).   
+
+
+--- PAGE 18 ---
+17 
+ 
+ Chez les animaux  
+Pour former un organisme pluricellulaire, les cellules doivent être d’une façon ou d’une autre reliées entre 
+elles. Chez les animaux, les cellules sont reliées par un réseau relativement lâche de grosses molécules 
+appelées « matrice extracellulaire » et par des adhérences entre leur membrane plasmique. Très souvent, 
+elles sont reliées par des attaches latérales, leur permettant de former des feuillets pluricellulaires ou « 
+épithélis» (Figure 7).  
+Dans le cas des Vertébrés: On distingue plus de 200 types cellulaires différents. Ces cellules sont 
+organisées en ensembles coopératifs appelées « tissus » qui eux-mêmes s’organisent en différentes 
+combinaisons pour former les organes.   
+Chez les vertébrés, les principaux tissus sont: Les muscles, le sang, les nerfs, les tissus lymphoïdes, 
+les tissus conjonctifs, les tissus épithéliaux.   
+Grâce à des jonctions cellulaires spécialisées, très abondantes, les feuillets des cellules épithéliales 
+forment de véritables barrages à la circulation d’eau, des molécules, des cellules, d’un compartiment 
+corporel à l’autre. Ces jonctions existent entre deux cellules et entre une cellule et la matrice 
+extracellulaire. On distingue trois groupes fonctionnels de jonction:  
+- Jonctions dites imperméables, 
+ - Jonctions dites d’ancrage, 
+ - Jonctions dites communicantes.  
+ Les végétaux 
+Les cellules végétales sont entourées d’une paroi en cellulose, de ce fait, elles n’ont pas besoin de 
+jonctions d’ancrage. En revanche, on va trouver des jonctions communicantes, on les appelle « 
+plasmodesmes » (Figure 8). Elles sont des canaux cytoplasmiques (diamètre 20 à 40 nm) qui relient les 
+cytoplasmes de deux cellules voisines.  
+ 
+III- Acaryotes 
+Ce terme est utilisé en biologie pour désigner les organismes dépourvus de noyaux, d'organites et de 
+métabolisme. Ils possèdent cependant une information génétique, sous forme d'ADN ou ARN et des 
+transcriptases inverses permettant de parasiter une cellule. On parle d'état acaryote ou état non-cellulaire. 
+En biologie cellulaire, se dit de l'état caractéristique, typiquement acellulaire rencontré chez les virus. Le 
+terme acaryote étant un adjectif associé le plus souvent aux virus.   
+ Les virus  
+Ce sont des parasites obligatoires qui ne peuvent se développer et se reproduire que dans les cellules 
+qu’ils infectent en utilisant les enzymes de la cellule hôte. Leur taille est minuscule: Plus petite qu’une 
+bactérie classique, de 5 nm à quelques 100 nm. Ce ne sont pas des cellules mais plutôt des éléments 
+
+
+--- PAGE 19 ---
+18 
+ 
+génétiques mobiles à la limite entre le moléculaire et le vivant. Le génome du virus permet à lui seul la 
+multiplication virale, c'est-à-dire qu’il suffira, dans le cas de certaines infections, au génome viral de rentrer 
+seul dans la cellule. Une particule virale infectieuse ou « virion » est constituée d’une molécule d’ADN ou 
+d’ARN, d’une gaine protéique et plus ou moins d’une enveloppe lipidique.   
+ La capside 
+C’est une coque de nature protéique qui entoure et protège le génome. Elle contient l’acide nucléique 
+entouré sur lui-même. Elle est formée d’un certain nombre de sous-unités appelées « capsomères » qui 
+sont eux-mêmes composées de plusieurs constituants d’unités de structure. Exemple de virus à symétrie 
+cubique: Adénovirus, herpès (Figure 9).   
+Chez certains virus, surtout à symétrie hélicoïdale, la nucléocapside s’entoure d’une enveloppe 
+composée à la fois de lipides (semblables à ceux de la membrane plasmique de la cellule infectée par le 
+virus) et de protéines (propres aux virus, elles ont des propriétés antigéniques).  
+  
+Tableau 1 : Comparaison entre cellule procaryote et cellule eucaryote   
+  
+  
+  
+ 
+ 
+ 
+ 
+
+
+--- PAGE 20 ---
+19 
+ 
+Tableau 2 : Comparaison entre cellule animale et cellule végétale  
+   
+Critère / Organite 
+Cellule animale 
+Cellule végétale 
+Forme et taille 
+Souvent ronde ou irrégulière (10 à 30 µm). Généralement rectangulaire ou 
+polyédrique (10 à 100 µm). 
+Paroi cellulaire 
+Absente (uniquement une membrane 
+plasmique souple). 
+Présente (paroi rigide composée de 
+cellulose). 
+Chloroplastes 
+Absents. 
+Présents (permettent la 
+photosynthèse). 
+Vacuole 
+Petites et nombreuses (ou parfois 
+absentes). 
+Une seule grande vacuole centrale 
+(occupe jusqu'à 90 % du volume). 
+Centrioles / 
+Centrosome 
+Présents (interviennent dans la division 
+cellulaire). 
+Absents chez la majorité des plantes 
+supérieures. 
+Lysosomes 
+Présents (assurent la digestion cellulaire). 
+Rares ou absents (rôle rempli par la 
+vacuole). 
+Réserve énergétique Glycogène (glucide complexe). 
+Amidon (stocké dans les 
+amyloplastes). 
+Mode de nutrition 
+Hétérotrophe (dépend de la matière 
+organique externe). 
+Autotrophe (produit sa propre matière 
+organique via la lumière). 
+Communications 
+intercellulaires 
+Jonctions cellulaires (serrées, 
+communicantes, desmosomes). 
+Plasmodesmes (canaux traversant la 
+paroi cellulaire). 
+Organites communs 
+Noyau, mitochondries, réticulum 
+endoplasmique, appareil de Golgi, 
+ribosomes, cytosquelette. 
+Noyau, mitochondries, réticulum 
+endoplasmique, appareil de Golgi, 
+ribosomes, cytosquelette. 
+ 
+ 
+Figure 6 : Représentation schématique de la cellule bactérienne 
+ 
+
+
+--- PAGE 21 ---
+20 
+ 
+ 
+  
+                                   Figure 7 : Cellule eucaryote animale  
+   
+  
+  
+Figure 8 : Cellule eucaryote végétale 
+  
+  
+  
+ 
+   
+Figure 9 : Cellule acaryote virus 
+
+
+--- PAGE 22 ---
+21 
+ 
+ 
+  
+ 
+La composition chimique d'une cellule vivante standard se divise en deux grandes catégories : les 
+constituants inorganiques (ou minéraux) et les constituants organiques. 
+I- Constituants inorganiques 
+Ce sont les molécules qui ne contiennent pas de squelette de carbone d'origine biologique. 
+ L'eau (environ 70 % à 80 %) de la masse cellulaire totale 
+Rôle : C'est le solvant universel de la cellule. Elle sert de milieu pour toutes les réactions biochimiques 
+(métabolisme), assure le transport des nutriments et des déchets, et participe à la régulation thermique 
+ainsi qu'au maintien de la forme cellulaire (pression de turgescence). 
+ Les ions et sels minéraux (environ 1 % de la masse totale) 
+Éléments principaux : Potassium, Sodium, Calcium, Magnésium, Chlorure, Phosphates. 
+Rôle : Ils maintiennent l'équilibre osmotique et le pH de la cellule. Ils sont indispensables à la conduction 
+des signaux électriques (influx nerveux) et agissent comme cofacteurs pour activer de nombreuses 
+enzymes. 
+ 
+II- Constituants organiques (Biomolécules) 
+Ces macromolécules carbonées constituent la "matière sèche" et active de la cellule. 
+ Protéines (environ 15 %) 
+Rôle : Ce sont les ouvrières de la cellule. Elles ont un rôle structural (architecture de la cellule via le 
+cytosquelette), catalytique (les enzymes qui accélèrent les réactions chimiques), et de 
+transport/signalisation (canaux membranaires, récepteurs d'hormones). 
+ Lipides (environ 2 %) 
+Rôle : Ils forment la structure de base des membranes cellulaires (phospholipides et cholestérol) sous 
+forme de bicouche, isolant la cellule de son environnement. Ils servent également de réserve d'énergie 
+à long terme et de molécules de signalisation (hormones stéroïdes). 
+ Glucides (environ 2 % de la masse totale) 
+Rôle : Ils sont la source d'énergie primaire et immédiate de la cellule (le glucose). Ils jouent aussi un 
+rôle structural (cellulose chez les végétaux, chitine) et participent à la reconnaissance entre les cellules 
+lorsqu'ils sont fixés sur les membranes (glycoprotéines). 
+ Acides nucléiques (ADN et ARN) (environ 2 % de la masse totale) 
+Rôle : L'ADN stocke l'information génétique héréditaire et dicte le fonctionnement de la cellule. Les ARN 
+servent d'intermédiaires pour traduire cette information et fabriquer les protéines nécessaires. 
+CHAPITRE IV :  CONSTITUANTS CHIMIQUES DE LA CELLULE 
+
+
+--- PAGE 23 ---
+22 
+ 
+ 
+ 
+ 
+Toute cellule, procaryote ou eucaryote, animale ou végétale, est délimitée par une membrane plasmique, 
+elle présente aussi d’autres membranes de structure plus ou moins voisine, appelées sous un terme 
+général membranes intra-cellulaires ou biomembranes ou cytomembranes. La membrane délimitant la 
+cellule est appelée membrane plasmique et les membranes des organites sont appelées par le nom de 
+l’organite concerné: membrane nucléaire, membrane mitochondriale.  
+ 
+I- Structure de la membrane plasmique  
+La membrane cellulaire est une structure qui délimite deux compartiments, le compartiment extracellulaire 
+et le compartiment intracellulaire. Les membranes cellulaires sont des doubles couches 
+phospholipidiques dans lesquelles s’insèrent de manière asymétrique et inhomogène d’autres structures 
+comme les protéines et le cholestérol (Figure 10).  
+      En microscopie électronique on observe une succession de feuillets noirs et blancs sous forme d’une tri-
+lamination (= tristratifié) de la membrane séparés d’un feuillet clair. Formée donc de 3 couches de 75 Å 
+(= 8 nm) d’épaisseur: un feuillet clair de 3 nm (~ 2 fois la longueur d’une chaîne d’acide gras) entouré par 
+2 feuillets sombres de 2,5 nm chacun. Ceci a permis de mettre en évidence la structure en bicouche 
+phospholipidique de la membrane plasmique.  
+ 
+1-1- Composition chimique de la membrane 
+Les membranes sont constituées (en poids sec de membrane) d’environ 40% de lipides, 60% de protéines 
+et 8% de glucides. Tenant en compte la différence de poids existant entre ces classes de molécules, on 
+compte 50 molécules de lipides / molécule de protéine.  
+ Lipides 
+Les lipides sont de trois types les phospholipides, cholestérol et les glycolipides. Les lipides forment le 
+squelette des membranes.  
+a. 
+Les phospholipides: présentent tous une tête hydrophile polaire (phosphate et groupement 
+spécialisé) et une queue hydrophobe ou apolaire (glycérol et acides gras). Ils sont ainsi appelés 
+amphiphiles.  
+b. 
+Le cholestérol: est aussi une molécule amphiphile (queue hydrophobe et d’une fonction alcool 
+hydrophile). Il augmente l’imperméabilité de la bicouche aux molécules hydrophiles et permet de 
+stabiliser les membranes. Il est absent dans les cellules végétales.   
+c. 
+Les glycolipides: sont de deux types, les glycéroglycolipides et les sphingoglycolipides. Ils 
+ressemblent aux phospholipides dans leur composition bien qu’ils soient dépourvus de phosphate. Il est 
+CHAPITRE V :   STRUCTURE ET FONCTIONS DES MEMBRANES BIOLOGIQUES 
+
+
+--- PAGE 24 ---
+23 
+ 
+intéressant de préciser que les glycolipides des membranes des érythrocytes (globules-rouges) 
+définissent le groupe sanguin de l’individu.  
+Le pourcentage de la masse membranaire en lipide au niveau des membranes d’organites intracellulaires: 
+- Noyaux 35%,  
+- Face interne de la mitochondrie 24%,  
+- Réticulum endoplasmique 33%.  
+Organisation lipidiques: Les lipides ont une distribution asymétrique dans les feuillets membranaires. 
+Ils sont aussi très mobiles. Ils peuvent se mouvoir de différentes manières au sein de la membrane: 
+- Rotation, - Diffusion latéral, - Le flip flop (passage d’un feuillet à l’autre.  
+Les monocouches sont des couches dont les têtes hydrophiles sont dirigées vers le milieu aqueux et les 
+queues hydrophobes vers le milieu lipidique.   
+Dans un milieu aqueux les têtes hydrophiles sont dirigées vers l’extérieur de la sphère (surface 
+hydrophile) et les queues hydrophobes sont dirigées vers l’intérieur (cœur hydrophobe). Dans un milieu 
+lipidique la conformation est inverse. Ainsi:   
+-  En milieu aqueux, il y a formation des micelles (forme de gouttelettes rondes).  
+-  En milieu lipidique, il y a formation d'une double couche lipidique.   
+ Protéines 
+La quantité et la qualité des protéines sont très variables d’une cellule à l’autre. Les protéines 
+transmembranaires sont comme les lipides, amphiphiles. Les régions hydrophiles sont exposées à 
+l’environnement aqueux sur les deux faces des membranes.  
+Les protéines peuvent avoir un ou plusieurs domaines transmembranaires. Certaines protéines ne sont 
+associées qu’à un seul côté de la membrane. La grande majorité des protéines transmembranaires sont 
+glycosylées (glycoprotéines). Comme pour les glycolipides, les résidus glycosyls sont ajoutés dans la 
+lumière du Réticulum et de l’appareil de Golgi, c’est la raison pour laquelle, les résidus glycosylés sont 
+toujours présents sur la surface externe de la membrane. Ce qui confère aussi une asymétrie 
+supplémentaire.  
+Il existe deux types de protéines selon leur emplacement dans la membrane:   
+ Protéines intégrées ou intrinsèques: Ce sont les protéines qui se trouvent au sein de la 
+bicouche lipidique. Elles sont de deux types:  
+- Protéines ancrées dans l’un des deux feuillets de la bicouche sans la traverser.  
+- Protéines transmembranaires qui traversent les deux feuillets. Ces protéines sont liées de manière 
+stable à la membrane, équipées d’une hélice α qui leur permet ce passage à travers la membrane. 
+Certaines peuvent avoir plusieurs hélices alpha et ainsi passer plusieurs fois à travers la double 
+couche lipidique (comme les récepteurs à certaines hormones).   
+
+
+--- PAGE 25 ---
+24 
+ 
+ 
+Protéines périphériques ou extrinsèques sont situées soit du côté cytoplasmique soit du côté 
+externe donc et sont ainsi soit entièrement intracellulaire, soit entièrement extracellulaire. Du coté 
+extracellulaire, certaines protéines peuvent être glycosylées.  
+Origine des protéines   
+a. Protéines synthétisées par des ribosomes libres: Ils synthétisent des protéines qui restent dans le 
+cytosol ou résidentes et des protéines destinées à être importées dans le noyau (protéines ribosomales). 
+b. Protéines synthétisées par des ribosomes liés (RER): Ils synthétisent des protéines sécrétoires et 
+membranaires.   
+  
+ Glucides 
+Au niveau de la membrane les glucides n’existent pas à l’état libre, ils sont liés à des protéines, par des 
+liaisons N-glycosidiques (le plus souvent) et des liaisons Oglycosidiques, et qui forme de petites 
+glycoprotéines ou de protéoglycanes. Il existe aussi une petite partie sous forme de glycolipides 
+(gangliosides).  
+Les glucides membranaires peuvent avoir plusieurs rôles:   
+- Ils assurent la reconnaissance des cellules adjacentes.   
+- Ils interviennent aussi dans les phénomènes de pénétrabilité de vésicules et vacuoles (pinocytose et 
+phagocytose).  
+- Les chaines glucidiques raccrochées à des protides ou des lipides membranaires.  
+L’ensemble forme le glycocalyx (= le Cell-coat ou revêtement fibreux ou un manteau cellulaire) cette 
+couche est donc de nature glycoprotéique.  
+- Les glucides sont des déterminants antigéniques. Il s’agit des différents antigènes présents 
+sur la surface des globules rouges (A, B et AB).  
+ 
+1-2- Propriétés de la membrane plasmique  
+ 
+La compartimentation (séparation de l’extérieur et l’intérieur de la cellule).  
+ 
+Les échanges d’information avec d’autres cellules (récepteurs hormonaux, jonctions gap).  
+ 
+Le transport des ions, protéines, sucres graisses, etc.  
+ 
+Les mouvements cellulaires (endocytose-exocytose).  
+ 
+Les phénomènes de reconnaissance (antigène de surface).  
+ 
+L’asymétrie membranaire.  
+ 
+La fluidité membranaire: les lipides sont construits d’acides gras saturés et insaturés   
+(une forte concentration d’acide gars saturés augmente la rigidité de la membrane, alors que le 
+contraire augmente la fluidité. A 37°C la membrane est très fluide).   
+
+
+--- PAGE 26 ---
+25 
+ 
+ 
+  
+Figure 10: Structure de la membrane plasmique  
+  
+  
+  
+           
+  
+  
+Figure 11: Ultrastructure d’une membrane plasmique           
+                                                             
+II- Echanges membranaires  
+La membrane plasmique est perméable aux lipides, mais non aux molécules polaires dont les solutés: 
+les ions, les sucres, etc. Ces solutés ne peuvent librement équilibrer leurs concentrations dans les 
+volumes aqueux situés de part et d'autre de la membrane. Néanmoins, l'eau, molécule polaire, peut 
+traverser librement dans les deux sens en empruntant des canaux spécifiques transmembranaires 
+appelés: les aquaporines. La membrane plasmique ne constitue donc pas une barrière à la diffusion de 
+l'eau et des lipides: ces molécules traversent la membrane par perméation. Ce passage se fait très 
+lentement et sans autre source d'énergie que, la différence de concentration entre le cytoplasme et 
+l'extérieur de la cellule.  
+Les fonctions d’échanges sont de deux types:  
+2-1- Echange perméatif 
+Il permet le passage de petites molécules à travers la membrane plasmique, ce qui correspond à la 
+perméabilité membranaire. Ces échanges n’impliquent pas de déformation de la membrane.  
+
+
+--- PAGE 27 ---
+26 
+ 
+ 2-2- Echange cytotique 
+Il concerne des molécules beaucoup plus grosses et impliquent nécessairement une déformation de la 
+membrane plasmique. Il s’agit de l’endocytose et de l’exocytose.  
+La diffusion (perméabilité, transport) peut prendre deux formes: passive et active.  
+ 
+2-2-1 Le transport passif ou diffusion passive 
+Il se fait sans formation de vésicules, sans consommation d’énergie et en fonction du gradient de 
+concentration de la molécule transportée. On distingue deux types: La diffusion simple et la diffusion 
+facilitée.  
+ Diffusion simple  
+C'est le processus par lequel une substance passe d'un compartiment à un autre à travers la partie 
+lipidique de la membrane plasmique (pas d’intervention des protéines).   
+C’est un phénomène purement physico-chimique. Cette diffusion intéresse les molécules liposolubles (= 
+lipophile) :  
+* Plus la molécule est apolaire (ions) plus elle ne va pas passer.  
+* Plus la molécule est de petite taille plus elle passe (acide gras, les stéroïdes, alcool, O2…).   
+L’eau en revanche est la molécule la plus lipophobe. Cependant, elle arrive à passer la membrane car 
+elle est très petite. On parle d’un phénomène : l’osmose entre le milieu hyper et le milieu hypotonique. 
+Le phénomène s’arrête lorsqu’arrive l’état d’équilibre de la molécule, l’isotonie.  
+  
+ Diffusion facilitée  
+Elle concerne la perméabilité de diverses molécules polaires qui passent à travers la membrane 
+plasmique sous l'effet du gradient électrochimique (du milieu où elles sont le plus [+] vers le milieu de leur 
+plus faible [-] et sans dépense énergétique. Ces substances sont prises en charge soit, par des protéines 
+porteuses (= transporteurs, perméases), soit par un canal ionique lorsqu’il s’agit d’ions à transportés.   
+Le transport à travers la membrane peut être du type uniport, canal qui permet le passage qu’une seule 
+molécule (Na+, Ca2+ …) à la fois et dans un seul sens.   
+S’il concerne le passage de 2 molécules simultanément ; il est de type symport, canal qui permet le 
+passage d’ions et de molécules (glucose/Na+) ou d’ions entre eux dans le même sens. Et antiport, canal 
+qui permet le passage d’ions et de molécules ou d’ions entre eux (Na+/Ca2+) dans des sens opposés 
+(Figure 12).  
+Type de protéines porteuses: Contrairement au mécanisme de perméation, une protéine transporteuse 
+possède un site d'un côté de la membrane pour fixer ce qui entre ou sort: le soluté ou le ligand.   
+
+
+--- PAGE 28 ---
+27 
+ 
+S'ils sont tous deux présents en quantité suffisante pour avoir une chance de se rencontrer, le ligand 
+traverse la membrane, empruntant un canal (= tunnel, pore, chemin) membranaire:  
+Les protéines transmembranaires appelées perméases qui vont lier d’une manière spécifique la 
+molécule à transporter. Les protéines qui vont changer de conformation libèrent la molécule à transporter 
+de l’autre côté de la membrane. Ces protéines sont qualifiées de protéines Ping-Pong qui soit, elles 
+s’ouvrent vers l’intérieur ou l’extérieur de la cellule en changeant de conformation:  
+- 
+Dans l’état Ping, elles sont tournées vers l’intérieur de la cellule.  
+- 
+Dans l’état Pong, elles sont orientées vers le milieu extracellulaire (Figure 13).  
+Les canaux ioniques (= voltaïques) dont le fonctionnement dépend du potentiel de la membrane. Cette 
+dernière est polarisée, le feuillet externe est électropositif alors que le feuillet interne est électronégatif. 
+Une inversion de cette polarisation peut induire l’ouverture ou la fermeture des canaux. Les plus courants 
+des canaux (c’est des protéines de types ancrées) sont: les canaux à Na+, à K+, à Ca2+ dont le transport 
+se fait selon leur gradient électrochimique et ne réclame pas d’énergie (Figure 14).   
+ 
+2-2-2 Transport actif 
+Il permet des échanges avec consommation d’une source d'énergie, l'ATP. Les pompes (protéines 
+transmembranaires) sont capables de sélectionner certaines molécules ou ions afin de les faire entrer 
+ou les faire sortir de la cellule. Trois types de transports actifs sont bien connus:   
+ La pompe Na+/K+ intervenant au niveau des hématies.   
+ La pompe Ca2+ permettant la contraction musculaire.   
+ Et la pompe H+ dont l'importance est dans la récupération de l'énergie de la respiration (chapitre la 
+mitochondrie).  
+Exemple: La pompe Na+/ K+ ATPase  
+Par expérience on sait que la concentration intra du K+ est toujours > à la concentration extra et que la 
+concentration intra du Na2+ est < à la concentration extra. Les échanges perméatifs tendent à ramener 
+l’équilibre mais les proportions décrites sont conservés grâce au fonctionnement de la pompe Na-K. La 
+pompe agit en pompant 2 ions K+ de l’extérieur vers l’intérieur et en enlevant 3 ions Na+ du milieu 
+intracellulaire vers le milieu extracellulaire et par hydrolyse de l’ATP. L’échange réalisé est de type 
+antiport. La pompe fonctionne d’après le même système que les protéines Ping-Pong (Figure 15).  
+  
+  
+  
+  
+
+
+--- PAGE 29 ---
+28 
+ 
+ 
+  
+Figure 12: Types de transporteurs 
+  
+   
+ 
+  
+Figure 13: Protéines (Ping-Pong)  
+  
+  
+   
+  
+Figure 14: Protéines canaux ioniques  
+  
+  
+
+
+--- PAGE 30 ---
+29 
+ 
+ 
+  
+Figure 15: Pompe Na+/K+ 
+  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+--- PAGE 31 ---
+30 
+ 
+ 
+ 
+ 
+I. Généralités sur le système endomembranaire  
+Le système endomembranaire (SEM) est un système de compartiments intracellulaire.  Il représente 
+environ 20 % du volume total cellulaire. Les composants du SEM communiquent entre eux grâce à un 
+système d’adressage mettant en jeu des protéines spécifiques. Il est formé par un ensemble d’organites, 
+de tubules, de vésicules, de sac aplatis (citernes) qui sont tous limités par une membrane:  
+ Noyau (l’enveloppe nucléaire),  
+ Reticulum endoplasmique,  
+ Appareil de Golgi,  
+ Lysosomes (Endosomes),   
+ Autres vésicules: grains de sécrétion, vacuoles…  
+Les mitochondries, chloroplastes, les péroxysomes ne font pas parties du SEM. Il s’agit de compartiment 
+clos.  
+Le SEM assure plusieurs fonctions:  
+ Synthèse de diverses molécules,  
+ Transport des molécules produites,  
+ Sécrétion et stockage,  
+ Dégradation des substances toxiques.  
+Ces rôles permettent de mettre en place un transport des molécules qui s’effectue à partir d’un 
+compartiment donneur (RER/REL) et se déplacent vers un compartiment accepteur (vésicules). Il s’agit 
+du flux antérograde (ou vectoriel permanent).   
+II- Réticulum Endoplasmique (RE)  
+Il s’agit d’un réseau très développé, sa surface et volume varié selon l’activité cellulaire. Il occupe de 10-
+20 % du volume cellulaire et comporte 50% de membranes. Il est composé de 30% de lipides, 70% de 
+protéines et quantité de glucides négligeable. Le cholestérol est présent mais en moindre quantité (ce 
+qui implique une grande fluidité des membranes). Système polymorphe en continuité avec l’enveloppe 
+nucléaire et limité par une seule membrane. Il est constitué de compartiment formé d’un seul sac fermé. 
+Il existe deux types de RE, le RER et le REL (Figure 16):  
+ 
+Le RER (Réticulum Endoplasmique Rugueux) ou REG (Réticulum Endoplasmique Granuleux), 
+dont la surface externe est tapissée de ribosome. Il est aussi appelé également l’ergastoplasme.  
+ 
+Le REL (Réticulum Endoplasmique Lisse) ou REA (agranulaire): pas de ribosome sur sa surface 
+membranaire.  
+ 
+CHAPITRE VI :   SYSTÈME ENDOMEMBRANAIRE 
+
+
+--- PAGE 32 ---
+31 
+ 
+2-1- RER (ou Ergastoplasme) 
+Les citernes du RER communique entre-elles via le bourgeonnement de vésicule et avec l’enveloppe 
+nucléaire:  
+Rôles du REG   
+ Synthèse, translocation et maturation de protéines membranaires et secrétées.  
+ Début de la glycosylation (la N-glycosylation) des protéines.  
+ Transport et migration avec adressage des protéines vers soit, la membrane plasmique ou vers les 
+vésicules sécrétoires ou les lysosomes.  
+2-2- REL 
+Il est en continuité avec le REG. Il est l’une des sources possibles de membranes pour le RER.   
+Rôles du REL   
+ Synthèse et assemblages des phospholipides membranaires, de cholestérol et ses dérivés.   
+ Stockage et libération du Ca2+ à l’aide de la pompe (ATPase) et de protéines  
+(Calsequestrine) dans le muscle. L’ouverture des canaux calciques cytosoliques commande la 
+contraction musculaire. Ce RE prend le nom du réticulum sarcoplasmique (RES).  
+ Détoxification se fait dans le foie. Sur la membrane du REL se trouve  des enzymes comme le 
+cytochrome P450 qui transforment certaines molécules (pesticides, médicaments…) en abaissant 
+leur toxicité (par hydroxylation) et qui pourront par la suite être éliminées (sous forme de sueurs, 
+larmes, urines).  
+ Synthèse de stéroïdes   
+ 
+Figure 16 : Réticulum Endoplasmique 
+ 
+ 
+ 
+
+
+--- PAGE 33 ---
+32 
+ 
+III- Appareil de Golgi  
+3-1- Structure 
+C’est l’organite le plus proche du noyau et des centrioles pour les cellules polarisées et périnucléaires 
+respectivement. Il est composé d’un ensemble de dictyosomes. C’est un ensemble d’empilement de 
+saccules aplatis (3 à 10), parallèles. Il est dépourvu de ribosomes mais possède des vésicules de deux 
+types ayant un diamètre moyen de 50 nm: vésicules de transition et vésicules ou grains de sécrétion 
+(Figure 16). Les différents dictyosomes de l’appareil de Golgi d’une cellule communiquent entre eux alors 
+que leur nombre varie en fonction du type cellulaire. Le dictyosome est polarisé, il est organisé en 3 
+régions fonctionnelles:  
+ Une face Cis (proximale ou de formation) d’aspect convexe et qui est en face du RER. 
+Présence aussi de vésicules de transition de part et d’autre du saccule. Ces vésicules 
+transportent des molécules du RE vers les saccules de la face Cis-Golgien. Au niveau de cette 
+face se fait la phosphorylation des oligosaccharides.   
+ Une région médiane, entre les deux faces, appelée Trans-Médian. On trouve des enzymes qui 
+peuvent accrochés du l’enzyme N-Acetylglutamic acid  (Glu-nac) et des enzymes qui enlèvent le 
+mannose, les mannosidases.  
+ Une face Trans (distale ou de maturation), concave et diriger vers la membrane plasmique. 
+C’est le Réseau-Trans-Golgien. On peut trouver des enzymes responsables de l’addition de 
+galactose et de soufre. Dans ce cas on parle de sulfatation des protéines. Et également des 
+phosphatases. Les saccules Golgiens se forment soit:   
+ Par fusion de vésicules provenant de RE à la face Cis de chaque dictyosome, puis, progressent vers 
+la face Trans où ils disparaissent sous forme de vésicules Golgiennes ou de sécrétions.  
+ Soit, il s’agit de structures fixes entre lesquelles un ballet de vésicules assurent le transport de 
+vésicules de la face Cis vers le Golgi médian, puis, du médian vers la face Trans.  
+3-2- Rôles de l’appareil de Golgi  
+ Transformation par modifications post-traductionnelles des protéines et des lipides qui se font 
+dans le Trans-Golgi et se poursuivent dans les grains de sécrétion, telles que: clivages 
+protéolytiques, phosphorylations. Ces transformations conduisent à la formation de molécules 
+biologiquement actives.  
+ Concentration et tri des protéines et des lipides pour leur destination finale, soit vers la     
+membrane plasmique soit vers le système endo-lysosomial.  
+ L’assemblage des lipoprotéines (lipides plus protéines).  
+ 
+
+
+--- PAGE 34 ---
+33 
+ 
+ La sulfatation c’est la modification post-traductionnelle qui ajoute un groupement sulfate     
+(SO42-) à une tyrosine grâce aux sulfotransférases. Le but de la sulfatation est d'activer les 
+enzymes.   
+ La O-Glycosylation (résultent d'un ajout d'une chaîne glycosylée sur un résidu sérine ou   
+thréonine). Egalement greffe de sucre sur certains lipides avec synthèse de sphyngolipides.  
+ Formation de vésicules destinées à l’exocytose constitutive et régulée.  
+ Formation de prolysosomes qui vont contenir les enzymes, qui par la suite vont fusionner avec 
+le système endomembranaire (endosome) pour constituer des lysosomes.  
+  
+ 
+  
+Figure 17: Structure de l’appareil de Golgi 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+--- PAGE 35 ---
+34 
+ 
+IV- Lysosomes 
+Ce sont les centrales de recyclage de la cellule. 
+Structure : Vésicules sphériques contenant des hydrolases acides (enzymes actives à pH environ 4,5 
+- 5. 
+Fonction : Dégradation des macromolécules issues de l'endocytose ou de l'autophagie. 
+ Lysosomes primaires: "purs", ne contiennent que des enzymes lytiques; 
+ Lysosomes secondaires: hydrolases et substances en digestion après:  
+ hétérophagie = endocytose (pino- ou phago- cytose)  
+ autophagie = digestion d'une portion du cytoplasme. 
+ 
+V- Endosome 
+Un organite en forme de vésicule, hétérogène de taille (60-400 nm).  C’est un souscompartiment des 
+cellules eucaryotes délimité par une membrane.   
+5-1- Critères fonctionnels   
+ 
+L’endosome est un carrefour et une interface essentielle du système endomembranaire entre: la 
+membrane plasmique, l'appareil de Golgi trans, les lysosomes et le cytosol.   
+ 
+Il peut être une vésicule d'endocytose issu de la membrane plasmique, ou une vésicule de transport 
+à cage de clathrine en provenance de l'appareil de Golgi trans.   
+ 
+L’endosome se distingue selon son pH interne : 
+ - un endosome précoce à pH 7,4 ; 
+ - un endosome tardif à pH 6,5.   
+Les endosomes précoces: constitue un compartiment cellulaire sous-membranaire qui effectue un tri 
+sur la voie endocytaire: des vésicules d’endocytoses issues d’une endocytose spécifique comportent 
+dans leur membrane des récepteurs fixant des ligands. Ces vésicules sont adressées à un endosome 
+précoce ; là, les ligands séparés des récepteurs, et les récepteurs sont recyclés vers la membrane. Le 
+reste est transporté vers les endosomes tardifs, puis vers les lysosomes secondaires.  
+Ces endosomes précoces peuvent:  
+- 
+Evoluer en endosomes tardifs par l'apport d'hydrolases des vésicules de transport en   
+provenance de l'appareil de Golgi trans,  
+- 
+Etre recyclés pour rejoindre la membrane plasmique et être exocytés, 
+- 
+Etre adressés à l'appareil de Golgi trans.  
+Les endosomes tardifs: Sont formés par les endosomes précoces. Ils peuvent aussi incorporer des 
+molécules directement du cytosol. Ces endosomes sont:  
+
+
+--- PAGE 36 ---
+35 
+ 
+- 
+Evoluer en lysosomes par l'apport d'hydrolases des vésicules de transport en provenance de 
+l'appareil de Golgi trans, en formant un organite hybride.  
+- 
+L'endolysosome, recycler leur contenu:   
+ *dans le cytosol (ex: les métabolites des hydrolyses)  
+ *vers la membrane plasmique pour être exocyté.  
+  
+                           
+  
+  
+  
+                                              Figure 18: Système lysosomal  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+--- PAGE 37 ---
+36 
+ 
+ 
+ 
+ 
+ 
+I- Mitochondrie  
+ 
+1-1- Définition  
+Le chondriome d'une cellule est l'ensemble des 300 à 800 mitochondries (jusqu'à 2500 dans une cellule 
+du parenchyme du foie) qui constituent jusqu'à 25 % de la masse cellulaire. Chez les eucaryotes, la 
+mitochondrie est le siège principal de la synthèse d'ATP, de la respiration cellulaire et de la production 
+énergétique. Les mitochondries (du grec mitos, fil et chondros, grain) découvertes en 1866, sont des 
+organites intracellulaires.  
+1-2- Structure et morphologie   
+ Au microscope optique 
+Elle à une forme en bâtonnets. Sa taille variée de 0.5 à 1 µm de diamètre, avec une longueur 1 à 3 µm. 
+Elle est localisée uniformément dans le cytoplasme, autour du noyau ou à la périphérie cellulaire. Soit 
+elle est unique, ou par milliers par cellule (comme dans les hépatocytes). Ces paramètres varient selon 
+la position des mitochondries dans la cellule, la pression osmotique, le pH, l’activité de la cellule et le 
+besoin énergétique de la cellule.  
+ Au microscope électronique 
+Son aspect morphologique: Un compartiment interne appelée la matrice mitochondriale isolé du 
+cytoplasme de la cellule par une double enveloppe protéolipidique et qui organise entre elles un autre 
+compartiment aqueux appelé l’espace mitochondriale. La membrane interne forme des replies 
+appelés les crêtes. Leur nombre semble correspondre aux besoins énergétiques de la cellule.              
+ Enveloppe mitochondriale 
+Elle est formée par la membrane externe et interne, séparée par un espace mitochondrial:  
+a. La membrane externe: Contient 60% de protéines et 40% de lipides. La membrane est très perméable 
+aux molécules < à 3500 à 5000 Da, car elle contient en abondance une protéine globulaire appelée 
+porine (transporteur ou perméase).  
+b. La membrane interne: Elle comporte 75% de protéines pour seulement 25% de lipides. On trouve 
+des protéines de trois types : les protéines de transport de molécules (comme les perméases), des 
+protéines de transport d'électrons (pour oxydoréduction de la chaîne respiratoire), et des enzymes et 
+complexes enzymatiques (en particulier l'ATP Synthase).  
+CHAPITRE VII :  ORGANITES CONVERTISSEURS D’ENERGIE 
+
+
+--- PAGE 38 ---
+ 
+   
+  
+ L’espace matriciel: Cet espace limité en dehors par la membrane interne, finement granuleuse, 
+referme:  
+- Des ADN circulaires; des mitoribosomes (différents des ribosomes de la cellule), des granules 
+denses dont des précipités de phosphate de calcium.  
+- Toutes les enzymes impliquées dans la respiration, dans le cycle de Krebs et la βoxydation des 
+acides gras et dans la synthèse des protéines mitochondriales.  
+  
+1-3- Génome mitochondrial  
+L’organisation du génome mitochondrial l’ADNmt est comparable au nucléoide (chromosome bactérien). 
+Sa composition de base est différente de celle de l’ADNn de la cellule. L’ADNmt a une particularité, il est 
+exclusivement d’origine maternelle.  La plupart des protéines sont synthétisées dans le cytoplasme à 
+partir du patrimoine génétique de la cellule, puis importée à l’intérieur de la matrice grâce aux chaperons. 
+Néanmoins une partie des protéines est directement synthétisées dans la matrice par les mitoribosomes, 
+à partir de l’ADNmt.  
+ 
+1-4- Fonction des mitochondries  
+- Production d’énergie (ATP) : Elle assure la respiration cellulaire aérobie. En utilisant l'oxygène 
+et les nutriments (glucose, acides gras), elle synthétise l’adénosine triphosphate (ATP), qui fournit 
+plus de 90 % de l'énergie nécessaire au fonctionnement des organes.  
+- Apoptose (mort cellulaire programmée) : Elle régule la destruction des cellules endommagées 
+ou inutiles en libérant des protéines spécifiques (comme le cytochrome c).  
+- Régulation du calcium : Elle stocke et libère des ions calcium (Ca²⁺), participant ainsi à la 
+signalisation cellulaire.  
+- Métabolisme et synthèse : Elle intervient dans la fabrication de certaines molécules 
+essentielles, telles que des hormones stéroïdiennes et des phospholipides, ainsi que dans la gestion 
+du stress oxydatif.  
+ 
+ 
+
+
+--- PAGE 39 ---
+ 
+   
+  
+ 
+  
+Figure 18: Structure de la mitochondrie 
+  
+ 
+  
+Figure 19: Fonction des mitochondries 
+
+
+--- PAGE 40 ---
+ 
+39 
+ 
+II- Chloroplastes 
+Les cellules végétales contiennent les plastes, des organites caractéristiques limités par deux membranes, 
+contenant un stroma, un ADN capable de se diviser à l'intérieur de la cellule. 
+Le chloroplaste est un organite spécifique des cellules végétales. Il est séparé du cytoplasme par une double 
+membrane, deux membrane séparées par un espace inter-membranaire. Il est constitué d’un empilement de 
+thylacoïdes qui baigne dans le stroma (Liquide intra-chloroplastique). La photosynthèse à lieu dans le 
+chloroplaste au niveau des photosystèmes ancrés dans les membranes des thylacoïdes.  
+La chlorophylle qui donne la couleur verte aux végétaux fait partie des photosystèmes et à pour rôles de 
+capter la lumière du soleil pour la convertir en énergie chimique   
+ 
+2-1- Structure  
+Un chloroplaste est composé d'une double membrane isolant un liquide, le stroma, du contenu cellulaire, le 
+hyaloplasme. Un système membranaire, issu de la membrane interne, forme un ensemble de longs sacs 
+aplatis, les thylakoïdes, baignant dans le stroma. L'empilement des thylakoïdes porte le nom de granum. 
+Dans le stroma on trouve de l'ADN, des ribosomes, des globules lipidiques (qui permettent la construction 
+des membranes des thylakoïdes) ainsi que certaines fois des grains d’amidon.  
+Le stroma est le lieu où se déroulent les différentes étapes chimiques de la photosynthèse. Les chloroplastes 
+produisent aussi des protéines grâce à l'apport de leur propre ADN transmettant l'information génétique 
+nécessaire.  
+2-2- Forme 
+Chez les algues, les chloroplastes sont soit rubanés, en étoile, etc… Chez les végétaux supérieurs, les 
+chloroplastes sont ovoïdes ou lenticulaires, petites (1 à quelques µ) et nombreux.  
+2- 3- Fonction   
+- La fonction chlorophyllienne ou assimilation chlorophyllienne ou photosynthèse est une 
+caractéristique fondamentale des végétaux certaines bactéries et protistes en pratiquent une forme 
+semblable.  
+- Synthèse de glucides (assimilats) à partir de l’eau, du CO2 atmosphérique  et de l’énergie solaire au 
+niveau d’un pigment (chlorophylle) situé dans les tissus chlorophylliens (principalement les feuilles 
+pour les végétaux supérieurs). La réaction libère de l’O2 dans l’atmosphère et de l’eau résiduelle.  
+- Les organismes photosynthétiques sont pratiquement les seuls capables d’utiliser directement 
+l’énergie solaire.  
+- La photosynthèse est donc un acte photochimique  
+  
+6 CO2  + 6 H2O + énergie lumineuse → C6H12O6 (glucose) + 6 O2 
+
+
+--- PAGE 41 ---
+ 
+40 
+ 
+Les deux phases de la photosynthèse :  
+- La phase lumineuse: Permet de capter l’énergie des rayons lumineux et de transformer en énergie 
+chimique (NADPH2, ATP…) au niveau des molécules photoréceptrices dont la plus importante est la 
+chlorophylle. Les molécules photoréceptrices, localisées sur la membrane externe des thylakoïdes, 
+baignent dans le stroma. L'intérieur des thylakoïdes est constitué des principaux pigments 
+photosynthétiques (chlorophylle, caroténoïdes et phycobilines) et des protéines responsables du 
+transport électronique.  
+- La phase obscure (cycle de Calvin): Est la phase chimique à proprement parler, elle aboutit à la 
+synthèse de glucides grâce à l’énergie chimique emmagasinée lors de la phase lumineuse (NADPH2, 
+ATP…), la photolyse de l’eau et le CO2.  
+Tout ce processus nécessite des catalyseurs (Mn2+, Cl- …). Les glucides produits par la photosynthèse 
+servent soit directement comme pourvoyeur d’énergie (mitoses, méiose, absorption racinaire…) soit 
+constituent des réserves après polymérisation (amidon…).  
+  
+ 
+  
+  
+Figure 20: Structure d’un chloroplaste 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+--- PAGE 42 ---
+ 
+41 
+ 
+ 
+ 
+Le noyau interphasique est l'organite caractéristique des cellules eucaryotes. Il abrite l'information génétique 
+(ADN) et coordonne les activités cellulaires, de la transcription à la réplication, avant de subir un remaniement 
+complet au cours de la division cellulaire. 
+I- Noyau Interphasique : Structure et Organisation 
+Le noyau en interphase (hors période de division) est délimité par une enveloppe complexe et contient le 
+nucléoplasme, la chromatine et le nucléole. 
+1-1- Enveloppe Nucléaire 
+L'enveloppe nucléaire sépare le matériel génétique du cytoplasme. Elle est composée de plusieurs 
+éléments :  
+- Membrane nucléaire externe (MNE) : En continuité directe avec le réticulum endoplasmique 
+granuleux (REG), elle est également tapissée de ribosomes sur sa face cytoplasmique. 
+- (Espace périnucléaire : Espace de 20 à 40 nm situé entre les deux membranes, en continuité avec 
+la lumière du REG. 
+- Membrane nucléaire interne (MNI) : Tapissée sur sa face interne par la lamina nucléaire. 
+- Lamina nucléaire : Réseau de filaments intermédiaires (composé de lamines A, B et C) qui 
+maintient la forme du noyau, ancre la chromatine périphérique et participe à la 
+désorganisation/réorganisation du noyau lors de la mitose. 
+- Complexes de pores nucléaires (CPN) : Structures macromoléculaires perforant l'enveloppe 
+(environ 3000 à 4000 par noyau) contrôlant le transport bidirectionnel de molécules : 
+Transport passif : Petites molécules et ions (< 40-50 kDa). 
+Transport actif : Macromolécules (protéines nucléaires, ARN).  
+ 
+1-2- Nucléoplasme et la Matrice Nucléaire 
+Le nucléoplasme est le gel fluide du noyau contenant des ions, des nucléotides et des enzymes. La matrice 
+nucléaire (ou nucléosquelette) sert de charpente insoluble pour organiser les boucles de chromatine. 
+ 
+1-3- Chromatine : Organisation de l'ADN 
+La chromatine correspond à l'ADN associé à des protéines structurales (histones) et non-histones. 
+Le Nucléosome : L'unité fondamentale d'enroulement. L'ADN s'enroule (1,65 tour) autour d'un octamère 
+d'histones (2x H2A, H2B, H3, H4) formant la structure en « collier de perles » (fibre de 10 nm). 
+Niveaux de compaction : La fibre de 10 nm se compacte en fibre de 30 nm (grâce à l'histone H1), puis en 
+boucles de 300 nm ancrées à la matrice nucléaire. 
+CHAPITRE VIII :  NOYAU ET CYCLE CELLULAIRE 
+
+
+--- PAGE 43 ---
+ 
+42 
+ 
+Il existe deux types de chromatine : 
+- Euchromatine : Décondensée, transcriptionnellement active. 
+- Hétérochromatine : Condensée, inactive. On distingue l'hétérochromatine constitutive (toujours 
+condensée, ex: centromères, télomères) et facultative (gènes éteints selon le type cellulaire). 
+ 
+1-4-  Nucléole 
+Le nucléole est une structure dense, non délimitée par une membrane, visible au microscope optique. 
+Fonction principale : Lieu de transcription des ARN ribosomiques (ARNr) et d'assemblage des sous-unités 
+des ribosomes. 
+Organisation : Structuré autour des NOR (Régions Organisatrices du Nucléole) portées par les 
+chromosomes acrocentriques. Il contient un centre fibrillaire (transcription), un composant fibrillaire dense 
+(maturation des ARNr) et un composant granulaire (assemblage des pré-ribosomes). 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Figure 21: Structure d’un noyau 
+ 
+II. Le Cycle Cellulaire : Les Grandes Phases 
+Le cycle cellulaire est l'ensemble des étapes qu'une cellule traverse entre sa formation et sa propre division 
+en deux cellules filles. Il se divise en deux grandes périodes : l'Interphase et la Mitose (Phase M). 
+[ Phase G1 ] ---> [ Phase S ] ---> [ Phase G2 ] ---> [ Phase M (Mitose + Cytodiérèse) ] 
+   (Croissance)    (Réplication)     (Préparation) 
+2-1- Interphase 
+Période la plus longue du cycle (90% du temps), caractérisée par une intense activité métabolique. 
+Phase G1 (Gap 1) : Phase de croissance cellulaire active, synthèse d'ARN et de protéines. La cellule vérifie 
+si les conditions environnementales sont favorables à la division. 
+Membrane esterne 
+Membrane interne 
+Espace 
+périnucléaire 
+
+
+--- PAGE 44 ---
+ 
+43 
+ 
+Phase S (Synthèse) : Étape clé de la réplication de l'ADN (la quantité d'ADN passe de 2C à 4C). C'est 
+également le moment de la duplication des centrosomes (centres organisateurs des microtubules). 
+Phase G2 (Gap 2) : Phase de vérification de la réplication de l'ADN et synthèse des protéines nécessaires 
+à la division (ex: tubulines pour le fuseau mitotique). 
+Phase G0 (Quiescence) : Hors du cycle, état de repos prolifératif où la cellule exerce sa fonction 
+différenciée. Cet état peut être réversible ou irréversible (ex: neurones). 
+ 
+2-2- Phase M : La Mitose et la Cytodiérèse 
+La mitose assure la répartition équitable du matériel génétique dupliqué. 
+2-2-1- Prophase  
+Au cours de cette phase, il y a : 
+- condensation progressive de la chromatine en chromosomes individualisés à deux chromatides sœurs. 
+- séparation des deux centrosomes qui migrent vers les pôles opposés de la cellule, initiant la formation du 
+fuseau mitotique. 
+- disparition progressive du nucléole. 
+ 
+2-2-2- Prométaphase  
+Dans cette phase, il y a : 
+- rupture brutale de l'enveloppe nucléaire (phosphorylation des lamines). 
+- Les microtubules du fuseau entrent en contact avec les chromosomes au niveau de structures protéiques 
+appelées kinétochores (situées sur les centromères). 
+ 
+2-2-3- Métaphase  
+Au cours de la métaphase, il y a un alignement parfait des chromosomes sur la plaque équatoriale de la 
+cellule sous l'effet des forces exercées par les microtubules kinétochoriens. 
+ 
+2-2-4- Anaphase  
+A l’anaphase, on assiste à :  
+- Clivage brutal des centromères (grâce à la dégradation de la cohésine par la séparase).  
+- Migration des chromatides sœurs (devenues chromosomes à une chromatide) vers les pôles 
+opposés du fuseau. 
+ 
+2-2-5- Télophase  
+A la télophase, il y a : 
+- Décondensation des chromosomes aux deux pôles. 
+
+
+--- PAGE 45 ---
+ 
+44 
+ 
+- Réformation de l'enveloppe nucléaire autour de chaque lot de chromosomes (déphosphorylation des 
+lamines). 
+- Réapparition des nucléoles. 
+ 
+2-2-6- Cytodiérèse (ou Cytocinèse)  
+Cette phase est caractérisée par la division du cytoplasme. Un anneau contractile d'actine et de myosine se 
+forme sous la membrane plasmique à l'équateur de la cellule, créant un sillon de division qui sépare 
+définitivement les deux cellules filles.  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Figure 22: Différentes phases du cycle cellulaire 
+ 
+ 
+Conclusion sur la mitose 
+ La Mitose permet aux êtres vivants de fabriquer de nouvelles cellules pour grandir, et pour 
+permettre aux organes d’être entretenus.  
+ C’est le processus qui se produit au moment de la fécondation, et ensuite pendant toute la vie. 
+ Le processus de la mitose produit deux nouvelles cellules (des cellules filles) à partir d’une 
+cellule (la cellule mère). 
+Interphase (I) 
+
+
+--- PAGE 46 ---
+ 
+45 
+ 
+NB: La cellule mère commence par doubler ses composants, puis elle se coupe en deux. À la fin du 
+processus, la cellule mère n’existe plus : il y a à sa place deux cellules filles identiques.  
+ 
+                                                         
+ 
+ 
+ 
+ 
+ 
+Figure 23: Résultat de la mitose 
+ 
+ 
+2-3- Méiose 
+La méiose concerne seulement les organes reproductifs. Elle produit les gamètes (ovules et 
+spermatozoïdes). Partant d’une cellule mère contenant 2n = 46 chromosomes (cellule diploïde), elle subit 
+une réplication de l’ADN et devient 4n = 92 chromosomes. Il s’en suit la première division (la division 
+réductionnelle) qui produit deux cellules filles diploïdes à 2n = 46 chromosomes. La deuxième division dite 
+division équationnelle produit un total de quatre cellules filles haploïdes n = 23.  
+ 
+2-3- 1- Méiose I : Division Réductionnelle 
+Elle sépare les chromosomes homologues d’une paire. C'est l'étape clé où la ploïdie est divisée par deux 
+(passage de 2n à n). 
+ Prophase I 
+C'est la phase la plus longue, la plus complexe et la plus cruciale de la méiose. Elle est traditionnellement 
+divisée en 5 stades successifs : 
+- Leptotène : Individualisation des chromosomes. La chromatine commence à se condenser et les 
+chromosomes deviennent visibles sous forme de filaments fins. 
+- Zygotène : Appariement des chromosomes homologues. Les chromosomes homologues s'alignent 
+côte à côte de façon très précise. Cet appariement (synapsis) est stabilisé par une structure protéique 
+appelée le complexe synaptonémal. Les paires formées sont appelées des bivalents ou des 
+tétrades (car formées de 4 chromatides). 
+- Pachytène : Le Brassage Intrachromosomique (Crossing-over). Les chromosomes sont 
+fortement condensés. Des enjambements ou crossing-over se produisent : des portions de 
+
+
+--- PAGE 47 ---
+ 
+46 
+ 
+chromatides non-sœurs s'échangent au niveau de points de contact appelés chiasmas. Cela crée de 
+nouvelles combinaisons d'allèles. 
+- Diplotène : Séparation progressive des chromosomes homologues. Le complexe synaptonémal se 
+dissout, mais les chromosomes restent intimement liés au niveau des chiasmas. 
+- Diacinèse : Condensation maximale. Le nucléole disparaît, l'enveloppe nucléaire se fragmente et le 
+fuseau mitotique (méiotique) commence à se former. 
+ 
+ Métaphase I 
+Les paires de chromosomes homologues (bivalents) s'alignent sur la plaque équatoriale de la cellule. 
+Particularité majeure : Contrairement à la mitose, les kinétochores de chaque chromosome frère pointent 
+vers le même pôle. Les deux chromosomes d'une paire sont connectés aux pôles opposés du fuseau. 
+ 
+ Anaphase I 
+Séparation des chromosomes homologues. Les chiasmas se rompent. 
+Chaque chromosome double (formé de deux chromatides sœurs) migre vers un pôle opposé de la cellule, 
+tracté par les microtubules du fuseau. 
+Le Brassage Interchromosomique : La migration de chaque chromosome d'une paire vers l'un ou l'autre 
+pôle se fait de manière totalement aléatoire et indépendante pour chaque paire. 
+ 
+ Telophase I et Cytodiérèse I 
+Les chromosomes arrivent aux pôles de la cellule. 
+Une enveloppe nucléaire peut se reformer transitoirement selon les espèces. 
+La cytodiérèse divise le cytoplasme, donnant naissance à deux cellules filles haploïdes (n) chromosomes 
+à 2 chromatides). 
+ 
+ Intercinèse 
+Il s'agit d'une courte phase de transition entre les deux divisions. Il n'y a absolument aucune réplication de 
+l'ADN durant l'intercinèse. 
+ 
+2-3- 2- Méiose II : Division Équationnelle 
+Elle ressemble fortement à une mitose classique, mais s'effectue sur des cellules haploïdes. Son but est de 
+séparer les chromatides sœurs. 
+Prophase II 
+Les enveloppes nucléaires (si elles s'étaient reformées) se désintègrent à nouveau. 
+
+
+--- PAGE 48 ---
+ 
+47 
+ 
+Un nouveau fuseau de division se forme dans chacune des deux cellules perpendiculairement au premier 
+fuseau. 
+Les chromosomes (toujours formés de deux chromatides) se condensent. 
+Métaphase II 
+Les chromosomes s'alignent individuellement sur la plaque équatoriale de chaque cellule. 
+Cette fois, les kinétochores des chromatides sœurs font face aux pôles opposés. 
+Anaphase II 
+Les centromères se fendent, libérant les chromatides sœurs. 
+Les chromatides sœurs (devenues des chromosomes fils à une chromatide) migrent vers les pôles 
+opposés de la cellule sous l'action des fibres du fuseau. 
+Télophase II et Cytodiérèse II 
+Les chromosomes se décondensent aux pôles opposés. 
+Les enveloppes nucléaires se reforment autour des quatre nouveaux noyaux. 
+Le cytoplasme se divise. 
+Résultat final : Quatre cellules filles génétiquement distinctes, contenant chacune un lot haploïde (n) de 
+chromosomes à un seul chromatide. 
+ 
+2-2-4- Comparaison entre Méiose I et Méiose II 
+ 
+Tableau 3 : Comparaison entre Méiose I et Méiose II 
+ 
+Caractéristique 
+Méiose I (Division Réductionnelle) Méiose II (Division Équationnelle) 
+Ploïdie de départ et  d'arrivée 
+Diploïde (2n) et Haploïde (n) 
+Haploïde (n) et Haploïde (n) 
+Événement majeur en 
+Anaphase 
+Séparation des chromosomes 
+homologues 
+Séparation des chromatides sœurs 
+Crossing-over (Prophase) 
+Oui (Stade Pachytène) 
+Non 
+Nombre de cellules générées 
+2 cellules filles 
+4 cellules filles (au total) 
+État des chromosomes à la fin 
+Doubles (2 chromatides) 
+Simples (1 chromatide) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+--- PAGE 49 ---
+ 
+48 
+ 
+2-2-5- Comparaison entre Mitose et Méiose 
+ 
+Tableau 4 : Comparaison entre Mitose et Méiose  
+ 
+Mitose 
+Méiose  
+Cellule mère: 2n 
+Cellule mère: 2n 
+2 Cellules filles: 2n 
+4 cellules filles: n 
+1 division 
+2 divisions 
+Cellules filles identiques à la cellule mère 
+Cellules filles démontrent la variabilité génétique à cause 
+de la formation de tétrade qui permet l’enjambement 
+Aucun appariement des chromosomes homologues  
+Appariement des chromosomes homologues 
+produit les cellules somatiques 
+produit les gamètes (cellules reproductrices) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+--- PAGE 50 ---
+ 
+49 
+ 
+BIBLIOGRAPHIE INDICATIVE 
+ 
+1- Pour les structures membranaires, le système endomembranaire, l'énergie et le cycle cellulaire. 
+Ouvrages 
+- Biologie moléculaire de la cellule – Alberts B., Johnson A., Lewis J., et al. (Médecine Sciences 
+Publications / Flammarion). 
+- DRIF Fahima, 2017. Cours de Biologie Cellulaire polycopié pour première année. Université 8 mai 
+1945-Guelma Faculté des Sciences de la Nature et de la Vie et des Sciences de la Terre et de l’Univers 
+Département de L’SNV, 68p.  
+- Fabien C. (Dunod) : Biotechnologies en 27 fiches  
+- DIARRASSOUBA Nafan, DAGO Noel, YAO Saraka Didier Martial, 2019 : Fascicule de Biologie 
+cellulaire, Université Peleforo GON Coulibaly, 63p.  
+ 
+2- Pour l'introduction, la diversité du vivant et les bases moléculaires 
+Ouvrage :  L'essentiel de la biologie cellulaire – Alberts B., Bray D., Hopkin K., et al. (Médecine     
+         Sciences Publications). 
+ 
+3- Pour la démarche d'expérimentation (outils de la cytologie) et les relations structure-fonction 
+Ouvrage :  Biologie cellulaire et moléculaire – Karp G. (De Boeck Supérieur). 
+ 
+4- Pour l'introduction, la diversité du monde vivant (comparaisons procaryotes/eucaryotes, virus) et 
+les constituants chimiques de la cellule (biochimie de base) 
+Ouvrage :  Biologie – Campbell N., Reece J. (Pearson Education). Excellent. 
+ 
+ 
+ 

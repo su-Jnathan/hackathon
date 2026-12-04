@@ -1,40 +1,15 @@
 <?php
 declare(strict_types=1);
 
-if (session_status() !== PHP_SESSION_ACTIVE) {
-    session_start();
-}
+require_once __DIR__ . '/../../includes/bootstrap.php';
+app_start_session();
 
-// Adapte l'utilisateur / mot de passe à ton installation.
-const DB_HOST = 'localhost';
-const DB_NAME = 'hackathon_uiya_l1';
-const DB_USER = 'root';
-const DB_PASS = '';
-
-// Clé du jeu (paramètre ?jeu=) => nom dans la table `jeux` (voir jeux_agro.sql).
-const JEUX_AGRO = [
-    'quiz'     => 'Quiz Agro',
-    'memory'   => 'Memory Cultures',
-    'cycle'    => 'Cycle de culture',
-    'parcelle' => 'Parcelle saine',
-    'fouille'  => 'Récolte au champ',
-];
-const DUREE_MIN_SECONDES = 1;   // un score > 0 ne peut pas arriver avant ce délai
-const DUREE_MAX_SECONDES = 15;  // le jeu dure 7 s : au-delà (marge réseau comprise), le score est refusé
+const DUREE_MIN_SECONDES = 1;
+const MARGE_RESEAU_SECONDES = 15;
 
 function getPDO(): PDO
 {
-    static $pdo = null;
-    if ($pdo instanceof PDO) {
-        return $pdo;
-    }
-    $dsn = 'mysql:host=' . DB_HOST . ';dbname=' . DB_NAME . ';charset=utf8mb4';
-    $pdo = new PDO($dsn, DB_USER, DB_PASS, [
-        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-        PDO::ATTR_EMULATE_PREPARES => false,
-    ]);
-    return $pdo;
+    return app_db();
 }
 
 function jsonResponse(int $status, array $payload): void
@@ -45,24 +20,33 @@ function jsonResponse(int $status, array $payload): void
     exit;
 }
 
-/** Retourne ['id_jeu' => int, 'points_max' => int] pour le jeu demandé dans ?jeu=. */
+/** Retourne les informations du jeu demandé dans ?jeu=. */
 function getJeu(): array
 {
     static $jeu = null;
     if ($jeu !== null) {
         return $jeu;
     }
+
     $cle = (string) ($_GET['jeu'] ?? '');
     if (!isset(JEUX_AGRO[$cle])) {
         jsonResponse(400, ['success' => false, 'message' => 'Jeu inconnu.']);
     }
+
+    $config = JEUX_AGRO[$cle];
     $stmt = getPDO()->prepare('SELECT id_jeu, points_max FROM jeux WHERE nom_jeu = :nom LIMIT 1');
-    $stmt->execute(['nom' => JEUX_AGRO[$cle]]);
+    $stmt->execute(['nom' => $config['nom']]);
     $row = $stmt->fetch();
     if (!$row) {
-        jsonResponse(500, ['success' => false, 'message' => 'Jeu « ' . JEUX_AGRO[$cle] . ' » introuvable dans la table jeux. Exécute jeux_agro.sql.']);
+        jsonResponse(500, ['success' => false, 'message' => 'Ce jeu n’est pas encore installé dans la base. Exécute jeux_agro.sql.']);
     }
-    $jeu = ['id_jeu' => (int) $row['id_jeu'], 'points_max' => (int) $row['points_max']];
+
+    $jeu = [
+        'cle' => $cle,
+        'id_jeu' => (int) $row['id_jeu'],
+        'points_max' => (int) $row['points_max'],
+        'duree_secondes' => (int) $config['duree_secondes'],
+    ];
     return $jeu;
 }
 
@@ -72,5 +56,5 @@ function requireEtudiant(): int
     if ($id === false || $id === null || $id < 1) {
         jsonResponse(401, ['success' => false, 'message' => 'Connecte-toi avec ton compte étudiant avant de jouer.']);
     }
-    return $id;
+    return (int) $id;
 }

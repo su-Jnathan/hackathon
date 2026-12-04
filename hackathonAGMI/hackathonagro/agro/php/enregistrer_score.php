@@ -30,8 +30,9 @@ try {
         jsonResponse(422, ['success' => false, 'message' => 'Le score doit être un entier entre 0 et ' . $jeu['points_max'] . '.']);
     }
 
-    // Le jeu dure 7 s : un score envoyé bien après la fin de la partie est refusé (la tentative reste à 0).
-    if ((time() - $debut) > DUREE_MAX_SECONDES) {
+    // Chaque jeu a son propre chrono ; la marge couvre le délai réseau de l'envoi.
+    $dureeMax = $jeu['duree_secondes'] + MARGE_RESEAU_SECONDES;
+    if ((time() - $debut) > $dureeMax) {
         jsonResponse(422, ['success' => false, 'message' => 'Temps de partie dépassé : score non enregistré.']);
     }
 
@@ -41,7 +42,7 @@ try {
     }
 
     $update = getPDO()->prepare(
-        'UPDATE scores_jeux SET points_obtenus = :points WHERE id_etudiant = :e AND id_jeu = :j'
+        "UPDATE scores_jeux SET points_obtenus = :points, statut_partie = 'terminee', termine_le = CURRENT_TIMESTAMP WHERE id_etudiant = :e AND id_jeu = :j"
     );
     $update->execute(['points' => $points, 'e' => $idEtudiant, 'j' => $idJeu]);
 
