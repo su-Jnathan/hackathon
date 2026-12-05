@@ -18,7 +18,8 @@
 
   if (!heros || diapos.length === 0) return;
 
-  const DELAI = 5000; // 5 secondes entre deux jeux
+  const DELAI = Number(heros.dataset.intervalle) || 5000; // entre deux jeux
+  let enPause = false; // demandé par le bouton pause
   const mouvementReduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   let index = 0;
@@ -40,7 +41,7 @@
     arreter();
     // On ne fait rien défiler tout seul si la personne a demandé
     // à limiter les animations.
-    if (!mouvementReduit) {
+    if (!mouvementReduit && !enPause) {
       minuteur = window.setInterval(() => afficher(index + 1), DELAI);
     }
   }
@@ -85,6 +86,23 @@
       demarrer();
     }
   });
+
+  if (!mouvementReduit && diapos.length > 1) {
+    const pause = document.createElement('button');
+    pause.type = 'button';
+    pause.className = 'ux-pause';
+    const majPause = () => {
+      pause.textContent = enPause ? '▶' : '❚❚';
+      pause.setAttribute('aria-label', enPause ? 'Reprendre le défilement' : 'Mettre le défilement en pause');
+    };
+    pause.addEventListener('click', () => {
+      enPause = !enPause;
+      majPause();
+      if (enPause) arreter();
+    });
+    majPause();
+    heros.appendChild(pause);
+  }
 
   afficher(0);
   demarrer();
@@ -142,6 +160,21 @@
       .toLowerCase(),
   }));
 
+  // Aucun résultat : on le dit, et on propose d'effacer.
+  const vide = document.createElement('p');
+  vide.className = 'ux-vide';
+  vide.setAttribute('role', 'status');
+  const texteVide = document.createElement('span');
+  const effacer = document.createElement('button');
+  effacer.type = 'button';
+  effacer.className = 'ux-action';
+  effacer.textContent = 'Effacer la recherche';
+  effacer.addEventListener('click', () => {
+    champ.value = '';
+    champ.dispatchEvent(new Event('input'));
+    champ.focus();
+  });
+
   champ.addEventListener('input', () => {
     const terme = champ.value
       .trim()
@@ -153,6 +186,14 @@
       const visible = terme === '' || texte.includes(terme);
       carte.style.display = visible ? '' : 'none';
     });
+
+    if (terme !== '' && cartes.every((carte) => carte.style.display === 'none')) {
+      texteVide.textContent = `Aucun jeu ne correspond à « ${champ.value.trim()} ».`;
+      vide.replaceChildren(texteVide, effacer);
+      cartes[0].parentElement.appendChild(vide);
+    } else {
+      vide.remove();
+    }
   });
 
   // Échap vide la recherche
@@ -163,3 +204,8 @@
     }
   });
 })();
+
+/* La recherche filtre sur place : le formulaire ne s'envoie pas. */
+document.querySelectorAll('form[data-sans-envoi]').forEach((formulaire) => {
+  formulaire.addEventListener('submit', (evenement) => evenement.preventDefault());
+});

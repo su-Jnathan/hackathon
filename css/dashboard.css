@@ -115,6 +115,7 @@ svg {
 
 /* Liens « Voir tout › » */
 .voir-tout {
+  min-height: 28px;
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -268,7 +269,7 @@ svg {
 .menu--secondaire .menu__lien {
   height: 34px;
   font-size: 12px;
-  color: #6b6b6b;
+  color: #989898;
 }
 
 .menu--secondaire .menu__lien svg {
@@ -279,6 +280,24 @@ svg {
 .menu__lien--sortie:hover {
   color: var(--rouge);
   background: rgba(255, 77, 77, 0.08);
+}
+
+/* Nombre de demandes en attente (administrateurs) */
+.menu__badge {
+  margin-left: auto;
+  min-width: 18px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--rouge);
+  color: #170a02;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 16px;
+  text-align: center;
+}
+
+.menu__badge[hidden] {
+  display: none;
 }
 
 /* Carte du joueur connecté */
@@ -331,7 +350,7 @@ svg {
   height: 30px;
   overflow: hidden;
   border-radius: 50%;
-  background: hsl(var(--teinte, 24) 60% 38%);
+  background: hsl(var(--teinte, 24) 60% 27%);
   color: #fff;
   font-size: 11px;
   font-weight: 700;
@@ -680,6 +699,17 @@ svg {
   transition: width var(--transition), background var(--transition);
 }
 
+/* Zone cliquable de 27 px de haut autour du trait de 3 px */
+.puce {
+  position: relative;
+}
+
+.puce::after {
+  content: "";
+  position: absolute;
+  inset: -12px -4px;
+}
+
 .puce:hover {
   background: rgba(255, 255, 255, 0.55);
 }
@@ -708,7 +738,7 @@ svg {
 
 .jeux__grille {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   grid-auto-rows: minmax(0, 1fr);
   gap: 14px;
   min-height: 0;
@@ -878,26 +908,71 @@ svg {
     background: #0d0d0d;
   }
 
-  .logo,
-  .menu--secondaire,
-  .joueur__texte,
+  /* Texte masqué à l'écran mais lu par les lecteurs d'écran */
+  .logo__texte,
   .lateral .menu__lien span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* La carte du joueur fait double emploi avec l'icône Profil */
+  .joueur {
     display: none;
+  }
+
+  .lateral nav,
+  .lateral .menu {
+    display: flex;
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
+    margin: 0;
+  }
+
+  .lateral nav:first-of-type {
+    flex-grow: 4;
+  }
+
+  .lateral nav.menu--secondaire {
+    flex-grow: 3;
   }
 
   .menu {
     flex-direction: row;
-    gap: 2px;
-    width: 100%;
+    gap: 0;
     justify-content: space-around;
+  }
+
+  .menu > li,
+  .menu--secondaire > * {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .logo {
+    flex: none;
+    position: relative;
+    padding: 9px;
   }
 
   .menu__lien {
     flex-direction: column;
     justify-content: center;
-    width: 46px;
+    width: 100%;
+    max-width: 46px;
     height: 46px;
+    margin-inline: auto;
     padding: 0;
+  }
+
+  .menu__badge {
+    position: absolute;
+    top: 3px;
+    right: 2px;
   }
 
   .menu__lien.is-actif::before {
@@ -930,6 +1005,8 @@ svg {
 
   .jeux__grille {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    /* Hauteur fixe : avec 5 cartes sur 3 rangées, la page défile au lieu de les écraser. */
+    grid-auto-rows: 200px;
   }
 }
 
@@ -938,4 +1015,14 @@ svg {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
   }
+}
+
+/* Déconnexion : un bouton de formulaire, d'aspect identique aux liens du menu */
+button.menu__lien {
+  width: 100%;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
 }

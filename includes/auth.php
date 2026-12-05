@@ -9,11 +9,13 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/db.php';
-
-const AUTH_MDP_MIN = 8;
+require_once __DIR__ . '/formulaire.php';
 
 /** Au-delà de ce délai sans requête, un joueur n'est plus « en ligne ». */
 const AUTH_PRESENCE_MINUTES = 5;
+
+/** Une session sans aucune requête pendant ce délai est fermée. */
+const AUTH_INACTIVITE_MAX = 2 * 3600;
 
 /** Démarre la session (une seule fois par requête, cookie valable sur tout le site). */
 function auth_session(): void
@@ -22,13 +24,30 @@ function auth_session(): void
         return;
     }
 
+    ini_set('session.use_strict_mode', '1');
+    ini_set('session.use_only_cookies', '1');
+    ini_set('session.gc_maxlifetime', (string) AUTH_INACTIVITE_MAX);
     session_set_cookie_params([
         'path'     => '/',
+        'secure'   => securite_https(),
         'httponly' => true,
         'samesite' => 'Lax',
     ]);
     session_name('HACKUIYA');
     session_start();
+
+    $vu = (int) ($_SESSION['vu'] ?? time());
+    if (time() - $vu > AUTH_INACTIVITE_MAX) {
+        $_SESSION = [];
+        session_regenerate_id(true);
+    }
+    $_SESSION['vu'] = time();
+}
+
+/** Empreinte liée au mot de passe : le changer ferme les autres sessions. */
+function auth_empreinte(string $hachage): string
+{
+    return hash('sha256', 'session|' . $hachage);
 }
 
 /** Étudiant connecté (ligne complète de la table `etudiants`) ou null. */
@@ -51,7 +70,7 @@ function auth_etudiant(): ?array
     try {
         $stmt = db()->prepare(
             'SELECT id_etudiant, nom, prenoms, pseudo, avatar, email, filiere, role,
-                    statut_competition, banni, derniere_activite
+                    statut_competition, banni, derniere_activite, mot_de_passe
              FROM etudiants WHERE id_etudiant = ? LIMIT 1'
         );
         $stmt->execute([$id]);
@@ -60,6 +79,18 @@ function auth_etudiant(): ?array
         // Compte suspendu : la session ne vaut plus rien, même ouverte avant.
         if ($etudiant !== null && (int) $etudiant['banni'] === 1) {
             $etudiant = null;
+        }
+
+        // Mot de passe changé depuis l'ouverture : session périmée.
+        if ($etudiant !== null) {
+            $valide = hash_equals(
+                auth_empreinte((string) $etudiant['mot_de_passe']),
+                (string) ($_SESSION['empreinte'] ?? '')
+            );
+            unset($etudiant['mot_de_passe']); // ne sort jamais de cette fonction
+            if (!$valide) {
+                $etudiant = null;
+            }
         }
 
         // Présence : chaque requête du joueur rafraîchit son horodatage.
@@ -75,7 +106,7 @@ function auth_etudiant(): ?array
 
     // Compte supprimé entre-temps : on vide la session.
     if ($etudiant === null) {
-        unset($_SESSION['id_etudiant']);
+        unset($_SESSION['id_etudiant'], $_SESSION['empreinte']);
     }
 
     return $etudiant;
@@ -93,8 +124,12 @@ function auth_id(): ?int
 function auth_connecter(int $idEtudiant): void
 {
     auth_session();
+    $stmt = db()->prepare('SELECT mot_de_passe FROM etudiants WHERE id_etudiant = ? LIMIT 1');
+    $stmt->execute([$idEtudiant]);
+    $hachage = (string) $stmt->fetchColumn();
+
     session_regenerate_id(true); // empêche la fixation de session
-    $_SESSION['id_etudiant'] = $idEtudiant;
+    $_SESSION = ['vu' => time(), 'id_etudiant' => $idEtudiant, 'empreinte' => auth_empreinte($hachage)];
 }
 
 /** Ferme la session en cours. */
@@ -244,7 +279,6 @@ function auth_jeton_valide($jeton): bool
         && !empty($_SESSION['jeton_csrf'])
         && hash_equals((string) $_SESSION['jeton_csrf'], $jeton);
 }
-
 /**
  * Nettoie l'adresse de retour reçue en paramètre : on n'accepte qu'un
  * chemin interne (jamais une redirection vers un autre site).
@@ -254,7 +288,8 @@ function auth_suite_sure(?string $suite, string $defaut = 'dashboard.php'): stri
     if (!is_string($suite) || $suite === '') {
         return $defaut;
     }
-    if ($suite[0] !== '/' || str_starts_with($suite, '//') || str_contains($suite, "\n")) {
+    // « /\site » et les caractères de contrôle sont lus comme « //site » par les navigateurs.
+    if (!preg_match('#^/(?!/)[^\\\\\x00-\x20\x7f]*$#D', $suite)) {
         return $defaut;
     }
 

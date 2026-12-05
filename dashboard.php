@@ -5,7 +5,7 @@
  * Reprend la maquette « UIYA PLAY » (noir et orange, trois colonnes) et la
  * branche sur les données réelles :
  *   - le joueur connecté (session) ;
- *   - les quatre épreuves et celles qu'il a déjà jouées ;
+ *   - les cinq épreuves et celles qu'il a déjà jouées ;
  *   - les autres joueurs, en ligne ou non ;
  *   - les derniers scores enregistrés sur la plateforme.
  *
@@ -65,7 +65,7 @@ try {
 
 } catch (PDOException $e) {
     error_log('[dashboard] ' . $e->getMessage());
-    $erreur = 'Les données ne sont pas accessibles : importez db/schema.sql puis rechargez la page.';
+    $erreur = 'Les données sont momentanément indisponibles.';
 }
 
 // Ordre du carrousel : on ne garde que les épreuves réellement installées.
@@ -84,7 +84,7 @@ app_entete('Dashboard', '', [], 'tableau');
 
       <!-- ---------- Barre du haut ---------- -->
       <div class="barre-haut">
-        <form class="recherche" role="search" onsubmit="return false">
+        <form class="recherche" role="search" data-sans-envoi>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="11" cy="11" r="7" fill="none" />
             <path d="m16.5 16.5 4 4" />
@@ -100,14 +100,6 @@ app_entete('Dashboard', '', [], 'tableau');
           </p>
         <?php endif; ?>
 
-        <button class="bouton-icone" type="button" aria-label="Notifications">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M18 8.5a6 6 0 1 0-12 0c0 6-2 7.5-2 7.5h16s-2-1.5-2-7.5Z" />
-            <path d="M13.7 19.5a2 2 0 0 1-3.4 0" />
-          </svg>
-          <span class="bouton-icone__point" aria-hidden="true"></span>
-        </button>
-
         <a class="bouton-icone" href="classement-direct.php" aria-label="Voir le classement en direct">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M8 4h8v5a4 4 0 0 1-8 0V4Z" />
@@ -118,7 +110,7 @@ app_entete('Dashboard', '', [], 'tableau');
       </div>
 
       <?php if ($erreur !== ''): ?>
-        <p class="alerte-base" role="alert"><?= e($erreur) ?></p>
+        <p class="alerte-base" role="alert"><?= e($erreur) ?> <a class="ux-action" href="dashboard.php">Réessayer</a></p>
       <?php endif; ?>
 
       <!-- ---------- Bannière héros (carrousel) ---------- -->

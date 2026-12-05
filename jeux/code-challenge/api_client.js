@@ -1,13 +1,15 @@
 // api_client.js — appels au serveur (api.php). Chaque fonction renvoie une promesse avec les données JSON.
 (() => {
   const appel = async (action, donnees) => {
-    const reponse = await fetch('api.php?action=' + action, {
-      method: 'POST', credentials: 'same-origin',
-      headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(donnees || {})
+    const r = await window.Ux.json('api.php?action=' + action, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(donnees || {})
     });
-    const d = await reponse.json().catch(() => ({ erreur: 'Réponse invalide du serveur' }));
-    if (!reponse.ok || d.erreur) throw new Error(d.erreur || 'Erreur serveur');
-    return d;
+    if (!r.ok || !r.donnees || r.donnees.erreur) {
+      const e = new Error(r.message || 'Erreur serveur');
+      e.statut = r.statut; // 0 = réseau coupé ou délai dépassé
+      throw e;
+    }
+    return r.donnees;
   };
   window.CCE_API = {
     demarrer: () => appel('demarrer'),                                  // crée ou reprend la tentative

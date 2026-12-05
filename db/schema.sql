@@ -12,12 +12,14 @@
 --  existante n'est supprimée (pas un seul DROP TABLE).
 --
 --  Contenu :
---    1. Socle commun       : etudiants, jeux, scores_jeux
+--    1. Socle commun       : etudiants, jeux, scores_jeux, sécurité, demandes de mot de passe
 --    2. Mise à niveau      : colonnes et index ajoutés aux bases déjà installées
---    3. Les 4 jeux         : une ligne par jeu dans `jeux`
+--    3. Les 5 jeux         : une ligne par jeu dans `jeux`
 --    4. Vrai ou Faux       : quiz_questions, quiz_parties, quiz_reponses + 15 questions
 --    5. Code Challenge     : cc_* + 10 questions + fenêtre d'ouverture
 --    6. Vues de classement : tableau_score, top_10_finalistes, tableau_score_finale
+--    7. Démonstration      : 13 joueurs fictifs, seulement sans vrai compte
+--    8. Compte MySQL       : facultatif, à décommenter
 -- ============================================================
 
 SET NAMES utf8mb4;
@@ -31,7 +33,7 @@ USE `hackathon_uiya_l1`;
 
 
 -- ============================================================
--- 1. SOCLE COMMUN AUX QUATRE JEUX
+-- 1. SOCLE COMMUN AUX CINQ JEUX
 -- ============================================================
 
 -- Un étudiant = un compte. Le mot de passe est stocké haché (password_hash).
@@ -43,7 +45,7 @@ CREATE TABLE IF NOT EXISTS `etudiants` (
   `avatar` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'Chemin de la photo de profil, relatif à la racine du site',
   `email` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
   `mot_de_passe` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '' COMMENT 'Empreinte password_hash(), jamais le mot de passe en clair',
-  `filiere` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `filiere` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'Génie Informatique',
   `role` enum('joueur','admin') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'joueur' COMMENT 'admin : accès à la page de supervision',
   `statut_competition` enum('En competition','Qualifie Finale','Elimine') COLLATE utf8mb4_unicode_ci DEFAULT 'En competition',
   `banni` tinyint(1) NOT NULL DEFAULT 0 COMMENT 'Compte suspendu par l''organisation',
@@ -89,6 +91,40 @@ CREATE TABLE IF NOT EXISTS `scores_jeux` (
   KEY `id_jeu` (`id_jeu`),
   CONSTRAINT `scores_jeux_ibfk_1` FOREIGN KEY (`id_etudiant`) REFERENCES `etudiants` (`id_etudiant`) ON DELETE CASCADE,
   CONSTRAINT `scores_jeux_ibfk_2` FOREIGN KEY (`id_jeu`) REFERENCES `jeux` (`id_jeu`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
+-- Essais récents (connexion, inscription, mot de passe) : limite les attaques
+-- par répétition. `cle` est une empreinte : ni e-mail ni adresse IP en clair.
+CREATE TABLE IF NOT EXISTS `securite_tentatives` (
+  `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT,
+  `cle` char(64) CHARACTER SET ascii NOT NULL,
+  `date_tentative` datetime NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `idx_cle_date` (`cle`, `date_tentative`),
+  KEY `idx_date` (`date_tentative`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Demandes « mot de passe oublié », traitées par un administrateur.
+-- Toutes les dates sont en UTC.
+CREATE TABLE IF NOT EXISTS `demandes_mot_de_passe` (
+  `id_demande` int(11) NOT NULL AUTO_INCREMENT,
+  `id_etudiant` int(11) NOT NULL COMMENT 'Compte concerné',
+  `statut` enum('en_attente','approuvee','refusee') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'en_attente',
+  `attente_unique` tinyint(1) GENERATED ALWAYS AS (IF(`statut` = 'en_attente', 1, NULL)) STORED COMMENT 'Une seule demande en attente par compte',
+  `hash_lien` char(64) CHARACTER SET ascii DEFAULT NULL COMMENT 'SHA-256 du lien, jamais le lien lui-même',
+  `expire_le` datetime DEFAULT NULL COMMENT 'Fin de validité du lien',
+  `utilise_le` datetime DEFAULT NULL COMMENT 'Date d''utilisation du lien',
+  `id_admin` int(11) DEFAULT NULL COMMENT 'Administrateur qui a traité la demande',
+  `traitee_le` datetime DEFAULT NULL,
+  `cree_le` datetime NOT NULL,
+  PRIMARY KEY (`id_demande`),
+  UNIQUE KEY `uq_attente` (`id_etudiant`, `attente_unique`),
+  UNIQUE KEY `uq_hash_lien` (`hash_lien`),
+  KEY `idx_statut_date` (`statut`, `cree_le`),
+  KEY `idx_admin` (`id_admin`),
+  CONSTRAINT `demandes_mdp_etudiant` FOREIGN KEY (`id_etudiant`) REFERENCES `etudiants` (`id_etudiant`) ON DELETE CASCADE,
+  CONSTRAINT `demandes_mdp_admin` FOREIGN KEY (`id_admin`) REFERENCES `etudiants` (`id_etudiant`) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 
@@ -231,7 +267,7 @@ DROP PROCEDURE IF EXISTS `maj_schema_hackathon`;
 
 
 -- ============================================================
--- 3. LES QUATRE JEUX
+-- 3. LES CINQ JEUX
 --    `nom_jeu` doit correspondre EXACTEMENT au nom attendu par le code PHP.
 -- ============================================================
 
@@ -247,7 +283,10 @@ INSERT INTO `jeux` (`nom_jeu`, `description`, `concepteur`, `points_max`, `phase
    'Samir', 10, 'Qualifications', 1, 'jeux/qcm-ultime/'),
   ('Chasseur de bugs C',
    'Trouver l''erreur de compilation dans 10 bouts de code C, 3 vies, 25 secondes par code.',
-   'Jean Lahoban', 10, 'Qualifications', 1, 'jeux/chasseur-bugs-c/')
+   'Jean Lahoban', 10, 'Qualifications', 1, 'jeux/chasseur-bugs-c/'),
+  ('Quiz Réseau & Linux',
+   '10 questions sur Linux, les ports réseau et Windows, 15 secondes chacune, 2 points par réponse.',
+   NULL, 20, 'Qualifications', 1, 'jeux/reseau-linux/')
 ON DUPLICATE KEY UPDATE
   `description`    = VALUES(`description`),
   `concepteur`     = VALUES(`concepteur`),
@@ -624,8 +663,131 @@ ORDER BY t.`score` DESC, t.`bonnes_8_10` DESC, t.`temps_bonnes` ASC;
 
 
 -- ============================================================
+-- 7. DONNÉES DE DÉMONSTRATION : 13 joueurs fictifs et leurs scores
+--
+--    Installées UNIQUEMENT tant qu'aucun vrai compte n'existe : rejouer ce
+--    script pendant la compétition n'ajoute ni ne modifie rien ici.
+--
+--    Mot de passe de tous ces comptes : demo12345 (public !)
+--    À EFFACER AVANT LA VRAIE COMPÉTITION (les scores suivent, par cascade),
+--    une fois le premier vrai compte créé, sinon ce script les réinstalle :
+--        DELETE FROM etudiants WHERE email LIKE '%.demo@uiya.test';
+--
+--    Pour une installation sans démonstration : supprimer cette section.
+-- ============================================================
+
+SET @demo := (SELECT COUNT(*) = 0 FROM `etudiants` WHERE `email` NOT LIKE '%.demo@uiya.test');
+
+-- Les 7 premiers sont marqués « en ligne », les autres hors ligne depuis une heure.
+INSERT INTO `etudiants` (`nom`, `prenoms`, `pseudo`, `email`, `mot_de_passe`, `filiere`, `derniere_activite`)
+SELECT * FROM (
+  SELECT 'Koné' AS nom, 'Awa' AS prenoms, 'NightFox' AS pseudo, 'awa.demo@uiya.test' AS email, '$2y$10$gGGkmwirBQhWU0fk.cfaPuSJMZW77IbvrrvVgTRqtx20Z2uC1ixMK' AS mdp, 'Génie Informatique' AS filiere, UTC_TIMESTAMP() AS activite UNION ALL
+  SELECT 'Kouamé',   'Yao',     'Zephyr',   'yao.demo@uiya.test',     '$2y$10$gGGkmwirBQhWU0fk.cfaPuSJMZW77IbvrrvVgTRqtx20Z2uC1ixMK', 'Génie Informatique',                 UTC_TIMESTAMP() UNION ALL
+  SELECT 'Diallo',   'Fatou',   'BitStorm', 'fatou.demo@uiya.test',   '$2y$10$gGGkmwirBQhWU0fk.cfaPuSJMZW77IbvrrvVgTRqtx20Z2uC1ixMK', 'Génie Informatique',             UTC_TIMESTAMP() UNION ALL
+  SELECT 'Lahoban',  'Jean',    'Kernel',   'jean.demo@uiya.test',    '$2y$10$gGGkmwirBQhWU0fk.cfaPuSJMZW77IbvrrvVgTRqtx20Z2uC1ixMK', 'Génie Informatique', UTC_TIMESTAMP() UNION ALL
+  SELECT 'Traoré',   'Samir',   'Vortex',   'samir.demo@uiya.test',   '$2y$10$gGGkmwirBQhWU0fk.cfaPuSJMZW77IbvrrvVgTRqtx20Z2uC1ixMK', 'Génie Informatique',            UTC_TIMESTAMP() UNION ALL
+  SELECT 'Aka',      'Othniel', 'Phénix',   'othniel.demo@uiya.test', '$2y$10$gGGkmwirBQhWU0fk.cfaPuSJMZW77IbvrrvVgTRqtx20Z2uC1ixMK', 'Génie Informatique',          UTC_TIMESTAMP() UNION ALL
+  SELECT 'Yéo',      'Paul',    'NullPtr',  'paul.demo@uiya.test',    '$2y$10$gGGkmwirBQhWU0fk.cfaPuSJMZW77IbvrrvVgTRqtx20Z2uC1ixMK', 'Génie Informatique',                 UTC_TIMESTAMP() UNION ALL
+  SELECT 'Bamba',    'Aminata', 'Sigma',    'aminata.demo@uiya.test', '$2y$10$gGGkmwirBQhWU0fk.cfaPuSJMZW77IbvrrvVgTRqtx20Z2uC1ixMK', 'Génie Informatique',             UTC_TIMESTAMP() - INTERVAL 1 HOUR UNION ALL
+  SELECT 'Mensah',   'Kofi',    'Daemon',   'kofi.demo@uiya.test',    '$2y$10$gGGkmwirBQhWU0fk.cfaPuSJMZW77IbvrrvVgTRqtx20Z2uC1ixMK', 'Génie Informatique', UTC_TIMESTAMP() - INTERVAL 1 HOUR UNION ALL
+  SELECT 'Cissé',    'Mariam',  'RootKid',  'mariam.demo@uiya.test',  '$2y$10$gGGkmwirBQhWU0fk.cfaPuSJMZW77IbvrrvVgTRqtx20Z2uC1ixMK', 'Génie Informatique',            UTC_TIMESTAMP() - INTERVAL 1 HOUR UNION ALL
+  SELECT 'Gbagbo',   'Serge',   'Glitch',   'serge.demo@uiya.test',   '$2y$10$gGGkmwirBQhWU0fk.cfaPuSJMZW77IbvrrvVgTRqtx20Z2uC1ixMK', 'Génie Informatique',          UTC_TIMESTAMP() - INTERVAL 1 HOUR UNION ALL
+  SELECT 'Ouattara', 'Ines',    'Overflow', 'ines.demo@uiya.test',    '$2y$10$gGGkmwirBQhWU0fk.cfaPuSJMZW77IbvrrvVgTRqtx20Z2uC1ixMK', 'Génie Informatique',                 UTC_TIMESTAMP() - INTERVAL 1 HOUR UNION ALL
+  SELECT 'Sanogo',   'Ismaël',  'ByteMe',   'ismael.demo@uiya.test',  '$2y$10$gGGkmwirBQhWU0fk.cfaPuSJMZW77IbvrrvVgTRqtx20Z2uC1ixMK', 'Génie Informatique',             UTC_TIMESTAMP() - INTERVAL 1 HOUR
+) d
+WHERE @demo
+ON DUPLICATE KEY UPDATE
+  `pseudo`            = VALUES(`pseudo`),
+  `filiere`           = VALUES(`filiere`),
+  `derniere_activite` = VALUES(`derniere_activite`);
+
+-- Les scores, jeu par jeu. Le LEFT JOIN final évite tout doublon.
+INSERT INTO `scores_jeux` (`id_etudiant`, `id_jeu`, `points_obtenus`)
+SELECT e.`id_etudiant`, j.`id_jeu`, v.`points`
+FROM (
+  SELECT 'awa.demo@uiya.test' AS email, 'Vrai ou Faux — Culture informatique' AS jeu, 10 AS points UNION ALL
+  SELECT 'awa.demo@uiya.test',     'code_challenge',                       9  UNION ALL
+  SELECT 'awa.demo@uiya.test',     'QCM Ultime',                           10 UNION ALL
+  SELECT 'awa.demo@uiya.test',     'Chasseur de bugs C',                   8  UNION ALL
+
+  SELECT 'yao.demo@uiya.test',     'Vrai ou Faux — Culture informatique',  9  UNION ALL
+  SELECT 'yao.demo@uiya.test',     'code_challenge',                       10 UNION ALL
+  SELECT 'yao.demo@uiya.test',     'QCM Ultime',                           8  UNION ALL
+  SELECT 'yao.demo@uiya.test',     'Chasseur de bugs C',                   9  UNION ALL
+
+  SELECT 'fatou.demo@uiya.test',   'Vrai ou Faux — Culture informatique',  10 UNION ALL
+  SELECT 'fatou.demo@uiya.test',   'code_challenge',                       8  UNION ALL
+  SELECT 'fatou.demo@uiya.test',   'QCM Ultime',                           9  UNION ALL
+  SELECT 'fatou.demo@uiya.test',   'Chasseur de bugs C',                   7  UNION ALL
+
+  SELECT 'jean.demo@uiya.test',    'Vrai ou Faux — Culture informatique',  8  UNION ALL
+  SELECT 'jean.demo@uiya.test',    'code_challenge',                       9  UNION ALL
+  SELECT 'jean.demo@uiya.test',    'QCM Ultime',                           8  UNION ALL
+  SELECT 'jean.demo@uiya.test',    'Chasseur de bugs C',                   8  UNION ALL
+
+  SELECT 'samir.demo@uiya.test',   'Vrai ou Faux — Culture informatique',  9  UNION ALL
+  SELECT 'samir.demo@uiya.test',   'code_challenge',                       7  UNION ALL
+  SELECT 'samir.demo@uiya.test',   'QCM Ultime',                           9  UNION ALL
+  SELECT 'samir.demo@uiya.test',   'Chasseur de bugs C',                   7  UNION ALL
+
+  SELECT 'othniel.demo@uiya.test', 'Vrai ou Faux — Culture informatique',  7  UNION ALL
+  SELECT 'othniel.demo@uiya.test', 'code_challenge',                       9  UNION ALL
+  SELECT 'othniel.demo@uiya.test', 'QCM Ultime',                           7  UNION ALL
+  SELECT 'othniel.demo@uiya.test', 'Chasseur de bugs C',                   8  UNION ALL
+
+  SELECT 'paul.demo@uiya.test',    'Vrai ou Faux — Culture informatique',  8  UNION ALL
+  SELECT 'paul.demo@uiya.test',    'code_challenge',                       8  UNION ALL
+  SELECT 'paul.demo@uiya.test',    'QCM Ultime',                           6  UNION ALL
+  SELECT 'paul.demo@uiya.test',    'Chasseur de bugs C',                   8  UNION ALL
+
+  SELECT 'aminata.demo@uiya.test', 'Vrai ou Faux — Culture informatique',  9  UNION ALL
+  SELECT 'aminata.demo@uiya.test', 'code_challenge',                       6  UNION ALL
+  SELECT 'aminata.demo@uiya.test', 'QCM Ultime',                           7  UNION ALL
+  SELECT 'aminata.demo@uiya.test', 'Chasseur de bugs C',                   7  UNION ALL
+
+  SELECT 'kofi.demo@uiya.test',    'Vrai ou Faux — Culture informatique',  6  UNION ALL
+  SELECT 'kofi.demo@uiya.test',    'code_challenge',                       8  UNION ALL
+  SELECT 'kofi.demo@uiya.test',    'QCM Ultime',                           8  UNION ALL
+  SELECT 'kofi.demo@uiya.test',    'Chasseur de bugs C',                   6  UNION ALL
+
+  SELECT 'mariam.demo@uiya.test',  'Vrai ou Faux — Culture informatique',  7  UNION ALL
+  SELECT 'mariam.demo@uiya.test',  'code_challenge',                       7  UNION ALL
+  SELECT 'mariam.demo@uiya.test',  'QCM Ultime',                           7  UNION ALL
+  SELECT 'mariam.demo@uiya.test',  'Chasseur de bugs C',                   6  UNION ALL
+
+  SELECT 'serge.demo@uiya.test',   'Vrai ou Faux — Culture informatique',  6  UNION ALL
+  SELECT 'serge.demo@uiya.test',   'code_challenge',                       6  UNION ALL
+  SELECT 'serge.demo@uiya.test',   'QCM Ultime',                           6  UNION ALL
+  SELECT 'serge.demo@uiya.test',   'Chasseur de bugs C',                   7  UNION ALL
+
+  SELECT 'ines.demo@uiya.test',    'Vrai ou Faux — Culture informatique',  5  UNION ALL
+  SELECT 'ines.demo@uiya.test',    'code_challenge',                       7  UNION ALL
+  SELECT 'ines.demo@uiya.test',    'Chasseur de bugs C',                   6  UNION ALL
+
+  SELECT 'ismael.demo@uiya.test',  'Vrai ou Faux — Culture informatique',  4  UNION ALL
+  SELECT 'ismael.demo@uiya.test',  'QCM Ultime',                           5
+) v
+JOIN `etudiants` e ON e.`email` = v.`email`
+JOIN `jeux` j ON j.`nom_jeu` = v.`jeu`
+LEFT JOIN `scores_jeux` s ON s.`id_etudiant` = e.`id_etudiant` AND s.`id_jeu` = j.`id_jeu`
+WHERE @demo AND s.`id_score` IS NULL;
+
+
+-- ============================================================
+-- 8. COMPTE MYSQL À DROITS MINIMAUX (facultatif, au lieu de root)
+--
+--    1. Remplacer A_REMPLACER par un mot de passe long et aléatoire.
+--    2. Retirer les « -- » des deux lignes et les exécuter en root.
+--       Ne pas enregistrer ce mot de passe ici : ce fichier est dans Git.
+--    3. Reporter le même mot de passe dans includes/config.local.php.
+-- ============================================================
+-- CREATE USER IF NOT EXISTS 'hackathon_app'@'localhost' IDENTIFIED BY 'A_REMPLACER';
+-- GRANT SELECT, INSERT, UPDATE, DELETE ON `hackathon_uiya_l1`.* TO 'hackathon_app'@'localhost';
+
+
+-- ============================================================
 --  Terminé. Vérification rapide :
 --    SELECT nom_jeu, points_max, tentatives_max FROM jeux;
 --    SELECT * FROM tableau_score;
 -- ============================================================
-SELECT 'Base hackathon_uiya_l1 prête : 4 jeux, 25 questions.' AS `Installation`;
+SELECT 'Base hackathon_uiya_l1 prête : 5 jeux, 25 questions.' AS `Installation`;

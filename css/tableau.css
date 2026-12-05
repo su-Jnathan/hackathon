@@ -130,7 +130,7 @@
 
 .tdb-filtre.is-on {
   background: var(--accent);
-  color: #fff;
+  color: #170a02;
 }
 
 .tdb-direct {
@@ -397,4 +397,10 @@
   .tdb-direct__point {
     animation: none;
   }
+}
+
+/* Les filtres sont des liens (utilisables sans JavaScript) */
+a.tdb-filtre {
+  display: inline-block;
+  text-decoration: none;
 }

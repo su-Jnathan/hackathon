@@ -15,7 +15,6 @@
   if (!panneau) return;
 
   const corps = document.getElementById('tdb-corps');
-  const heure = document.getElementById('tdb-heure');
   const direct = document.getElementById('tdb-direct');
   const boutons = [...panneau.querySelectorAll('.tdb-filtre')];
 
@@ -29,9 +28,13 @@
 
   const INTERVALLE = Number(panneau.dataset.intervalle) || 5000;
   const URL_API = 'api/classement.php';
+  const tout = panneau.dataset.tout === '1';
 
   let vue = panneau.dataset.filtre === 'en_ligne' ? 'en_ligne' : 'tous';
   let dernier = null;      // dernière réponse du serveur
+  let etag = null;         // version déjà affichée
+  let vueEtag = '';
+  let monRang = null;
   let minuteur = null;
   let delaiActuel = 0;
   let echecs = 0;
@@ -40,10 +43,14 @@
 
   function poserLignes() {
     if (!dernier || !dernier.html || !corps) return;
-    const html = dernier.html[vue] || dernier.html.tous || '';
+    const html = dernier.html[vue];
+    if (html === undefined) return;
     // On ne touche au DOM que si quelque chose a réellement changé :
     // pas de clignotement ni de perte de sélection.
-    if (corps.innerHTML !== html) corps.innerHTML = html;
+    if (corps.dataset.rendu !== html) {
+      corps.innerHTML = html; // rendu et échappé par le serveur
+      corps.dataset.rendu = html;
+    }
   }
 
   function majChiffres() {
@@ -52,6 +59,9 @@
     const moi = (dernier.joueurs || []).find((j) => j.moi);
     const nbJeux = (dernier.jeux || []).length;
 
+    if (moi && monRang !== null && moi.rang !== monRang) window.Ux.annoncer(`Votre rang : ${moi.rang}`);
+    if (moi) monRang = moi.rang;
+
     if (chiffres.rang) {
       chiffres.rang.textContent = moi ? String(moi.rang).padStart(2, '0') : '—';
     }
@@ -59,14 +69,22 @@
     if (chiffres.mesJeux) chiffres.mesJeux.textContent = `${moi ? moi.jeux_joues : 0}/${nbJeux}`;
     if (chiffres.enLigne) chiffres.enLigne.textContent = String(dernier.stats.en_ligne);
     if (chiffres.joueurs) chiffres.joueurs.textContent = String(dernier.stats.joueurs);
-    if (heure) heure.textContent = dernier.horodatage;
   }
 
-  function etatDirect(enService, message) {
+  function etatDirect(enService, message, reessayer = false) {
     if (!direct) return;
     direct.classList.toggle('is-hs', !enService);
-    const texte = direct.querySelector('span:last-child');
+    const texte = direct.querySelector('span:last-of-type');
     if (texte && message) texte.textContent = message;
+    direct.querySelector('.ux-action')?.remove();
+    if (reessayer) {
+      const bouton = document.createElement('button');
+      bouton.type = 'button';
+      bouton.className = 'ux-action';
+      bouton.textContent = 'Réessayer';
+      bouton.addEventListener('click', rafraichir);
+      direct.appendChild(bouton);
+    }
   }
 
   /* ---------- Filtres ---------- */
@@ -77,41 +95,46 @@
     boutons.forEach((b) => {
       const actif = b.dataset.vue === vue;
       b.classList.toggle('is-on', actif);
-      b.setAttribute('aria-pressed', String(actif));
+      if (actif) b.setAttribute('aria-current', 'true');
+      else b.removeAttribute('aria-current');
     });
-    poserLignes();
+    window.history.replaceState(null, '', `?vue=${vue}${tout ? '&tout=1' : ''}`);
+    rafraichir();
   }
 
   boutons.forEach((bouton) => {
-    bouton.addEventListener('click', () => changerVue(bouton.dataset.vue));
+    bouton.addEventListener('click', (evenement) => {
+      evenement.preventDefault();
+      changerVue(bouton.dataset.vue);
+    });
   });
 
   /* ---------- Rafraîchissement ---------- */
 
   async function rafraichir() {
-    try {
-      const reponse = await fetch(URL_API, {
-        credentials: 'same-origin',
-        cache: 'no-store',
-        headers: { Accept: 'application/json' },
-      });
-      const donnees = await reponse.json();
+    const demandee = vue;
+    const reponse = await window.Ux.json(`${URL_API}?vue=${demandee}${tout ? '&tout=1' : ''}`, {
+      headers: etag && vueEtag === demandee ? { 'If-None-Match': etag } : {},
+    });
+    if (demandee !== vue) return; // filtre changé entre-temps
 
-      if (!reponse.ok || !donnees.ok) {
-        throw new Error(donnees.message || 'Service indisponible');
-      }
-
-      dernier = donnees;
+    if (reponse.statut === 304) {
+      echecs = 0;
+      etatDirect(true, `Mis à jour à ${new Date().toISOString().slice(11, 19)}`);
+    } else if (reponse.ok && reponse.donnees.ok) {
+      dernier = reponse.donnees;
+      etag = reponse.etag;
+      vueEtag = demandee;
       echecs = 0;
       poserLignes();
       majChiffres();
-      etatDirect(true, `Mis à jour à ${donnees.horodatage}`);
-    } catch (erreur) {
+      etatDirect(true, `Mis à jour à ${dernier.horodatage}`);
+    } else {
       echecs++;
-      etatDirect(false, echecs > 2 ? 'Mise à jour interrompue' : 'Reconnexion…');
+      etatDirect(false, echecs > 2 ? 'Mise à jour interrompue' : 'Reconnexion…', echecs > 2);
     }
 
-    demarrer(); // ajuste le rythme si l'état a changé
+    if (!document.hidden) demarrer(); // ajuste le rythme si l'état a changé
   }
 
   function demarrer() {

@@ -27,7 +27,7 @@ try {
     $stats = $donnees['stats'];
 } catch (PDOException $e) {
     error_log('[classement] ' . $e->getMessage());
-    $erreur = 'Le classement est indisponible : importez db/schema.sql puis rechargez la page.';
+    $erreur = 'Le classement est momentanément indisponible.';
 }
 
 // Rang du candidat connecté, même s'il n'apparaît pas dans les lignes affichées.
@@ -39,19 +39,19 @@ foreach ($joueurs as $joueur) {
     }
 }
 
-page_entete('Classement', 'Classement général des qualifications du Hackathon UIYA.');
+page_entete('Classement', 'Classement général des qualifications du Hackathon UIYA.', ['css/phenix.css']);
 ?>
 
 <div class="page__head">
   <p class="page__kicker">05 — Classement</p>
   <h1 class="page__title">Classement <em>général</em></h1>
   <p class="page__lead">
-    Total des points obtenus sur les quatre épreuves.
+    Total des points obtenus sur les cinq épreuves.
     Les <strong><?= CLASSEMENT_FINALISTES ?> premiers</strong> sont qualifiés pour la finale.
   </p>
 </div>
 
-<?php page_message('erreur', $erreur); ?>
+<?php page_message('erreur', $erreur, 'classement.php'); ?>
 
 <?php if ($erreur === ''): ?>
   <div class="classement-meta">
@@ -78,20 +78,20 @@ page_entete('Classement', 'Classement général des qualifications du Hackathon 
         <tr>
           <th scope="col">Rang</th>
           <th scope="col">Candidat</th>
-          <th scope="col">Filière</th>
           <th scope="col">Jeux</th>
           <th scope="col" class="board__num">Points</th>
         </tr>
       </thead>
-      <tbody>
+      <tbody data-podium>
         <?php foreach (array_slice($joueurs, 0, CLASSEMENT_AFFICHES) as $joueur): ?>
-          <tr<?= $joueur['moi'] ? ' class="board__moi"' : '' ?>>
+          <tr<?= $joueur['moi'] ? ' class="board__moi"' : '' ?> data-id="<?= (int) $joueur['id'] ?>" data-rang="<?= (int) $joueur['rang'] ?>">
             <td class="board__rank"><?= str_pad((string) $joueur['rang'], 2, '0', STR_PAD_LEFT) ?></td>
             <td class="board__team">
               <span class="tdb-joueur">
+                <?= classement_phenix((int) $joueur['rang'], (int) $joueur['total']) ?>
                 <span class="avatar avatar--mini" style="--teinte:<?= (int) $joueur['teinte'] ?>">
                   <?php if ($joueur['avatar'] !== null): ?>
-                    <img src="<?= e($joueur['avatar']) ?>" alt="" loading="lazy">
+                    <img src="<?= e($joueur['avatar']) ?>" alt="" width="42" height="42" loading="lazy">
                   <?php else: ?>
                     <span class="avatar__txt"><?= e($joueur['initiales']) ?></span>
                   <?php endif; ?>
@@ -102,7 +102,6 @@ page_entete('Classement', 'Classement général des qualifications du Hackathon 
                 <?php endif; ?>
               </span>
             </td>
-            <td class="board__muted"><?= e($joueur['filiere']) ?></td>
             <td class="board__muted"><?= (int) $joueur['jeux_joues'] ?></td>
             <td class="board__num"><?= (int) $joueur['total'] ?></td>
           </tr>
@@ -120,4 +119,4 @@ page_entete('Classement', 'Classement général des qualifications du Hackathon 
   <a class="link-arrow" href="classement-direct.php">Suivre le classement en direct <span aria-hidden="true">→</span></a>
 </p>
 
-<?php page_pied(); ?>
+<?php page_pied(['js/phenix.js']); ?>

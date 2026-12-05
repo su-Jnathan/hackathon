@@ -52,3 +52,6 @@ body.cc { min-height: 100vh; font-size: 17px; background: radial-gradient(80% 50
 /* Un lien peut porter le style d'un bouton (retour, classement). */
 a.cc-btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
 .cc-muted a { color: var(--accent); }
+
+/* Champs à trous : repère visible au clavier */
+.cc-ed input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

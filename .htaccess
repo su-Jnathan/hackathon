@@ -1,0 +1,34 @@
+# Protection des fichiers (Apache 2.4 ; nécessite AllowOverride All).
+
+Options -Indexes -Includes -MultiViews
+
+# Dossiers et fichiers qui ne doivent jamais être téléchargés.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # .git, .vscode, .gitignore, .htaccess… et noms courts Windows (GIT~1)
+  RewriteRule (^|/)\. - [F,L]
+  RewriteRule ~ - [F,L]
+  # Scripts SQL (réponses des quiz), code interne et tests
+  RewriteRule ^(db|includes|tests)(/|$) - [F,L,NC]
+  # Page inconnue : 404.php (qui renvoie bien le code 404). Les fichiers
+  # manquants (images, scripts) gardent la réponse courte d'Apache.
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule (^|/)([^./]+/?|[^/]+\.(php|html?))$ 404.php [L]
+</IfModule>
+
+<FilesMatch "(?i)(^\.|~|\.(sql|md|log|bak|old|orig|swp|ini|env|frm|ibd|opt|zip|tar|gz)$)">
+  Require all denied
+</FilesMatch>
+
+# Banques de questions (avec les réponses), réglages et outils inclus par PHP.
+<FilesMatch "(?i)^(questions|config|config\.local)\.php$">
+  Require all denied
+</FilesMatch>
+
+# Fichiers statiques : les pages PHP posent elles-mêmes leurs en-têtes.
+<IfModule mod_headers.c>
+  Header setifempty X-Content-Type-Options "nosniff"
+  Header setifempty X-Frame-Options "DENY"
+  Header unset X-Powered-By
+</IfModule>

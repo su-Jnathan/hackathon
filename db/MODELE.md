@@ -14,7 +14,7 @@ mysql -u root < db/schema.sql
 ## Fonctionnement de la compétition
 
 1. **Inscription** — chaque étudiant crée un compte (`etudiants`).
-2. **Qualifications** — il joue aux quatre épreuves, **une seule tentative par jeu**.
+2. **Qualifications** — il joue aux cinq épreuves, **une seule tentative par jeu**.
    Chaque partie terminée écrit une ligne dans `scores_jeux`.
 3. **Classement** — les points de tous les jeux s'additionnent en temps réel
    (vue `tableau_score`).
@@ -50,6 +50,8 @@ mysql -u root < db/schema.sql
   Quand le pseudo est vide, les vues affichent « prénoms nom ».
 - `etudiants.derniere_activite` est rafraîchie à chaque requête du joueur : c'est
   elle qui alimente la liste « en ligne » du tableau de bord (5 minutes de marge).
+- `demandes_mot_de_passe` garde les demandes de réinitialisation : statut, administrateur,
+  dates et **empreinte** du lien. `uq_attente` n'autorise qu'une demande en attente par compte.
 - `scores_jeux.uq_etudiant_jeu` est la contrainte qui applique la règle
   « une seule tentative par jeu ». Le déclencheur `trg_scores_tentatives` la double
   en s'appuyant sur `jeux.tentatives_max`.
@@ -65,8 +67,8 @@ mysql -u root < db/schema.sql
 | Vrai ou Faux | `quiz_questions`, `quiz_parties`, `quiz_reponses` | banque de 15 questions, parties en cours (jeton + chrono serveur), réponses |
 | Code Challenge | `cc_questions`, `cc_tentatives`, `cc_reponses`, `cc_evenements`, `cc_config` | 10 questions à trous, tentative unique, journal anti-triche, fenêtre horaire |
 
-Les deux autres jeux (QCM Ultime, Chasseur de bugs C) n'ont pas de table dédiée :
-leurs questions vivent dans leur JavaScript et seul le score final est enregistré.
+Les trois autres jeux (QCM Ultime, Chasseur de bugs C, Quiz Réseau & Linux) n'ont pas de table dédiée :
+leurs questions sont dans `questions.php`, côté serveur, et `includes/epreuve.php` corrige et enregistre le score.
 
 ---
 
@@ -124,12 +126,9 @@ WHERE id_etudiant IN (SELECT id_etudiant FROM top_10_finalistes);
 
 ## Données de démonstration
 
-`db/demo.sql` ajoute 13 joueurs fictifs avec leurs scores, pour présenter le
-tableau de bord avant l'arrivée des vrais candidats :
-
-```bash
-mysql -u root hackathon_uiya_l1 < db/demo.sql
-```
+La section 7 de `db/schema.sql` ajoute 13 joueurs fictifs avec leurs scores, pour présenter le
+tableau de bord avant l'arrivée des vrais candidats. Elle ne
+fait rien dès qu'un vrai compte existe.
 
 Tous leurs e-mails se terminent par `.demo@uiya.test`, ce qui rend le ménage
 immédiat :

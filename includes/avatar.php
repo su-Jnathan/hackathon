@@ -70,8 +70,8 @@ function avatar_enregistrer(array $fichier): string
     if ($largeur < 32 || $hauteur < 32) {
         throw new AvatarException('Image trop petite : 32 pixels minimum.');
     }
-    if ($largeur > 6000 || $hauteur > 6000) {
-        throw new AvatarException('Image trop grande : 6000 pixels maximum.');
+    if ($largeur > 4000 || $hauteur > 4000) {
+        throw new AvatarException('Image trop grande : 4000 pixels maximum.');
     }
 
     $image = match ($type) {

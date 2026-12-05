@@ -23,7 +23,7 @@ try {
     $donnees = classement_donnees($moi);
 } catch (PDOException $e) {
     error_log('[classement-direct] ' . $e->getMessage());
-    $erreur = 'Le classement est indisponible : importez db/schema.sql puis rechargez la page.';
+    $erreur = 'Le classement est momentanément indisponible.';
 }
 
 // Position et total du joueur connecté, affichés en haut de page.
@@ -40,20 +40,25 @@ foreach ($donnees['joueurs'] as $joueur) {
 }
 
 $filtreDefaut = $donnees['stats']['en_ligne'] > 1 ? 'en_ligne' : 'tous';
+if (in_array($_GET['vue'] ?? null, ['en_ligne', 'tous'], true)) {
+    $filtreDefaut = $_GET['vue'];
+}
+$tout = isset($_GET['tout']);
+$suiteTout = $tout ? '&tout=1' : '';
 
-app_entete('Classement', 'classement', ['css/tableau.css']);
+app_entete('Classement', 'classement', ['css/tableau.css', 'css/phenix.css']);
 app_titre(
     'Classement',
     'en direct',
-    'Les points des quatre épreuves, mis à jour tout seuls. Le trait rouge marque la limite du top 10.'
+    'Les points des cinq épreuves, mis à jour tout seuls. Le trait rouge marque la limite du top 10.'
 );
 ?>
 
-<section class="tdb" data-filtre="<?= e($filtreDefaut) ?>" data-intervalle="5000">
+<section class="tdb" data-filtre="<?= e($filtreDefaut) ?>" data-intervalle="5000"<?= $tout ? ' data-tout="1"' : '' ?>>
 
   <!-- Le titre de la page est posé par app_titre(), au-dessus. -->
 
-  <?php app_message('erreur', $erreur); ?>
+  <?php app_message('erreur', $erreur, 'classement-direct.php'); ?>
 
   <!-- ===== Chiffres clés ===== -->
   <div class="tdb-chiffres">
@@ -67,14 +72,10 @@ app_titre(
   <!-- ===== Barre d'outils ===== -->
   <div class="tdb-barre">
     <div class="tdb-filtres" role="group" aria-label="Filtrer les joueurs">
-      <button type="button" class="tdb-filtre<?= $filtreDefaut === 'en_ligne' ? ' is-on' : '' ?>"
-              data-vue="en_ligne" aria-pressed="<?= $filtreDefaut === 'en_ligne' ? 'true' : 'false' ?>">
-        En ligne
-      </button>
-      <button type="button" class="tdb-filtre<?= $filtreDefaut === 'tous' ? ' is-on' : '' ?>"
-              data-vue="tous" aria-pressed="<?= $filtreDefaut === 'tous' ? 'true' : 'false' ?>">
-        Tous
-      </button>
+      <?php foreach (['en_ligne' => 'En ligne', 'tous' => 'Tous'] as $vue => $libelle): ?>
+        <a class="tdb-filtre<?= $filtreDefaut === $vue ? ' is-on' : '' ?>" data-vue="<?= $vue ?>"
+          href="classement-direct.php?vue=<?= e($vue . $suiteTout) ?>"<?= $filtreDefaut === $vue ? ' aria-current="true"' : '' ?>><?= $libelle ?></a>
+      <?php endforeach; ?>
     </div>
 
     <p class="tdb-direct" id="tdb-direct">
@@ -101,14 +102,21 @@ app_titre(
           <th scope="col" class="c-total">Total</th>
         </tr>
       </thead>
-      <tbody id="tdb-corps" aria-live="polite" aria-relevant="text">
-        <?= classement_lignes_html($donnees, $filtreDefaut) ?>
+      <tbody id="tdb-corps" data-podium>
+        <?= classement_lignes_html($donnees, $filtreDefaut, $tout ? 0 : CLASSEMENT_LIMITE) ?>
       </tbody>
     </table>
   </div>
 
+  <?php if (!$tout && count($donnees['joueurs']) > CLASSEMENT_LIMITE): ?>
+    <p class="tdb-legende">
+      Les <?= CLASSEMENT_LIMITE ?> premiers sont affichés.
+      <a class="lien" href="classement-direct.php?vue=tous&amp;tout=1">Voir tout le classement</a>
+    </p>
+  <?php endif; ?>
+
   <p class="tdb-legende">
-    Chaque épreuve rapporte jusqu'à 10 points, une seule tentative par jeu.
+    Chaque épreuve rapporte jusqu'à 10 points (20 pour le Quiz Réseau &amp; Linux), une seule tentative par jeu.
     Le trait rouge marque la limite du top <?= (int) $donnees['finalistes'] ?>, qualifié pour la finale.
   </p>
 
@@ -123,4 +131,4 @@ app_titre(
 
 <?php
 app_fin_centre();
-app_pied(['js/tableau.js']);
+app_pied(['js/tableau.js', 'js/phenix.js']);

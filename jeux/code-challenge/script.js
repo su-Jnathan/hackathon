@@ -41,13 +41,13 @@
       }, 1000);
     };
     // Version serveur : on crée (ou reprend) la tentative avant le décompte
-    (API && !essai) ? API.demarrer().then(go).catch(erreur) : go();
+    (API && !essai) ? API.demarrer().then(go).catch((e) => { enCours = false; sons.musique.pause(); erreur(e); }) : go();
   };
 
   // Version serveur : la question (sans les réponses) vient du serveur, qui lance aussi le chrono
   const question = async () => {
     if (API && !essai) {
-      const d = await API.question().catch(erreur);
+      const d = await API.question().catch((e) => erreur(e, question));
       if (!d) return;
       if (d.fini) return bilanServeur(d.resultat);
       liste = [{ n: d.numero, consigne: d.consigne, code: d.code, temps: d.temps }]; i = 0; total = d.total;
@@ -122,12 +122,17 @@
   };
 
   /* ----- Version serveur ----- */
-  const erreur = (e) => { alerte('Erreur', e && e.message ? e.message : 'Connexion impossible'); };
+  // reprise : action relancée par le bouton « Réessayer »
+  const erreur = (e, reprise) => { alerte('Erreur', e && e.message ? e.message : 'Connexion impossible', reprise); };
 
   // Envoie les saisies au serveur, qui vérifie le délai, corrige et enregistre
   const repondreServeur = async (saisies) => {
     $$('#code input').forEach((e) => { e.disabled = true; });
-    const d = await API.repondre(saisies).catch(erreur);
+    const d = await API.repondre(saisies).catch((e) => {
+      // 409 : le serveur avait déjà reçu cette réponse, on passe à la suite.
+      if (e.statut === 409) question();
+      else erreur(e, () => repondreServeur(saisies));
+    });
     if (!d) return;
     const retour = d.correcte !== undefined; // le serveur n'envoie juste/faux que si RETOUR_IMMEDIAT = true (config.php)
     if (retour) {
@@ -139,7 +144,7 @@
 
   // Affiche le résultat calculé par le serveur
   const bilanServeur = (r) => {
-    enCours = false; clearInterval(tm); tm = 0; sons.musique.pause();
+    enCours = false; apresAlerte = null; clearInterval(tm); tm = 0; sons.musique.pause();
     const libelle = { termine: 'normal', suspect: 'suspect', a_verifier: 'à vérifier' };
     $('#r-score').textContent = `${r.score} / ${r.scoreMax}`;
     $('#r-detail').textContent = `Temps total : ${r.tempsTotal} s · Statut : ${libelle[r.statut] || r.statut} · Sorties de page : ${r.sorties}`;
@@ -150,7 +155,14 @@
   };
 
   /* ----- Anti-triche : sorties de la page ----- */
-  const alerte = (t, p) => { $('#a-t').textContent = t; $('#a-p').textContent = p; $('#alerte').classList.add('on'); };
+  let apresAlerte = null;
+  const alerte = (t, p, reprise = null) => {
+    $('#a-t').textContent = t; $('#a-p').textContent = p;
+    // Un avertissement ne doit pas faire perdre une reprise en attente.
+    apresAlerte = reprise || apresAlerte;
+    $('#a-ok').textContent = apresAlerte ? 'Réessayer' : 'Reprendre';
+    $('#alerte').classList.add('on'); $('#a-ok').focus();
+  };
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) { absent = performance.now(); return; }
     if (!enCours || essai) return;
@@ -174,7 +186,11 @@
   $('#b-start').onclick = () => lancer(false);
   $('#b-ok').onclick = terminer;
   $('#b-retour').onclick = () => show('s-consignes');
-  $('#a-ok').onclick = () => $('#alerte').classList.remove('on');
+  $('#a-ok').onclick = () => {
+    $('#alerte').classList.remove('on');
+    const suite = apresAlerte; apresAlerte = null;
+    if (suite) suite();
+  };
   $('#son').onclick = () => {
     muet = !muet; $('#son').textContent = muet ? 'Son : non' : 'Son : oui';
     muet ? sons.musique.pause() : (enCours && sons.musique.play().catch(() => {}));

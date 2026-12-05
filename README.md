@@ -1,7 +1,7 @@
 # Hackathon UIYA — Plateforme de compétition
 
 Plateforme web de la compétition de mini-jeux du **Hackathon UIYA, Licence 1**.
-Chaque étudiant crée un compte, joue aux quatre épreuves (une seule tentative par jeu)
+Chaque étudiant crée un compte, joue aux cinq épreuves (une seule tentative par jeu)
 et marque des points. Les points s'additionnent dans un classement général : les
 **10 premiers** sont qualifiés pour la finale.
 
@@ -22,12 +22,13 @@ sur une seule base de données.
 
    ou, dans phpMyAdmin : onglet **Importer** → `db/schema.sql`.
 
-   Le script crée la base `hackathon_uiya_l1`, les tables, les vues, les quatre jeux
+   Le script crée la base `hackathon_uiya_l1`, les tables, les vues, les cinq jeux
    et les 25 questions. Il est **idempotent et non destructif** : on peut le rejouer
    sans perdre une seule ligne.
 
 3. **Vérifier les identifiants MySQL** dans [`includes/db.php`](includes/db.php)
-   (par défaut `root`, sans mot de passe). C'est le **seul** fichier à adapter :
+   (par défaut `root`, sans mot de passe). Pour un compte dédié, copier
+   `includes/config.local.exemple.php` en `includes/config.local.php` (voir la section 8 de `db/schema.sql`) :
    tout le projet passe par lui.
 
 4. **Ouvrir** `http://localhost/hackathon/`.
@@ -44,6 +45,9 @@ hackathon/
 ├─ inscription.php        Création d'un compte étudiant
 ├─ connexion.php          Ouverture de session
 ├─ deconnexion.php
+├─ mot-de-passe-oublie.php  Demande de réinitialisation (transmise à l'admin)
+├─ reinitialisation.php     Nouveau mot de passe, avec un lien à usage unique
+├─ admin-demandes.php       Demandes à approuver ou refuser (administrateurs)
 ├─ dashboard.php          ★ Tableau de bord du joueur, page d'arrivée après connexion
 ├─ classement-direct.php  ★ Classement en direct (scores de tous les joueurs)
 ├─ profil.php             ★ Pseudo, filière et photo de profil
@@ -57,16 +61,16 @@ hackathon/
 │  ├─ db.php              Connexion PDO unique + libellés des jeux
 │  ├─ auth.php            Session, comptes, présence, jeton anti-CSRF
 │  ├─ classement.php      Données et rendu du classement (source unique)
+│  ├─ demandes.php        Demandes « mot de passe oublié » et liens
 │  ├─ avatar.php          Réception et ré-encodage des photos de profil
 │  └─ layout.php          En-tête et pied de page des pages PHP
 │
 ├─ api/
-│  ├─ enregistrer_score.php   Enregistrement de score commun (session + barème)
+│  ├─ admin.php               Supervision au format JSON (administrateurs)
 │  └─ classement.php          Classement au format JSON (temps réel)
 │
 ├─ db/
-│  ├─ schema.sql          Script d'installation UNIQUE
-│  ├─ demo.sql            Jeu de données de démonstration (13 joueurs)
+│  ├─ schema.sql          Script UNIQUE : structure, jeux et démonstration
 │  └─ MODELE.md           Modèle de données et requêtes utiles
 │
 ├─ css/  js/              Habillage et scripts (dont tableau.css / tableau.js)
@@ -76,7 +80,8 @@ hackathon/
    ├─ vrai-ou-faux/       Quiz 15 questions · API serveur dédiée
    ├─ code-challenge/     Pseudocode à trous · API serveur dédiée
    ├─ qcm-ultime/         QCM 10 questions × 7 s
-   └─ chasseur-bugs-c/    Erreurs de compilation en C
+   ├─ chasseur-bugs-c/    Erreurs de compilation en C
+   └─ reseau-linux/       Quiz Réseau & Linux, 10 questions × 15 s (questions dans questions.php)
 ```
 
 ---
@@ -88,7 +93,7 @@ index.php ──┬─ « Inscription » ─→ inscription.php ─┐
             └─ « Connexion »   ─→ connexion.php   ─┴─→ dashboard.php
                                                           │
           barre latérale du dashboard ────────────────────┤
-                                                          ├─→ jeux.php             (les 4 épreuves)
+                                                          ├─→ jeux.php             (les 5 épreuves)
                                                           ├─→ classement-direct.php (scores en direct)
                                                           ├─→ profil.php           (pseudo, photo)
                                                           ├─→ parametres.php       (mot de passe)
@@ -99,7 +104,7 @@ Un visiteur qui n'est pas connecté et qui ouvre une page de jeu, le dashboard o
 les paramètres est renvoyé vers `connexion.php`, puis ramené automatiquement là où
 il voulait aller.
 
-**Quitter une épreuve ramène au dashboard**, jamais au site vitrine : les quatre
+**Quitter une épreuve ramène au dashboard**, jamais au site vitrine : les cinq
 jeux renvoient vers `dashboard.php`, `jeux.php` ou `classement-direct.php` — le
 joueur ne sort pas de son espace en cours de compétition.
 
@@ -151,7 +156,7 @@ noire et orange — barre de navigation à gauche, bannière et jeux au centre.
 
 Tout y vient de la base :
 
-- la **bannière** fait défiler les quatre épreuves (changement toutes les 5 secondes,
+- la **bannière** fait défiler les cinq épreuves (changement toutes les 5 secondes,
   clic sur les indicateurs ou flèches du clavier). Une épreuve déjà jouée affiche le
   score obtenu à la place du bouton « Jouer maintenant » ;
 - les **cartes** reprennent les jeux de la table `jeux`, avec leur catégorie, leur
@@ -209,11 +214,8 @@ au sort, et l'ancienne photo est supprimée à chaque remplacement.
 
 ## Données de démonstration
 
-Pour présenter le tableau de bord sans attendre de vrais candidats :
-
-```bash
-mysql -u root hackathon_uiya_l1 < db/demo.sql
-```
+Pour présenter le tableau de bord sans attendre de vrais candidats, `db/schema.sql`
+(section 7) installe aussi, tant qu'aucun vrai compte n'existe :
 
 13 joueurs fictifs avec leurs scores, dont 7 marqués « en ligne ». Mot de passe
 commun : `demo12345` (exemple : `awa.demo@uiya.test`). Le script est rejouable.
@@ -224,7 +226,7 @@ commun : `demo12345` (exemple : `awa.demo@uiya.test`). Le script est rejouable.
 DELETE FROM etudiants WHERE email LIKE '%.demo@uiya.test';
 ```
 
-## Les quatre épreuves
+## Les cinq épreuves
 
 | Épreuve | Principe | Barème | Conception |
 |---|---|---|---|
@@ -232,6 +234,7 @@ DELETE FROM etudiants WHERE email LIKE '%.demo@uiya.test';
 | **Code Challenge** | 10 algorithmes à trous en pseudocode, 30 s par question, sorties de page surveillées | 10 pts | Paul |
 | **QCM Ultime** | 10 questions, 7 s chacune, sans retour en arrière | 10 pts | Samir |
 | **Chasseur de bugs C** | Trouver l'erreur de compilation dans 10 bouts de code C, 3 vies | 10 pts | Jean Lahoban |
+| **Quiz Réseau & Linux** | Commandes Linux, ports, Windows et Linux : 10 questions, 15 s chacune, 2 pts par bonne réponse | 20 pts | — |
 
 Les épreuves ne sont pas écrites en dur dans les pages : elles viennent de la table
 `jeux` (nom, description, barème, dossier). Ajouter une épreuve = ajouter une ligne.
@@ -263,7 +266,7 @@ Les épreuves ne sont pas écrites en dur dans les pages : elles viennent de la 
 | Nombre de qualifiés pour la finale | [`includes/classement.php`](includes/classement.php) (`CLASSEMENT_FINALISTES`) | 10 |
 | Rythme du temps réel | [`classement-direct.php`](classement-direct.php) (`data-intervalle`) | 5 000 ms |
 | Délai avant « hors ligne » | [`includes/auth.php`](includes/auth.php) (`AUTH_PRESENCE_MINUTES`) | 5 minutes |
-| Identifiants MySQL | [`includes/db.php`](includes/db.php) | `root`, sans mot de passe |
+| Identifiants MySQL | `includes/config.local.php` (non versionné) | `root`, sans mot de passe |
 | Joueurs de démonstration | base de données | 13 comptes `*.demo@uiya.test` **à supprimer** |
 
 Pour resserrer la fenêtre de Code Challenge :
@@ -294,4 +297,29 @@ Projet collectif des étudiants de Licence 1 — Université Internationale de Y
 Chasseur de bugs : Jean Lahoban.
 
 
-le dashboard n'est apas une page 
+le dashboard n'est apas une page
+
+## Mot de passe oublié
+
+1. Le joueur clique sur « J'ai oublié mon mot de passe » et donne son e-mail ou son pseudo.
+2. L'administrateur voit un badge dans le menu. Il vérifie l'identité de la personne, puis approuve ou refuse.
+3. S'il approuve, un lien s'affiche **une seule fois** : il le transmet au joueur (usage unique, 30 minutes).
+4. Le joueur choisit son nouveau mot de passe ; ses autres sessions se ferment.
+
+Base déjà installée : rejouer `db/schema.sql` (aucune donnée n'est supprimée).
+Si l'administrateur ouvre le site par `localhost`, renseigner `url` dans `includes/config.local.php`.
+Un administrateur ne peut pas approuver sa propre demande : prévoir au moins deux comptes administrateurs.
+
+| Réglage | Fichier |
+|---|---|
+| `PASSWORD_MIN_LENGTH` (8), `PASSWORD_MOTIF` (lettre, chiffre, caractère spécial) | `includes/securite.php` |
+| `LIEN_MINUTES` (30), `DEMANDES_MAX_PAR_IP` (10 par heure) | `includes/demandes.php` |
+
+Tests (base jetable, sans toucher aux données) : `php tests/mot_de_passe.php`.
+
+## Sécurité
+
+- `includes/securite.php` : en-têtes HTTP, origine des requêtes, limitation des essais, règles de mot de passe.
+- `includes/epreuve.php` : corrige les quiz côté serveur ; le navigateur n'envoie jamais de score.
+- `.htaccess` : bloque `.git`, `db/`, `includes/` et les banques de questions (Apache, `AllowOverride All`).
+- Avant la mise en ligne : HTTPS, compte MySQL dédié, suppression des comptes de démonstration, sauvegarde testée.
