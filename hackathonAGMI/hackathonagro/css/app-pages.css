@@ -1,0 +1,805 @@
+/* ============================================================
+   app-pages.css — contenu des pages de l'espace joueur
+
+   La barre latérale, la grille et les cartes viennent de dashboard.css.
+   Ce fichier habille ce qui se trouve DANS la colonne centrale des pages
+   intérieures : titres, panneaux, formulaires, messages, fiches.
+
+   Il pose aussi les variables attendues par css/tableau.css (le classement),
+   pour que ce dernier s'affiche avec la palette terre et feuillage Agro.
+   ============================================================ */
+
+/* ---------- Pont de variables pour tableau.css ---------- */
+.app {
+  --bg: var(--noir);
+  --text: var(--texte);
+  --title: var(--texte);
+  --muted: var(--gris);
+  --faint: #a3b59b;
+  --ink: #07120a;
+  --line: rgba(255, 255, 255, 0.07);
+  --line-strong: rgba(155, 225, 93, 0.3);
+  --accent: var(--orange);
+  --accent-hover: var(--orange-clair);
+  --accent-rgb: 111 191 59;
+  --display: "Inter", system-ui, sans-serif;
+  --sans: "Inter", system-ui, sans-serif;
+  --hero-x: 0px;
+  --nav-h: 0px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* ---------- Colonne centrale d'une page intérieure ---------- */
+.centre--page {
+  display: block;
+  padding: 24px 26px 32px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #264030 transparent;
+}
+
+.centre--page::-webkit-scrollbar {
+  width: 7px;
+}
+
+.centre--page::-webkit-scrollbar-thumb {
+  background: #264030;
+  border-radius: 999px;
+}
+
+/* ---------- Titre de page ---------- */
+.tete {
+  margin-bottom: 22px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.tete__titre {
+  font-size: clamp(22px, 3vw, 30px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.tete__titre span {
+  color: var(--orange);
+}
+
+.tete__sous {
+  margin-top: 7px;
+  max-width: 70ch;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--gris);
+}
+
+.tete__sous strong {
+  color: var(--gris-clair);
+  font-weight: 600;
+}
+
+/* ---------- Messages ---------- */
+.message {
+  margin-bottom: 18px;
+  padding: 12px 16px;
+  border-left: 3px solid var(--orange);
+  border-radius: 8px;
+  background: rgba(111, 191, 59, 0.1);
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--texte);
+}
+
+.message--erreur {
+  border-left-color: #ff5a4d;
+  background: rgba(255, 90, 77, 0.12);
+}
+
+.message--succes {
+  border-left-color: var(--vert);
+  background: rgba(61, 220, 132, 0.12);
+}
+
+.message a {
+  color: var(--orange-clair);
+  text-decoration: underline;
+}
+
+/* ---------- Panneaux ---------- */
+.duo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+
+.panneau {
+  padding: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--r-carte);
+  background: #0f2415;
+}
+
+.panneau__titre {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.panneau__aide {
+  margin: 6px 0 18px;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--gris);
+}
+
+.panneau__pied {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--gris);
+}
+
+.panneau__pied a,
+.lien {
+  color: var(--orange);
+  transition: color var(--transition);
+}
+
+.panneau__pied a:hover,
+.lien:hover {
+  color: var(--orange-clair);
+  text-decoration: underline;
+}
+
+/* ---------- Formulaires ---------- */
+.champ {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.champ label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gris);
+}
+
+.champ input,
+.champ select {
+  width: 100%;
+  height: 38px;
+  padding: 0 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--texte);
+  font: inherit;
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.champ input[type="file"] {
+  height: auto;
+  padding: 10px 14px;
+  font-size: 12px;
+  color: var(--gris);
+  cursor: pointer;
+}
+
+.champ input:focus,
+.champ select:focus {
+  outline: none;
+  background: var(--surface-survol);
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px rgba(111, 191, 59, 0.14);
+}
+
+.champ__aide {
+  font-size: 11px;
+  color: #a3b59b;
+}
+
+.grille-champs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 14px;
+}
+
+.champ--large {
+  grid-column: 1 / -1;
+}
+
+.case {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 4px 0 14px;
+  font-size: 12px;
+  color: var(--gris);
+  cursor: pointer;
+}
+
+.case input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--orange);
+}
+
+.actions {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ---------- Boutons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: transparent;
+  color: var(--texte);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition), transform var(--transition);
+}
+
+.btn:hover {
+  border-color: var(--orange);
+  color: var(--orange);
+}
+
+.btn--plein {
+  background: var(--degrade);
+  border-color: transparent;
+  color: #07120a;
+  font-weight: 700;
+  box-shadow: 0 10px 26px -12px rgba(111, 191, 59, 0.9);
+}
+
+.btn--plein:hover {
+  color: #07120a;
+  filter: brightness(1.07);
+  transform: translateY(-2px);
+}
+
+/* ---------- Fiche d'informations ---------- */
+.fiche {
+  display: grid;
+  gap: 13px;
+}
+
+.fiche dt {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #a3b59b;
+}
+
+.fiche dd {
+  margin-top: 3px;
+  font-size: 13px;
+  color: var(--texte);
+  overflow-wrap: anywhere;
+}
+
+/* ============================================================
+   Carte de profil (inspirée des cartes de profil social)
+   Bannière en haut, grosse pastille à cheval, puis identité
+   et chiffres clés.
+   ============================================================ */
+.profil-grille {
+  display: grid;
+  grid-template-columns: minmax(300px, 420px) minmax(320px, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.pcarte {
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 26px;
+  background: #0f2415;
+  box-shadow: 0 24px 60px -34px rgba(111, 191, 59, 0.6);
+}
+
+/* ---------- Bannière ---------- */
+.pcarte__banniere {
+  position: relative;
+  height: 180px;
+  background: linear-gradient(135deg, #6fbf3b 0%, #2f7d24 42%, #07120a 100%);
+}
+
+.pcarte__banniere svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Petits raccourcis en bas à droite de la bannière */
+.pcarte__liens {
+  position: absolute;
+  right: 18px;
+  bottom: 16px;
+  display: flex;
+  gap: 8px;
+}
+
+.pcarte__liens a {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.42);
+  color: #d9edc7;
+  transition: background var(--transition), color var(--transition), transform var(--transition);
+}
+
+.pcarte__liens a:hover {
+  background: #07120a;
+  color: var(--orange-clair);
+  transform: translateY(-2px);
+}
+
+.pcarte__liens svg {
+  position: static;
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Corps ---------- */
+.pcarte__corps {
+  position: relative;
+  padding: 0 24px 26px;
+}
+
+.pcarte__avatar {
+  width: 112px;
+  height: 112px;
+  margin-top: -56px;
+  border-radius: 50%;
+  font-size: 32px;
+  box-shadow: 0 0 0 6px #0f2415;
+}
+
+.pcarte__action {
+  position: absolute;
+  top: 18px;
+  right: 24px;
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 26px;
+  border-radius: 999px;
+  background: var(--degrade);
+  color: #07120a;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 10px 24px -12px rgba(111, 191, 59, 0.9);
+  transition: filter var(--transition), transform var(--transition);
+}
+
+.pcarte__action:hover {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+}
+
+.pcarte__nom {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+/* Pastille des qualifiés, à la place du badge « compte vérifié » */
+.pcarte__badge {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: var(--degrade);
+}
+
+.pcarte__badge svg {
+  width: 11px;
+  height: 11px;
+  fill: none;
+  stroke: #07120a;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pcarte__identifiant {
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--gris);
+  overflow-wrap: anywhere;
+}
+
+.pcarte__bio {
+  margin-top: 16px;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--gris-clair);
+}
+
+.pcarte__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin-top: 24px;
+}
+
+.pcarte__stats p {
+  font-size: 13px;
+  color: var(--gris);
+}
+
+.pcarte__stats strong {
+  margin-right: 5px;
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--texte);
+}
+
+.pcarte__stats .accent {
+  color: var(--orange);
+}
+
+@media (max-width: 980px) {
+  .profil-grille {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Profil ---------- */
+.profil-carte {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.avatar--grand {
+  width: 96px;
+  height: 96px;
+  border-radius: 14px;
+  font-size: 28px;
+}
+
+.profil-identite {
+  min-width: 0;
+}
+
+/* Initiales affichées dans la grande pastille, faute de photo */
+.avatar-initiales {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* Titre de tableau réservé aux lecteurs d'écran (classement) */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.profil-nom {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+.profil-meta {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--gris);
+  overflow-wrap: anywhere;
+}
+
+.profil-meta--discret {
+  font-size: 11px;
+  color: #a3b59b;
+}
+
+/* ---------- Chiffres clés ---------- */
+.chiffres {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.chiffres div {
+  padding: 14px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  background: #0f2415;
+}
+
+.chiffres strong {
+  display: block;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--orange);
+}
+
+.chiffres span {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #a3b59b;
+}
+
+/* ============================================================
+   Page Jeux : rangée de vignettes façon boutique
+   Le visuel garde son dégradé vers le noir, le texte vient dessous.
+   ============================================================ */
+.jeux__compte {
+  font-size: 11.5px;
+  color: var(--gris);
+  white-space: nowrap;
+}
+
+.jeux__compte strong {
+  color: var(--orange);
+  font-weight: 700;
+}
+
+.rangee {
+  position: relative;
+  min-height: 0;
+}
+
+.rangee__piste {
+  display: grid;
+  grid-auto-flow: column;
+  /* Largeur plafonnée : sans cela, sur un grand écran, une vignette au
+     format 3/4 devient si haute que son nom et son bouton sortent de l'écran. */
+  grid-auto-columns: minmax(148px, 230px);
+  justify-content: space-between;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+}
+
+.rangee__piste::-webkit-scrollbar {
+  display: none;
+}
+
+/* Flèche ronde, comme sur la maquette */
+.rangee__fleche {
+  position: absolute;
+  top: 34%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+  background: rgba(10, 10, 10, 0.88);
+  color: var(--gris-clair);
+  transition: background var(--transition), color var(--transition), transform var(--transition);
+}
+
+.rangee__fleche:hover {
+  background: #07120a;
+  color: var(--orange);
+  transform: scale(1.06);
+}
+
+.rangee__fleche svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.rangee__fleche--avant {
+  left: -12px;
+}
+
+.rangee__fleche--apres {
+  right: -12px;
+}
+
+/* ---------- Vignette ---------- */
+.vignette {
+  display: flex;
+  flex-direction: column;
+  scroll-snap-align: start;
+  min-width: 0;
+}
+
+.vignette__visuel {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 4;
+  /* Le visuel ne prend jamais toute la hauteur : le nom et le lien « Jouer »
+     restent visibles sous l'image, quelle que soit la taille de l'écran. */
+  max-height: clamp(150px, 22vh, 230px);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: var(--r-carte);
+  background: #0b160e;
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.vignette__visuel:hover {
+  transform: translateY(-4px);
+  border-color: var(--bord-fort);
+  box-shadow: var(--lueur-carte);
+}
+
+.vignette__image {
+  position: absolute;
+  inset: 0;
+}
+
+.vignette__image svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Le dégradé sur l'image, repris de la maquette */
+.vignette__voile {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, #08140c 4%, rgba(5, 11, 7, 0.6) 34%, transparent 66%);
+}
+
+.vignette__badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  backdrop-filter: blur(4px);
+}
+
+.vignette__fait {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 4px 10px;
+  border: 1px solid rgba(111, 191, 59, 0.4);
+  border-radius: 999px;
+  background: rgba(10, 10, 10, 0.75);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--orange-clair);
+}
+
+.vignette__nom {
+  margin-top: 11px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vignette__meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 3px;
+  font-size: 11.5px;
+  color: var(--gris);
+}
+
+.vignette__meta span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vignette .btn-jouer {
+  margin-top: 9px;
+}
+
+.jeux__note {
+  margin-top: 18px;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: #a3b59b;
+}
+
+.vide {
+  padding: 30px 0;
+  font-size: 12.5px;
+  color: var(--gris);
+}
+
+/* ---------- Le classement dans la colonne centrale ---------- */
+.centre--page .tdb {
+  padding: 0;
+}
+
+
+.centre--page .tdb-table {
+  min-width: 560px;
+}
+
+.centre--page .tdb-l td {
+  height: 52px;
+  font-size: 15px;
+}
+
+.centre--page .tdb-l .c-rang {
+  font-size: 20px;
+}
+
+.centre--page .tdb-l .c-total {
+  font-size: 19px;
+}
+
+.centre--page .tdb-nom {
+  font-size: 13px;
+}
+
+.centre--page .tdb-filiere {
+  font-size: 11px;
+}
+
+.centre--page .tdb-legende,
+.centre--page .tdb-chiffres div span {
+  font-size: 11px;
+}
+
+/* ---------- Écrans étroits ---------- */
+@media (max-width: 760px) {
+  .centre--page {
+    padding: 16px 14px 24px;
+  }
+
+  .grille-champs {
+    grid-template-columns: 1fr;
+  }
+
+  .profil-carte {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}
