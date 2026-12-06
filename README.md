@@ -111,13 +111,13 @@ joueur ne sort pas de son espace en cours de compétition.
 ## L'espace joueur : une seule barre latérale
 
 Une fois connecté, le joueur reste dans la même interface : la **barre latérale
-« UIYA PLAY » est identique sur les cinq pages** (dashboard, jeux, classement,
+« IGL PLAY » est identique sur les cinq pages** (dashboard, jeux, classement,
 profil, paramètres), avec l'entrée courante mise en évidence et la carte du
 joueur en bas.
 
 Le menu liste **Jeux, Classement et Profil**, puis Paramètres, Aide et
 Déconnexion. Le tableau de bord n'y figure pas : c'est la page d'arrivée après
-connexion, et **le logo « UIYA PLAY » y ramène** depuis n'importe quelle page.
+connexion, et **le logo « IGL PLAY » y ramène** depuis n'importe quelle page.
 
 Elle est définie une seule fois, dans [`includes/app.php`](includes/app.php) :
 
@@ -151,7 +151,7 @@ connexion, inscription, classement public — gardent le gabarit historique
 
 ## Le tableau de bord du joueur
 
-Après connexion, le joueur arrive sur **`dashboard.php`** : l'interface « UIYA PLAY »,
+Après connexion, le joueur arrive sur **`dashboard.php`** : l'interface « IGL PLAY »,
 noire et orange — barre de navigation à gauche, bannière et jeux au centre.
 
 Tout y vient de la base :

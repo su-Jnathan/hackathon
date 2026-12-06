@@ -1,6 +1,6 @@
 <?php
 /**
- * includes/app.php — gabarit commun de l'espace joueur « UIYA PLAY ».
+ * includes/app.php — gabarit commun de l'espace joueur « IGL PLAY ».
  *
  * La barre latérale (navigation + carte du joueur) est définie ICI, une seule
  * fois, et reste affichée sur toutes les pages de l'espace connecté :
@@ -26,7 +26,7 @@ require_once __DIR__ . '/demandes.php';
  * Les entrées de la barre latérale, dans l'ordre d'affichage.
  *
  * Le tableau de bord n'y figure pas : c'est la page d'arrivée après connexion,
- * et on y revient par le logo « UIYA PLAY », en haut de la barre.
+ * et on y revient par le logo « IGL PLAY », en haut de la barre.
  */
 const APP_MENU = [
     'jeux' => ['Jeux', 'jeux.php'],
@@ -124,7 +124,7 @@ function app_entete(string $titre, string $actif = '', array $styles = [], strin
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title><?= e($titre) ?> — UIYA PLAY</title>
+  <title><?= e($titre) ?> — IGL PLAY</title>
   <meta name="theme-color" content="#0a0a0a">
   <link rel="icon" type="image/webp" href="assets/phoenix.webp">
 
@@ -149,13 +149,9 @@ function app_entete(string $titre, string $actif = '', array $styles = [], strin
     <!-- ===== Barre latérale (identique sur toutes les pages) ===== -->
     <aside class="lateral">
 
-      <a class="logo" href="dashboard.php" aria-label="UIYA PLAY, retour au tableau de bord">
-        <span class="logo__icone" aria-hidden="true">
-          <svg viewBox="0 0 24 24">
-            <path d="M5 12h14M12 5v14" stroke-linecap="round" />
-          </svg>
-        </span>
-        <span class="logo__texte">UIYA <span>PLAY</span></span>
+      <a class="logo" href="dashboard.php" aria-label="IGL PLAY, retour au tableau de bord">
+        <img class="logo__phenix" src="<?= asset('assets/phoenix.webp') ?>" alt="" width="849" height="804">
+        <span class="logo__texte">IGL <span>PLAY</span></span>
       </a>
 
       <nav aria-label="Navigation principale">

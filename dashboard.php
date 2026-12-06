@@ -2,7 +2,7 @@
 /**
  * dashboard.php — page d'arrivée du joueur après sa connexion.
  *
- * Reprend la maquette « UIYA PLAY » (noir et orange, trois colonnes) et la
+ * Reprend la maquette « IGL PLAY » (noir et orange, trois colonnes) et la
  * branche sur les données réelles :
  *   - le joueur connecté (session) ;
  *   - les cinq épreuves et celles qu'il a déjà jouées ;

@@ -1,5 +1,5 @@
 /**
- * dashboard.js — interactions du tableau de bord « UIYA PLAY ».
+ * dashboard.js — interactions du tableau de bord « IGL PLAY ».
  *
  *   1. Carrousel de la bannière : défilement automatique toutes les 5 s,
  *      clic sur les indicateurs, flèches du clavier.

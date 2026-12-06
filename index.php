@@ -169,17 +169,17 @@ try {
 
       <div class="hero__copy">
         <h1 class="hero__title">
-          <span class="line" style="--i:0"><span>Nous vous</span></span>
-          <span class="line" style="--i:1"><span>presentons</span></span>
-          <span class="line" style="--i:2"><span>la bienvenue a</span></span>
-          <span class="line" style="--i:3"><span>l'Hackathon IGL</span></span>
+          <span class="line" style="--i:0"><span>Code.</span></span>
+          <span class="line" style="--i:1"><span>Affronte.</span></span>
+          <span class="line" style="--i:2"><span>Grimpe.</span></span>
+          <span class="line" style="--i:3"><span>Vise le sommet.</span></span>
         </h1>
 
         <div class="hero__aside">
           <div>
-            <p>24 heures pour coder, créer et faire renaître vos idées, en équipe.</p>
+            <p>Ton hackathon perso d'étudiant IGL : relève les défis de code et dépasse tes amis.</p>
             <div class="hero__row">
-              <a class="btn btn--primary" href="<?= $etudiant ? 'dashboard.php' : 'inscription.php' ?>"><?= $etudiant ? 'Mon dashboard' : 'Je m\'inscris' ?></a>
+              <a class="btn btn--primary" href="<?= $etudiant ? 'dashboard.php' : 'inscription.php' ?>"><?= $etudiant ? 'Mon dashboard' : 'Relever le défi' ?></a>
               <div class="countdown" id="countdown">
                 <!-- À MODIFIER : dates -->
                 <p class="hero__date">21 – 22 novembre 2026</p>
@@ -237,10 +237,10 @@ try {
     <!-- ===== Bandeau défilant ===== -->
     <div class="marquee" aria-hidden="true">
       <div class="marquee__track" id="marquee">
-        <span class="fill">Coder</span><span class="dot">·</span><span>Créer</span><span class="dot">·</span><span
-          class="fill">Collaborer</span><span class="dot">·</span><span>Renaître</span><span class="dot">·</span>
-        <span class="fill">Coder</span><span class="dot">·</span><span>Créer</span><span class="dot">·</span><span
-          class="fill">Collaborer</span><span class="dot">·</span><span>Renaître</span>
+        <span class="fill">Coder</span><span class="dot">·</span><span>Affronter</span><span class="dot">·</span><span
+          class="fill">Grimper</span><span class="dot">·</span><span>Gagner</span><span class="dot">·</span>
+        <span class="fill">Coder</span><span class="dot">·</span><span>Affronter</span><span class="dot">·</span><span
+          class="fill">Grimper</span><span class="dot">·</span><span>Gagner</span>
       </div>
     </div>
 
@@ -261,8 +261,8 @@ try {
             <p class="fact__value">24 h de code</p>
           </div>
           <div class="cell fact" data-reveal>
-            <p class="fact__label">Équipes</p>
-            <p class="fact__value">2 à 5 personnes</p>
+            <p class="fact__label">Format</p>
+            <p class="fact__value">En solo</p>
           </div>
           <div class="cell fact" data-reveal>
             <p class="fact__label">Lieu</p>
@@ -282,34 +282,34 @@ try {
         <div class="row__body cols-2">
           <div class="cell">
             <h2 class="h2" data-reveal="lines">
-              <span class="line"><span>Le phénix renaît.</span></span>
-              <span class="line"><span><em>Vos idées aussi.</em></span></span>
+              <span class="line"><span>Un hackathon.</span></span>
+              <span class="line"><span><em>Rien que pour toi.</em></span></span>
             </h2>
             <div class="about__text lead" data-reveal style="--d:.2s">
-              <p>Le DevSquad Hackathon réunit développeurs, designers et passionnés de technologie autour d'un même défi
-                : transformer une idée en prototype fonctionnel en seulement 24 heures.</p>
-              <p>Comme le phénix qui renaît de ses cendres, chaque projet part de zéro pour prendre son envol. Débutants
-                comme confirmés, tout le monde a sa place dans l'escouade.</p>
+              <p>Le DevSquad Hackathon est fait pour les étudiants en IGL. Ici, pas d'équipe pour te cacher :
+                tu joues en solo, tu relèves des défis de code et chaque point compte.</p>
+              <p>Tes amis deviennent tes rivaux. Débutant ou confirmé, tu pars de zéro comme eux. Un seul objectif :
+                grimper au classement et prendre la première place.</p>
             </div>
           </div>
           <div class="cell">
             <ol class="pillars" data-stagger>
               <li data-reveal><span class="pillars__num">i.</span>
                 <div>
-                  <h3>Coder</h3>
-                  <p>Concevez et développez une solution concrète, du premier croquis à la démo.</p>
+                  <h3>S'inscrire</h3>
+                  <p>Crée ton compte en une minute avec ton e-mail étudiant et entre dans l'arène.</p>
                 </div>
               </li>
               <li data-reveal><span class="pillars__num">ii.</span>
                 <div>
-                  <h3>Collaborer</h3>
-                  <p>Formez une équipe pluridisciplinaire, épaulée par des mentors tout au long de l'aventure.</p>
+                  <h3>Relever les défis</h3>
+                  <p>Enchaîne les épreuves chronométrées. Une seule tentative par jeu : vise juste.</p>
                 </div>
               </li>
               <li data-reveal><span class="pillars__num">iii.</span>
                 <div>
-                  <h3>Présenter</h3>
-                  <p>Pitchez votre projet devant un jury de professionnels et visez le Phénix d'or.</p>
+                  <h3>Grimper au classement</h3>
+                  <p>Cumule tes points, dépasse tes amis et décroche le Phénix d'or.</p>
                 </div>
               </li>
             </ol>
@@ -329,10 +329,10 @@ try {
           <div class="cell head">
             <h2 class="h2" data-reveal="lines">
               <span class="line"><span>Deux jours,</span></span>
-              <span class="line"><span><em>une seule mission</em></span></span>
+              <span class="line"><span><em>un seul sommet</em></span></span>
             </h2>
-            <p class="lead" data-reveal style="--d:.2s">Du coup d'envoi à la remise des prix, voici le déroulé du
-              week-end.</p>
+            <p class="lead" data-reveal style="--d:.2s">Du coup d'envoi à la remise des prix, voici ton parcours
+              vers le sommet.</p>
           </div>
           <div class="cols-2">
             <article class="cell day" data-reveal>
@@ -344,19 +344,19 @@ try {
                   <div><strong>Accueil des participants</strong><span>Enregistrement et petit-déjeuner</span></div>
                 </li>
                 <li><time>09:30</time>
-                  <div><strong>Cérémonie d'ouverture</strong><span>Présentation des défis et du jury</span></div>
+                  <div><strong>Cérémonie d'ouverture</strong><span>Présentation des défis et des règles</span></div>
                 </li>
                 <li><time>10:30</time>
-                  <div><strong>Formation des équipes</strong><span>Rencontres et choix des défis</span></div>
+                  <div><strong>Échauffement</strong><span>Découverte des jeux et des rivaux</span></div>
                 </li>
                 <li class="is-key"><time>11:00</time>
-                  <div><strong>Début du hack</strong><span>Le chrono de 24 h est lancé</span></div>
+                  <div><strong>Début des défis</strong><span>Le chrono de 24 h est lancé</span></div>
                 </li>
                 <li><time>13:00</time>
                   <div><strong>Déjeuner</strong></div>
                 </li>
                 <li><time>16:00</time>
-                  <div><strong>Sessions de mentorat</strong><span>Conseils techniques et produit</span></div>
+                  <div><strong>Sessions de mentorat</strong><span>Conseils pour progresser</span></div>
                 </li>
                 <li><time>20:00</time>
                   <div><strong>Dîner &amp; nuit de code</strong></div>
@@ -369,19 +369,19 @@ try {
               </div>
               <ol class="timeline">
                 <li><time>08:00</time>
-                  <div><strong>Petit-déjeuner</strong><span>Point d'étape avec les mentors</span></div>
+                  <div><strong>Petit-déjeuner</strong><span>Point sur le classement</span></div>
                 </li>
                 <li class="is-key"><time>11:00</time>
-                  <div><strong>Fin du code</strong><span>Rendu des projets</span></div>
+                  <div><strong>Fin des défis</strong><span>Les scores sont figés</span></div>
                 </li>
                 <li><time>12:00</time>
                   <div><strong>Déjeuner</strong></div>
                 </li>
                 <li><time>13:30</time>
-                  <div><strong>Pitchs</strong><span>5 minutes par équipe devant le jury</span></div>
+                  <div><strong>Finale</strong><span>Les 10 premiers s'affrontent</span></div>
                 </li>
                 <li><time>16:30</time>
-                  <div><strong>Délibération du jury</strong></div>
+                  <div><strong>Calcul des scores</strong></div>
                 </li>
                 <li class="is-key"><time>17:00</time>
                   <div><strong>Remise des prix</strong><span>Clôture de l'événement</span></div>
@@ -403,36 +403,36 @@ try {
         <div class="row__body">
           <div class="cell head">
             <h2 class="h2" data-reveal="lines">
-              <span class="line"><span>Choisissez votre</span></span>
-              <span class="line"><span><em>terrain de jeu</em></span></span>
+              <span class="line"><span>Pourquoi relever</span></span>
+              <span class="line"><span><em>le défi ?</em></span></span>
             </h2>
-            <p class="lead" data-reveal style="--d:.2s">Quatre thématiques pour inspirer vos projets. À vous de trouver
-              l'idée qui fera la différence.</p>
+            <p class="lead" data-reveal style="--d:.2s">Quatre bonnes raisons d'entrer dans l'arène. Et une seule
+              façon de le prouver : jouer.</p>
           </div>
           <div class="cols-4 stack-sm" data-stagger>
             <article class="cell challenge" data-reveal>
               <p class="challenge__num">I</p>
-              <h3>IA &amp; Data</h3>
-              <p>Exploitez l'intelligence artificielle et les données pour résoudre un problème concret.</p>
+              <h3>Progresser</h3>
+              <p>Chaque défi muscle ton code : algorithmes, C, réseau, Linux. Tu montes de niveau.</p>
             </article>
             <article class="cell challenge" data-reveal>
               <p class="challenge__num">II</p>
-              <h3>Éducation</h3>
-              <p>Imaginez des outils qui rendent l'apprentissage plus accessible et plus engageant.</p>
+              <h3>Te mesurer</h3>
+              <p>Fini les débats : le classement dit enfin qui est le meilleur de ta promo.</p>
             </article>
             <article class="cell challenge" data-reveal>
               <p class="challenge__num">III</p>
-              <h3>Santé &amp; bien-être</h3>
-              <p>Concevez des solutions pour mieux prévenir, soigner et accompagner au quotidien.</p>
+              <h3>Te faire remarquer</h3>
+              <p>Ton nom en haut du classement, devant toute la promo. La meilleure des cartes de visite.</p>
             </article>
             <article class="cell challenge" data-reveal>
               <p class="challenge__num">IV</p>
-              <h3>Environnement</h3>
-              <p>Développez des projets utiles pour la planète et des villes plus durables.</p>
+              <h3>T'amuser</h3>
+              <p>Des jeux rapides, des chronos serrés, des victoires. Coder n'a jamais été aussi fun.</p>
             </article>
           </div>
-          <p class="cell note" data-reveal>Une idée hors des sentiers battus ? Le <strong>thème libre</strong> est aussi
-            accepté.</p>
+          <p class="cell note" data-reveal>Ta seule limite : le chrono. Ton seul adversaire : <strong>celui juste
+            au-dessus de toi</strong>.</p>
         </div>
       </div>
     </section>
@@ -447,11 +447,11 @@ try {
         <div class="row__body">
           <div class="cell head">
             <h2 class="h2" data-reveal="lines">
-              <span class="line"><span>Faites une pause,</span></span>
-              <span class="line"><span><em>marquez des points</em></span></span>
+              <span class="line"><span>Cinq arènes,</span></span>
+              <span class="line"><span><em>un seul vainqueur</em></span></span>
             </h2>
-            <p class="lead" data-reveal style="--d:.2s">Entre deux sessions de code, des mini-jeux ouverts à toutes les
-              équipes. Chaque victoire rapporte des points bonus au classement.</p>
+            <p class="lead" data-reveal style="--d:.2s">Cinq épreuves chronométrées, une seule tentative chacune.
+              Chaque bonne réponse te fait grimper au classement.</p>
           </div>
           <div class="jeux-grille" data-stagger>
             <div class="cell" data-reveal>
@@ -513,7 +513,7 @@ try {
                   <span class="game__pts">10 pts max</span>
                 </div>
                 <h3>Chasseur de Bugs C</h3>
-                <p>Trouvez l'erreur de compilation dans 10 bouts de code C. 3 vies, 25 secondes par code.</p>
+                <p>Trouve l'erreur de compilation dans 10 bouts de code C. 3 vies, 25 secondes par code.</p>
                 <p class="game__time"><a class="link-arrow" href="jeux/chasseur-bugs-c/">Jouer maintenant
                     <span aria-hidden="true">→</span></a></p>
               </article>
@@ -535,7 +535,7 @@ try {
               </article>
             </div>
           </div>
-          <p class="cell note" data-reveal><a class="link-arrow" href="jeux.php">Voir toutes les épreuves et mes scores <span
+          <p class="cell note" data-reveal><a class="link-arrow" href="jeux.php">Voir toutes les épreuves et tes scores <span
                 aria-hidden="true">→</span></a></p>
         </div>
       </div>
@@ -551,11 +551,11 @@ try {
         <div class="row__body">
           <div class="cell head">
             <h2 class="h2" data-reveal="lines">
-              <span class="line"><span>Classement</span></span>
-              <span class="line"><span><em>en direct</em></span></span>
+              <span class="line"><span>Tes amis sont</span></span>
+              <span class="line"><span><em>devant toi ?</em></span></span>
             </h2>
-            <p class="lead" data-reveal style="--d:.2s">Les points des cinq épreuves s'additionnent en temps réel.
-              Les <strong>10 premiers</strong> du classement général disputent la finale.</p>
+            <p class="lead" data-reveal style="--d:.2s">Pas pour longtemps. Les points s'additionnent en direct et seuls
+              les <strong>10 premiers</strong> disputent la finale.</p>
           </div>
           <div class="cell" data-reveal>
             <table class="board">
@@ -617,8 +617,8 @@ try {
               <span class="line"><span>Quatre phénix</span></span>
               <span class="line"><span><em>à conquérir</em></span></span>
             </h2>
-            <p class="lead" data-reveal style="--d:.2s">Les meilleures équipes repartent avec un trophée, des
-              récompenses et un accompagnement pour faire décoller leur projet.</p>
+            <p class="lead" data-reveal style="--d:.2s">Les meilleurs du classement repartent avec un trophée et des
+              récompenses. Le sommet n'attend que toi.</p>
           </div>
           <div class="cols-4" data-stagger>
             <article class="cell prize prize--gold" data-reveal>
@@ -626,28 +626,28 @@ try {
                   height="804"></div>
               <p class="prize__rank">Premier prix</p>
               <h3>Phénix d'or</h3>
-              <p>Trophée, récompense principale et accompagnement du projet.</p>
+              <p>Trophée, récompense principale et la première place du classement.</p>
             </article>
             <article class="cell prize prize--silver" data-reveal>
               <div class="prize__media" data-reveal="clip"><img loading="lazy" src="assets/phoenix.webp" alt="" width="849"
                   height="804"></div>
               <p class="prize__rank">Deuxième prix</p>
               <h3>Phénix d'argent</h3>
-              <p>Trophée et récompenses pour l'équipe finaliste.</p>
+              <p>Trophée et récompenses pour le dauphin du classement.</p>
             </article>
             <article class="cell prize prize--bronze" data-reveal>
               <div class="prize__media" data-reveal="clip"><img loading="lazy" src="assets/phoenix.webp" alt="" width="849"
                   height="804"></div>
               <p class="prize__rank">Troisième prix</p>
               <h3>Phénix de bronze</h3>
-              <p>Trophée et récompenses pour l'équipe sur le podium.</p>
+              <p>Trophée et récompenses pour la dernière marche du podium.</p>
             </article>
             <article class="cell prize prize--fire" data-reveal>
               <div class="prize__media" data-reveal="clip"><img loading="lazy" src="assets/phoenix.webp" alt="" width="849"
                   height="804"></div>
               <p class="prize__rank">Prix du public</p>
               <h3>Phénix de feu</h3>
-              <p>Le coup de cœur, voté par le public lors des pitchs.</p>
+              <p>Le coup de cœur, voté par le public lors de la finale.</p>
             </article>
           </div>
         </div>
@@ -672,32 +672,32 @@ try {
             <div class="faq" data-reveal>
               <details>
                 <summary>Qui peut participer ?</summary>
-                <p>Tout le monde ! Étudiants, développeurs, designers, chefs de projet ou simples curieux : le hackathon
-                  est ouvert à tous les profils et à tous les niveaux.</p>
+                <p>Tous les étudiants en IGL, quel que soit ton niveau. Un seul compte par étudiant : il porte tes
+                  points et ton rang.</p>
               </details>
               <details>
-                <summary>Faut-il venir avec une équipe ?</summary>
-                <p>Non. Vous pouvez vous inscrire seul et rejoindre une équipe sur place lors de la formation des
-                  équipes. Chaque équipe compte de 2 à 5 personnes.</p>
+                <summary>Faut-il former une équipe ?</summary>
+                <p>Non. Ici, tu joues en solo : ton score n'appartient qu'à toi. Tes amis, eux, deviennent tes
+                  rivaux au classement.</p>
               </details>
               <details>
                 <summary>Faut-il savoir coder ?</summary>
-                <p>Pas forcément. Une bonne équipe a aussi besoin de designers, de profils produit et de talents pour le
-                  pitch. Toutes les compétences sont les bienvenues.</p>
+                <p>Les bases suffisent. Les défis vont du vrai ou faux au code C : chacun joue à son niveau et
+                  progresse à chaque partie.</p>
               </details>
               <details>
                 <summary>La participation est-elle payante ?</summary>
-                <p>Non, la participation est gratuite. Les places sont toutefois limitées : inscrivez-vous rapidement.
+                <p>Non, c'est gratuit. Les places sont limitées : inscris-toi vite pour réserver la tienne.
                 </p>
               </details>
               <details>
                 <summary>Que dois-je apporter ?</summary>
-                <p>Votre ordinateur portable, son chargeur et vos idées. Pensez aussi à une gourde et à de quoi tenir
-                  une nuit de code.</p>
+                <p>Ton ordinateur portable, son chargeur et ta motivation. Pense aussi à une gourde et à de quoi
+                  tenir une nuit de code.</p>
               </details>
               <details>
-                <summary>À qui appartiennent les projets ?</summary>
-                <p>Les projets restent la propriété des équipes qui les ont créés.</p>
+                <summary>Puis-je rejouer un défi ?</summary>
+                <p>Non : chaque jeu ne se joue qu'une fois et ton score est définitif. Prépare-toi bien.</p>
               </details>
             </div>
           </div>
@@ -715,14 +715,14 @@ try {
           <img loading="lazy" src="assets/phoenix.webp" alt="" width="849" height="804">
         </div>
         <h2 class="h2" data-reveal="lines">
-          <span class="line"><span>Prêts à prendre</span></span>
-          <span class="line"><span><em>votre envol ?</em></span></span>
+          <span class="line"><span>Prêt à viser</span></span>
+          <span class="line"><span><em>le sommet ?</em></span></span>
         </h2>
-        <p class="cta__text" data-reveal style="--d:.2s">Rejoignez l'escouade DevSquad et vivez 24 heures de création,
-          de partage et de défis.</p>
+        <p class="cta__text" data-reveal style="--d:.2s">Inscris-toi, relève les défis et prouve à tes amis qui
+          est le meilleur de la promo.</p>
         <div class="cta__actions" data-reveal style="--d:.3s">
           <a class="btn btn--primary" href="<?= $etudiant ? 'dashboard.php' : 'inscription.php' ?>">
-            <?= $etudiant ? 'Mon dashboard' : 'Je m\'inscris' ?>
+            <?= $etudiant ? 'Mon dashboard' : 'Relever le défi' ?>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
               stroke-linejoin="round" aria-hidden="true">
               <path d="M4 12h16M14 6l6 6-6 6" />
@@ -748,7 +748,7 @@ try {
         <a href="#prix">Prix</a>
         <a href="#faq">FAQ</a>
       </nav>
-      <p class="footer__copy">© 2026 DevSquad Hackathon</p>
+      <p class="footer__copy">© 2026 DevSquad Hackathon · Code. Affronte. Vise le sommet.</p>
     </div>
   </footer>
 
