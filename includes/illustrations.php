@@ -68,11 +68,116 @@ const JEUX_FICHES = [
         'accent' => '& Linux',
         'resume' => '10 questions sur Linux, les ports réseau et Windows, 15 secondes chacune. 2 points par réponse.',
         'accroche' => 'Dix questions sur les commandes, les ports et les systèmes. Quinze secondes chacune pour trouver la bonne réponse.',
+    ],    // Filière Agro (jeux/jeu_AGRO/)
+    'Quiz Terre vivante' => [
+        'cle' => 'agro-quiz',
+        'categorie' => 'Géodynamique interne',
+        'niveau' => 'Moyen',
+        'classe' => 'moyen',
+        'titre' => 'Quiz',
+        'accent' => 'Terre vivante',
+        'resume' => '10 questions sur la structure terrestre, les séismes, les volcans et les roches. 10 secondes chacune.',
+        'accroche' => 'Séismes, volcans, roches magmatiques : dix questions, dix secondes chacune pour prouver que tu connais ta planète.',
+    ],
+    'Memory du bureau' => [
+        'cle' => 'agro-memory',
+        'categorie' => 'Informatique et bureautique',
+        'niveau' => 'Facile',
+        'classe' => 'facile',
+        'titre' => 'Memory',
+        'accent' => 'du bureau',
+        'resume' => '10 paires sur le matériel informatique, Word et Excel. 10 secondes par paire.',
+        'accroche' => 'Retrouve les paires : matériel informatique, Word et Excel. Dix secondes par paire, pas une de plus.',
+    ],
+    'Cell Lab' => [
+        'cle' => 'agro-cycle',
+        'categorie' => 'Biologie cellulaire',
+        'niveau' => 'Moyen',
+        'classe' => 'moyen',
+        'titre' => 'Cell',
+        'accent' => 'Lab',
+        'resume' => '10 défis sur le cycle cellulaire et les méthodes de cytologie. 10 secondes par séquence.',
+        'accroche' => 'Interphase, mitose, cytologie : remets chaque étape à sa place avant la fin du chrono.',
+    ],
+    'Atlas tectonique' => [
+        'cle' => 'agro-parcelle',
+        'categorie' => 'Géodynamique interne',
+        'niveau' => 'Difficile',
+        'classe' => 'difficile',
+        'titre' => 'Atlas',
+        'accent' => 'tectonique',
+        'resume' => '10 situations sur les dorsales, la subduction, la collision et les failles. 10 secondes chacune.',
+        'accroche' => 'Dorsale, subduction ou collision ? Dix situations, dix secondes chacune pour lire les plaques.',
+    ],
+    'Enquête documentaire' => [
+        'cle' => 'agro-fouille',
+        'categorie' => 'Méthodologie documentaire',
+        'niveau' => 'Moyen',
+        'classe' => 'moyen',
+        'titre' => 'Enquête',
+        'accent' => 'documentaire',
+        'resume' => '10 missions sur les outils de recherche et la fiabilité des sources. 10 secondes chacune.',
+        'accroche' => 'Trouve la bonne source, écarte la fausse. Dix missions de recherche documentaire contre la montre.',
+    ],
+    // Filière Mine (jeux/jeu_MINE/)
+    'Quiz Géologie' => [
+        'cle' => 'mine-quiz',
+        'categorie' => 'Géologie',
+        'niveau' => 'Facile',
+        'classe' => 'facile',
+        'titre' => 'Quiz',
+        'accent' => 'Géologie',
+        'resume' => '10 questions sur les roches, les minéraux et la mine. 7 secondes chacune.',
+        'accroche' => 'Roches, minéraux, galeries : dix questions, sept secondes chacune. Creuse vite.',
+    ],
+    'Memory Minéraux' => [
+        'cle' => 'mine-memory',
+        'categorie' => 'Minéralogie',
+        'niveau' => 'Moyen',
+        'classe' => 'moyen',
+        'titre' => 'Memory',
+        'accent' => 'Minéraux',
+        'resume' => 'Associer 5 minerais à leur métal ou à leur formule, en 7 secondes.',
+        'accroche' => 'Cinq paires cachées dans la roche : chaque minerai avec son métal. Sept secondes pour tout trouver.',
+    ],
+    'Échelle de Mohs' => [
+        'cle' => 'mine-mohs',
+        'categorie' => 'Minéralogie',
+        'niveau' => 'Moyen',
+        'classe' => 'moyen',
+        'titre' => 'Échelle',
+        'accent' => 'de Mohs',
+        'resume' => '5 manches : classer 3 minéraux du plus tendre au plus dur. 7 secondes par manche.',
+        'accroche' => 'Du talc au diamant : classe trois minéraux par dureté. Cinq manches, sept secondes chacune.',
+    ],
+    'Galerie Grisou' => [
+        'cle' => 'mine-grisou',
+        'categorie' => 'Sécurité minière',
+        'niveau' => 'Difficile',
+        'classe' => 'difficile',
+        'titre' => 'Galerie',
+        'accent' => 'Grisou',
+        'resume' => 'Dégager un maximum de cases sans toucher le grisou, en 7 secondes.',
+        'accroche' => 'Six poches de grisou dans la galerie. Dégage un maximum de cases sans tout faire sauter.',
+    ],
+    'Fouille au filon' => [
+        'cle' => 'mine-fouille',
+        'categorie' => 'Prospection',
+        'niveau' => 'Facile',
+        'classe' => 'facile',
+        'titre' => 'Fouille',
+        'accent' => 'au filon',
+        'resume' => 'Un maximum de coups de pioche en 7 secondes pour trouver diamants et pépites.',
+        'accroche' => 'Sept secondes, une pioche, un trésor caché. Les chiffres te guident vers le filon.',
     ],
 ];
 
 /** Ordre de passage des épreuves dans les bannières défilantes. */
-const JEUX_VEDETTE = ['qcm-ultime', 'vrai-ou-faux', 'code-challenge', 'chasseur-bugs-c', 'reseau-linux'];
+const JEUX_VEDETTE = [
+    'qcm-ultime', 'vrai-ou-faux', 'code-challenge', 'chasseur-bugs-c', 'reseau-linux',
+    'agro-quiz', 'agro-cycle', 'agro-parcelle', 'agro-memory', 'agro-fouille',
+    'mine-quiz', 'mine-mohs', 'mine-grisou', 'mine-memory', 'mine-fouille',
+];
 
 const ILLUSTRATIONS_HEROS = [
     'qcm-ultime' => <<<'SVG'
@@ -869,11 +974,52 @@ SVG,
 /** Scène large du carrousel pour un jeu (clé = dossier du jeu). */
 function illustration_heros(string $cle): string
 {
-    return ILLUSTRATIONS_HEROS[$cle] ?? '';
+    return ILLUSTRATIONS_HEROS[$cle] ?? illustration_filiere($cle, 1200, 560);
 }
 
 /** Vignette portrait d'un jeu (clé = dossier du jeu). */
 function illustration_carte(string $cle): string
 {
-    return ILLUSTRATIONS_CARTES[$cle] ?? '';
+    return ILLUSTRATIONS_CARTES[$cle] ?? illustration_filiere($cle, 300, 400);
+}
+
+/**
+ * Visuel générique des jeux Agro (feuille, tons verts) et Mine (cristal,
+ * tons ambrés), en attendant des illustrations dédiées. Identifiants
+ * préfixés par la clé et le format : deux visuels ne se marchent pas dessus.
+ */
+function illustration_filiere(string $cle, int $l, int $h): string
+{
+    $mine = strncmp($cle, 'mine-', 5) === 0;
+    [$clair, $fonce] = $mine ? ['#ffb020', '#7a3e00'] : ['#4ade80', '#14532d'];
+    $id = 'g-' . preg_replace('/[^a-z0-9-]/', '', $cle) . '-' . $l;
+    $cx = $l / 2;
+    $cy = $h / 2;
+    $t = min($l, $h) * 0.34;   // taille du motif
+
+    $motif = $mine
+        // cristal à facettes
+        ? sprintf(
+            '<polygon points="%1$s,%2$s %3$s,%4$s %1$s,%5$s %6$s,%4$s" fill="url(#%7$s-m)"/>'
+            . '<polygon points="%1$s,%2$s %3$s,%4$s %1$s,%4$s" fill="#fff" opacity=".22"/>'
+            . '<polyline points="%6$s,%4$s %1$s,%4$s %1$s,%5$s" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>',
+            $cx, $cy - $t, $cx + $t * 0.62, $cy, $cy + $t, $cx - $t * 0.62, $id
+        )
+        // feuille et nervure
+        : sprintf(
+            '<path d="M%1$s %2$s C %3$s %4$s, %3$s %5$s, %1$s %6$s C %7$s %5$s, %7$s %4$s, %1$s %2$s Z" fill="url(#%8$s-m)"/>'
+            . '<path d="M%1$s %2$s L %1$s %6$s" stroke="#fff" stroke-opacity=".45" stroke-width="3" fill="none"/>',
+            $cx, $cy - $t, $cx + $t * 0.9, $cy - $t * 0.3, $cy + $t * 0.4, $cy + $t, $cx - $t * 0.9, $id
+        );
+
+    return '<svg viewBox="0 0 ' . $l . ' ' . $h . '" preserveAspectRatio="xMidYMid slice">'
+        . '<defs>'
+        . '<radialGradient id="' . $id . '-f" cx="50%" cy="50%" r="60%">'
+        . '<stop offset="0" stop-color="' . $fonce . '" stop-opacity=".9"/><stop offset="1" stop-color="#0d0d0d"/></radialGradient>'
+        . '<linearGradient id="' . $id . '-m" x1="0" y1="0" x2="1" y2="1">'
+        . '<stop offset="0" stop-color="' . $clair . '"/><stop offset="1" stop-color="' . $fonce . '"/></linearGradient>'
+        . '</defs>'
+        . '<rect width="' . $l . '" height="' . $h . '" fill="url(#' . $id . '-f)"/>'
+        . $motif
+        . '</svg>';
 }

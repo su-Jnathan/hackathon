@@ -27,15 +27,15 @@ window.addEventListener('DOMContentLoaded', async () => {
 
 function lienClassement(texte) {
     return `
-        <a class="btn btn--primary" href="../../classement-direct.php">
-            <i class="fa-solid fa-ranking-star"></i> ${texte}
+        <a class="btn btn--primary" href="../../../classement-direct.php">
+            ${texte}
         </a>
     `;
 }
 
 function afficherDejaJoue(points) {
     const score = Number.isInteger(points) ? points : 0;
-    $id('titre-defi').innerHTML = `<i class="fa-solid fa-lock" style="color: var(--accent-red);"></i> ÉPREUVE DÉJÀ COMPLÉTÉE`;
+    $id('titre-defi').innerHTML = `ÉPREUVE DÉJÀ COMPLÉTÉE`;
     $id('enonce-defi').innerHTML = `
         <p style="color: var(--accent-gold); font-size: 1.1rem; margin-bottom: 15px;">
             Vous avez déjà participé à ce jeu et obtenu <strong>${score} / 10 points</strong>.
@@ -79,8 +79,8 @@ function echappementHTML(str) {
 
 function mettreAJourHUD() {
     $id('affichage-tour').innerText = `CODE ${question ? question.numero : total} / ${total}`;
-    $id('affichage-score').innerHTML = `<i class="fa-solid fa-star"></i> ${scoreActuel} / 10 PTS`;
-    $id('affichage-vies').innerHTML = `<i class="fa-solid fa-heart"></i> ${vies} VIES`;
+    $id('affichage-score').innerHTML = `${scoreActuel} / 10 PTS`;
+    $id('affichage-vies').innerHTML = `${vies} VIES`;
 }
 
 // État renvoyé par le serveur après chaque appel.
@@ -113,7 +113,7 @@ async function chargerQuestion() {
 
 function afficherChrono() {
     const reste = Math.max(0, Math.ceil((echeance - performance.now()) / 1000));
-    $id('affichage-chrono').innerHTML = `<i class="fa-solid fa-hourglass-half fa-spin"></i> ${reste}s`;
+    $id('affichage-chrono').innerHTML = `${reste}s`;
     if (reste <= 0) verifier(null);
 }
 
@@ -121,7 +121,7 @@ function lancerEtape() {
     enAttente = false;
     mettreAJourHUD();
 
-    $id('titre-defi').innerHTML = `<i class="fa-solid fa-bug" style="color: var(--accent-fire);"></i> CODE #${question.numero} SUR ${total}`;
+    $id('titre-defi').innerHTML = `CODE #${question.numero} SUR ${total}`;
     $id('enonce-defi').innerHTML = `
         <p>Identifie l'erreur qui empêche la compilation de ce programme C :</p>
         <pre class="code-box">${echappementHTML(question.code)}</pre>
@@ -134,7 +134,7 @@ function lancerEtape() {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'btn-proposition';
-        btn.innerHTML = `<i class="fa-regular fa-circle-dot"></i> <span>${echappementHTML(proposition)}</span>`;
+        btn.innerHTML = `<span>${echappementHTML(proposition)}</span>`;
         btn.addEventListener('click', () => verifier(index));
         zoneInteraction.appendChild(btn);
     });
@@ -161,18 +161,18 @@ function declencherFinDePartie(termine) {
     clearInterval(timerInterval);
     question = null;
     mettreAJourHUD();
-    $id('affichage-chrono').innerHTML = `<i class="fa-solid fa-flag-checkered"></i> FIN`;
+    $id('affichage-chrono').innerHTML = `FIN`;
 
     if (!termine) {
-        $id('affichage-vies').innerHTML = `<i class="fa-solid fa-skull-crossbones"></i> ÉLIMINÉ`;
-        $id('titre-defi').innerHTML = `<i class="fa-solid fa-triangle-exclamation" style="color: var(--accent-red);"></i> PARTIE TERMINÉE`;
+        $id('affichage-vies').innerHTML = `ÉLIMINÉ`;
+        $id('titre-defi').innerHTML = `PARTIE TERMINÉE`;
         $id('enonce-defi').innerHTML = `
             <p>Vous avez épuisé vos 3 vies.</p>
             <p style="margin-top: 10px; font-size: 1.15rem; color: var(--accent-gold);">Score final enregistré : <strong>${scoreActuel} / 10 points</strong></p>
             <p style="margin-top: 10px; font-size: 0.9rem; color: var(--text-muted);">Ce jeu est maintenant verrouillé pour votre compte.</p>
         `;
     } else {
-        $id('titre-defi').innerHTML = `<i class="fa-solid fa-trophy" style="color: var(--accent-gold);"></i> ÉPREUVE TERMINÉE`;
+        $id('titre-defi').innerHTML = `ÉPREUVE TERMINÉE`;
         $id('enonce-defi').innerHTML = `
             <p>Vous avez analysé les 10 bouts de code C !</p>
             <p style="margin-top: 10px; font-size: 1.15rem; color: var(--accent-gold);">Score final enregistré : <strong>${scoreActuel} / 10 points</strong></p>

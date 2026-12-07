@@ -22,6 +22,7 @@ $erreur = '';
 $erreurs = [];
 $code = 422;
 $valeurs = ['nom' => '', 'prenoms' => '', 'email' => ''];
+$filiere = filiere_courante() ?? 'igl';   // l'espace où l'on s'inscrit
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $valeurs['nom']     = champ_texte($_POST['nom'] ?? null);
@@ -58,7 +59,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ':prenoms' => $valeurs['prenoms'],
                 ':email'   => mb_strtolower($valeurs['email']),
                 ':mdp'     => password_hash($motDePasse, PASSWORD_DEFAULT),
-                ':filiere' => FILIERE,
+                ':filiere' => $filiere,
             ]);
 
             auth_connecter((int) db()->lastInsertId());
@@ -84,20 +85,20 @@ if ($erreur !== '') {
     http_response_code($code);
 }
 
-page_entete('Inscription', 'Créez votre compte pour participer aux épreuves du Hackathon UIYA.', ['css/auth.css'], 'auth');
+page_entete('Inscription', 'Créez votre compte ' . filiere_nom($filiere) . ' pour participer aux épreuves du Hackathon UIYA.', ['css/auth.css'], 'auth');
 ?>
 
 <?php page_phenix(); ?>
 
 <div class="auth__form">
 <div class="page__head">
-  <h1 class="page__title">Créer mon <em>compte</em></h1>
+  <h1 class="page__title">Compte <em><?= e(filiere_nom($filiere)) ?></em></h1>
   <p class="page__lead">Un seul compte par étudiant : il porte vos points et votre rang.</p>
 </div>
 
 <section class="panel panel--form">
   <div class="auth__info">
-    <p class="panel__hint">Tous les champs sont obligatoires.</p>
+    <p class="panel__hint">Tous les champs sont obligatoires. Filière définitive.</p>
     <?php page_message('erreur', $erreur); ?>
   </div>
 

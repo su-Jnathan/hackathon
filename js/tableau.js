@@ -134,6 +134,9 @@
       etatDirect(false, echecs > 2 ? 'Mise à jour interrompue' : 'Reconnexion…', echecs > 2);
     }
 
+    // Données reçues (ou échec) : les squelettes laissent place au tableau (js/squelette.js).
+    document.dispatchEvent(new Event('classement:charge'));
+
     if (!document.hidden) demarrer(); // ajuste le rythme si l'état a changé
   }
 

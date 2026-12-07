@@ -10,6 +10,8 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/formulaire.php';
+require_once __DIR__ . '/espace.php';
+require_once __DIR__ . '/chargement.php';
 
 /** Au-delà de ce délai sans requête, un joueur n'est plus « en ligne ». */
 const AUTH_PRESENCE_MINUTES = 5;
@@ -75,6 +77,9 @@ function auth_etudiant(): ?array
         );
         $stmt->execute([$id]);
         $etudiant = $stmt->fetch() ?: null;
+        if ($etudiant !== null) {
+            $etudiant['filiere'] = strtolower((string) $etudiant['filiere']);
+        }
 
         // Compte suspendu : la session ne vaut plus rien, même ouverte avant.
         if ($etudiant !== null && (int) $etudiant['banni'] === 1) {
@@ -153,14 +158,58 @@ function auth_deconnecter(): void
  */
 function auth_exiger(string $racine = ''): array
 {
+    // D'abord le bon espace : /igl/dashboard tapé par un étudiant MINE → /mine/dashboard.
+    espace_exiger();
+
     $etudiant = auth_etudiant();
     if ($etudiant !== null) {
+        // Jeu d'une autre filière : retour au tableau de bord.
+        if (!auth_filiere_autorisee($etudiant, true)) {
+            header('Location: ' . $racine . 'dashboard.php');
+            exit;
+        }
+
         return $etudiant;
     }
 
     $suite = (string) ($_SERVER['REQUEST_URI'] ?? '');
     header('Location: ' . $racine . 'connexion.php?suite=' . rawurlencode($suite));
     exit;
+}
+
+/**
+ * Le joueur peut-il utiliser le jeu en cours ? Un jeu n'est ouvert qu'aux
+ * étudiants de sa filière (dossier du jeu, voir filiere_du_script()).
+ * Toujours vrai hors du dossier jeux/.
+ *
+ * $apercu : simple affichage de la page du jeu (pas une partie). Les
+ * administrateurs peuvent alors voir les jeux de toutes les filières
+ * (admin-jeux.php) ; les API, appelées sans $apercu, restent fermées.
+ */
+function auth_filiere_autorisee(array $etudiant, bool $apercu = false): bool
+{
+    $filiere = filiere_du_script();
+    if ($filiere === null || $filiere === ($etudiant['filiere'] ?? null)) {
+        return true;
+    }
+    if ($apercu && ($etudiant['role'] ?? 'joueur') === 'admin') {
+        return true;
+    }
+
+    securite_journal('jeu d’une autre filière refusé', [
+        'compte' => (int) $etudiant['id_etudiant'],
+        'jeu' => $filiere,
+    ]);
+
+    return false;
+}
+
+/** Message des API quand un jeu d'une autre filière est refusé. */
+function auth_message_filiere(array $etudiant): string
+{
+    return ($etudiant['role'] ?? 'joueur') === 'admin'
+        ? 'Aperçu administrateur : les parties d’une autre filière ne sont pas enregistrées.'
+        : 'Ce jeu est réservé à une autre filière.';
 }
 
 /** Le joueur connecté est-il administrateur ? */

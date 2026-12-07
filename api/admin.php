@@ -38,7 +38,8 @@ try {
         api_admin_refus(403, 'Accès réservé aux administrateurs.');
     }
 
-    $donnees = admin_donnees((int) $admin['id_etudiant']);
+    $filiere = filiere_valide($_GET['filiere'] ?? null) ? (string) $_GET['filiere'] : (string) $admin['filiere'];
+    $donnees = admin_donnees((int) $admin['id_etudiant'], $filiere);
     $jeton = auth_jeton();
 
     $html = ['enligne' => admin_enligne_html($donnees)];

@@ -385,9 +385,9 @@ html {
 }
 .qfeedback__icon::before { content: "!"; }
 .qfeedback.is-correct .qfeedback__icon { background: var(--true); color: #fff; }
-.qfeedback.is-correct .qfeedback__icon::before { content: "✓"; }
+.qfeedback__icon { display: none; } /* plus de pictogramme : le texte dit « juste » ou « faux » */
 .qfeedback.is-wrong .qfeedback__icon { background: var(--false); color: #fff; }
-.qfeedback.is-wrong .qfeedback__icon::before { content: "×"; }
+
 
 .qfeedback__verdict {
   font-family: var(--sans); font-weight: 700; font-size: clamp(1.02rem, 1.8vw, 1.18rem);

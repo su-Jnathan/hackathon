@@ -26,9 +26,11 @@ $connecte = auth_etudiant() !== null;
   <link rel="stylesheet" href="<?= $racine . asset('css/style.css') ?>">
   <link rel="stylesheet" href="<?= $racine . asset('css/pages.css') ?>">
   <link rel="stylesheet" href="<?= $racine . asset('css/ux.css') ?>">
+<?php chargement_tete(); ?>
 </head>
 
 <body>
+  <?php chargement_ecran(filiere_courante()); ?>
   <main class="page" id="main">
     <div class="page__head">
       <p class="page__kicker">Erreur 404</p>

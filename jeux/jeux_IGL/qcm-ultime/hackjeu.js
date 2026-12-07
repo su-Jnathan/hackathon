@@ -10,7 +10,8 @@ const FEEDBACK_DELAY = 800;
 const WARNING_MS = 1000;
 const RING_RADIUS = 35;
 const RING_LENGTH = 2 * Math.PI * RING_RADIUS;
-const STORAGE_KEY = 'qcm-ultime-dev-best-v2';
+// Meilleur score rangé par compte : sur un ordinateur partagé, chacun voit le sien.
+const STORAGE_KEY = 'qcm-ultime-dev-best-v2-' + (document.body.dataset.joueur || 'invite');
 const reduceMotion = window.matchMedia
   ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
   : false;
@@ -631,9 +632,9 @@ function displayFeedback(isCorrect, timedOut) {
   feedback.className = 'feedback';
 
   if (timedOut) {
-    feedback.textContent = '⏱ TIMEOUT';
+    feedback.textContent = 'TEMPS ÉCOULÉ';
   } else {
-    feedback.textContent = isCorrect ? '✓ CORRECT' : '✗ FAUX';
+    feedback.textContent = isCorrect ? 'CORRECT' : 'FAUX';
   }
 
   feedback.classList.add(isCorrect ? 'correct' : 'wrong');
@@ -677,7 +678,7 @@ const RANKS = [
   {
     max: 10,
     rank: 'Légende du kernel',
-    message: "Score <strong>légendaire</strong>. Zéro bug. 🏆"
+    message: "Score <strong>légendaire</strong>. Zéro bug."
   }
 ];
 
@@ -876,7 +877,7 @@ const homeButton = $('#home-btn');
 if (homeButton) {
   homeButton.addEventListener('click', () => {
     goHome();
-    window.location.href = '../../classement-direct.php';
+    window.location.href = '../../../classement-direct.php';
   });
 }
 

@@ -6,11 +6,13 @@
   const norm = (s) => s.toLowerCase().replace(/\s+/g, '');
   const ESSAI = { n: 0, consigne: 'Essai : complétez pour afficher 6.', code: ['x = 2', 'y = {1}', 'Afficher x * y'], reponses: [['3']], temps: 30 };
 
-  /* ----- Sons : fichiers à déposer dans son/ (valide.mp3, fahhh.mp3, musique.mp3) ----- */
+  /* ----- Sons : fichiers de son/ (valide.mp3, fahhh.mp3). Musique de fond facultative :
+     déposer le fichier dans son/ puis indiquer son nom dans FICHIERS.musique. ----- */
   let muet = false, ctx;
-  const FICHIERS = { ok: 'valide.mp3', ko: 'fahhh.mp3', musique: 'musique.mp3' }; // noms exacts des fichiers dans son/
+  const FICHIERS = { ok: 'valide.mp3', ko: 'fahhh.mp3', musique: '' }; // noms exacts des fichiers dans son/ ('' = pas de musique)
   const aud = (f) => { const a = new Audio('son/' + f); a.addEventListener('error', () => console.warn('Son introuvable : son/' + f)); return a; };
-  const sons = { ok: aud(FICHIERS.ok), ko: aud(FICHIERS.ko), musique: aud(FICHIERS.musique) };
+  const silence = { play: () => Promise.resolve(), pause: () => {} }; // tient lieu de musique absente
+  const sons = { ok: aud(FICHIERS.ok), ko: aud(FICHIERS.ko), musique: FICHIERS.musique ? aud(FICHIERS.musique) : silence };
   sons.musique.loop = true; sons.musique.volume = 0.25;
   const jouer = (a, ms = 2400) => { if (muet) return; a.currentTime = 0; a.play().catch(() => {}); clearTimeout(a.arret); a.arret = setTimeout(() => a.pause(), ms); };
   const bip = (f, d = 0.08, v = 0.08) => {

@@ -330,9 +330,8 @@ main, .footer { position: relative; }
 .hero__bottom > * { animation: fadeUp 1.2s var(--ease) 1.9s both; }
 .eyebrow-text { color: var(--faint); }
 .socials { display: flex; gap: 18px; }
-.socials a { display: grid; place-items: center; width: 30px; height: 30px; color: var(--text); opacity: 0.85; transition: color 0.3s ease, opacity 0.3s ease; }
+.socials a { display: grid; place-items: center; height: 30px; color: var(--text); font-size: 0.95rem; font-weight: 500; opacity: 0.85; transition: color 0.3s ease, opacity 0.3s ease; }
 .socials a:hover { color: var(--accent); opacity: 1; }
-.socials svg { width: 20px; height: 20px; }
 .pager { display: flex; align-items: center; gap: clamp(16px, 2vw, 30px); margin-right: 6vw; }
 .pager a { font-size: 1.2rem; font-weight: 600; color: var(--text); opacity: 0.75; font-variant-numeric: tabular-nums; transition: color 0.3s ease, opacity 0.3s ease; }
 .pager a:hover { color: var(--accent); opacity: 1; }
@@ -696,3 +695,7 @@ html.is-intro { overflow: hidden; }
   .js [data-reveal], .js [data-reveal] > *, .js [data-reveal] .line > span { opacity: 1 !important; transform: none !important; clip-path: none !important; }
   .hero { --p: 0 !important; }
 }
+
+/* « Changer de filière » : lien discret du pied de page. */
+.footer__changer { flex-basis: 100%; font-size: 0.85rem; color: var(--faint); text-decoration: underline; text-underline-offset: 3px; }
+.footer__changer:hover { color: var(--accent); }

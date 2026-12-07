@@ -45,7 +45,7 @@ CREATE TABLE IF NOT EXISTS `etudiants` (
   `avatar` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'Chemin de la photo de profil, relatif à la racine du site',
   `email` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
   `mot_de_passe` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '' COMMENT 'Empreinte password_hash(), jamais le mot de passe en clair',
-  `filiere` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'Génie Informatique',
+  `filiere` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'igl' COMMENT 'Code de filière : igl, agro ou mine (voir includes/db.php)',
   `role` enum('joueur','admin') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'joueur' COMMENT 'admin : accès à la page de supervision',
   `statut_competition` enum('En competition','Qualifie Finale','Elimine') COLLATE utf8mb4_unicode_ci DEFAULT 'En competition',
   `banni` tinyint(1) NOT NULL DEFAULT 0 COMMENT 'Compte suspendu par l''organisation',
@@ -55,7 +55,8 @@ CREATE TABLE IF NOT EXISTS `etudiants` (
   PRIMARY KEY (`id_etudiant`),
   UNIQUE KEY `email` (`email`),
   UNIQUE KEY `uq_pseudo` (`pseudo`),
-  KEY `idx_activite` (`derniere_activite`)
+  KEY `idx_activite` (`derniere_activite`),
+  KEY `idx_filiere` (`filiere`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- Un jeu = une épreuve. `nom_jeu` est la clé utilisée par le code PHP.
@@ -68,8 +69,10 @@ CREATE TABLE IF NOT EXISTS `jeux` (
   `phase` enum('Qualifications','Finale') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'Qualifications',
   `tentatives_max` int(11) DEFAULT NULL COMMENT 'Nombre maximal de tentatives par étudiant (NULL = illimité)',
   `chemin` varchar(120) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'Dossier du jeu, relatif à la racine du site',
+  `filiere` varchar(10) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'igl' COMMENT 'Seuls les étudiants de cette filière voient et jouent ce jeu',
   PRIMARY KEY (`id_jeu`),
-  UNIQUE KEY `uq_nom_jeu` (`nom_jeu`)
+  UNIQUE KEY `uq_nom_jeu` (`nom_jeu`),
+  KEY `idx_jeux_filiere` (`filiere`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- Un score par étudiant et par jeu : c'est cette contrainte qui applique
@@ -260,6 +263,28 @@ BEGIN
       ALTER TABLE `cc_questions` ADD UNIQUE KEY `uq_cc_rang` (`rang`);
     END IF;
   END IF;
+
+  -- 2.5 filières : chaque jeu appartient à une filière, chaque étudiant aussi
+  IF NOT EXISTS (SELECT 1 FROM information_schema.COLUMNS
+                 WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'jeux' AND COLUMN_NAME = 'filiere') THEN
+    ALTER TABLE `jeux`
+      ADD COLUMN `filiere` varchar(10) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'igl' AFTER `chemin`,
+      ADD KEY `idx_jeux_filiere` (`filiere`);
+  END IF;
+
+  IF NOT EXISTS (SELECT 1 FROM information_schema.STATISTICS
+                 WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'etudiants' AND INDEX_NAME = 'idx_filiere') THEN
+    ALTER TABLE `etudiants` ADD KEY `idx_filiere` (`filiere`);
+  END IF;
+
+  -- Codes de filière en minuscules (igl, agro, mine), comme dans les adresses /agro/….
+  -- Anciens libellés (« Génie Informatique », « IGL »…) : IGL par défaut.
+  UPDATE `etudiants`
+     SET `filiere` = CASE LOWER(`filiere`) WHEN 'agro' THEN 'agro' WHEN 'mine' THEN 'mine' ELSE 'igl' END
+   WHERE BINARY `filiere` NOT IN ('igl', 'agro', 'mine');
+  UPDATE `jeux` SET `filiere` = LOWER(`filiere`) WHERE BINARY `filiere` <> LOWER(`filiere`);
+  ALTER TABLE `etudiants` ALTER COLUMN `filiere` SET DEFAULT 'igl';
+  ALTER TABLE `jeux` ALTER COLUMN `filiere` SET DEFAULT 'igl';
 END$$
 DELIMITER ;
 CALL `maj_schema_hackathon`();
@@ -267,35 +292,60 @@ DROP PROCEDURE IF EXISTS `maj_schema_hackathon`;
 
 
 -- ============================================================
--- 3. LES CINQ JEUX
+-- 3. LES JEUX : IGL (jeux/jeux_IGL/), AGRO (jeux/jeu_AGRO/), MINE (jeux/jeu_MINE/)
 --    `nom_jeu` doit correspondre EXACTEMENT au nom attendu par le code PHP.
+--    `filiere` : seuls les étudiants de cette filière voient et jouent le jeu.
 -- ============================================================
 
-INSERT INTO `jeux` (`nom_jeu`, `description`, `concepteur`, `points_max`, `phase`, `tentatives_max`, `chemin`) VALUES
+INSERT INTO `jeux` (`nom_jeu`, `description`, `concepteur`, `points_max`, `phase`, `tentatives_max`, `chemin`, `filiere`) VALUES
   ('Vrai ou Faux — Culture informatique',
    '15 affirmations sur l''informatique, 10 secondes par question, un score sur 10.',
-   'Othniel', 10, 'Qualifications', 1, 'jeux/vrai-ou-faux/'),
+   'Othniel', 10, 'Qualifications', 1, 'jeux/jeux_IGL/vrai-ou-faux/', 'igl'),
   ('code_challenge',
    '10 questions d''algorithmique à trous en pseudocode, 30 secondes par question.',
-   'Paul', 10, 'Qualifications', 1, 'jeux/code-challenge/'),
+   'Paul', 10, 'Qualifications', 1, 'jeux/jeux_IGL/code-challenge/', 'igl'),
   ('QCM Ultime',
    '10 questions d''informatique, 7 secondes chacune, sans retour en arrière.',
-   'Samir', 10, 'Qualifications', 1, 'jeux/qcm-ultime/'),
+   'Samir', 10, 'Qualifications', 1, 'jeux/jeux_IGL/qcm-ultime/', 'igl'),
   ('Chasseur de bugs C',
    'Trouver l''erreur de compilation dans 10 bouts de code C, 3 vies, 25 secondes par code.',
-   'Jean Lahoban', 10, 'Qualifications', 1, 'jeux/chasseur-bugs-c/'),
+   'Jean Lahoban', 10, 'Qualifications', 1, 'jeux/jeux_IGL/chasseur-bugs-c/', 'igl'),
   ('Quiz Réseau & Linux',
    '10 questions sur Linux, les ports réseau et Windows, 15 secondes chacune, 2 points par réponse.',
-   NULL, 20, 'Qualifications', 1, 'jeux/reseau-linux/')
+   NULL, 20, 'Qualifications', 1, 'jeux/jeux_IGL/reseau-linux/', 'igl')
 ON DUPLICATE KEY UPDATE
   `description`    = VALUES(`description`),
   `concepteur`     = VALUES(`concepteur`),
   `points_max`     = VALUES(`points_max`),
   `phase`          = VALUES(`phase`),
   `tentatives_max` = VALUES(`tentatives_max`),
-  `chemin`         = VALUES(`chemin`);
+  `chemin`         = VALUES(`chemin`),
+  `filiere`        = VALUES(`filiere`);
 
--- Garde-fou côté base : refuse un score de trop pour les jeux limités en tentatives.
+-- Jeux de la filière Agro (dossier jeux/jeu_AGRO/, catalogue dans jeux/jeu_AGRO/catalogue.php).
+INSERT INTO `jeux` (`nom_jeu`, `description`, `concepteur`, `points_max`, `phase`, `tentatives_max`, `chemin`, `filiere`) VALUES
+  ('Quiz Terre vivante', '10 questions de géodynamique interne sur la structure terrestre, les séismes, les volcans et les roches. 10 secondes par question.', 'Agro UIYA', 10, 'Qualifications', 1, 'jeux/jeu_AGRO/quiz.php', 'agro'),
+  ('Memory du bureau', '10 paires sur le matériel informatique et les notions de bureautique Word et Excel. 10 secondes par paire.', 'Agro UIYA', 10, 'Qualifications', 1, 'jeux/jeu_AGRO/memory.php', 'agro'),
+  ('Cell Lab', '10 défis de biologie cellulaire sur le cycle cellulaire et les méthodes de cytologie. 10 secondes par séquence.', 'Agro UIYA', 10, 'Qualifications', 1, 'jeux/jeu_AGRO/cycle.php', 'agro'),
+  ('Atlas tectonique', '10 situations de géodynamique interne sur les dorsales, la subduction, la collision et les failles. 10 secondes par question.', 'Agro UIYA', 10, 'Qualifications', 1, 'jeux/jeu_AGRO/parcelle.php', 'agro'),
+  ('Enquête documentaire', '10 missions de méthodologie documentaire sur les outils de recherche et la fiabilité des sources. 10 secondes par mission.', 'Agro UIYA', 10, 'Qualifications', 1, 'jeux/jeu_AGRO/fouille.php', 'agro')
+ON DUPLICATE KEY UPDATE
+  `description`=VALUES(`description`), `concepteur`=VALUES(`concepteur`), `points_max`=VALUES(`points_max`),
+  `phase`=VALUES(`phase`), `tentatives_max`=VALUES(`tentatives_max`), `chemin`=VALUES(`chemin`), `filiere`=VALUES(`filiere`);
+
+-- Jeux de la filière Mine & Géologie (dossier jeux/jeu_MINE/, noms repris dans php/connexion.php).
+INSERT INTO `jeux` (`nom_jeu`, `description`, `concepteur`, `points_max`, `phase`, `tentatives_max`, `chemin`, `filiere`) VALUES
+  ('Quiz Géologie', '10 questions sur les roches, les minéraux et la mine. 7 secondes par question.', 'Géomine UIYA', 10, 'Qualifications', 1, 'jeux/jeu_MINE/quiz.php', 'mine'),
+  ('Memory Minéraux', 'Associer 5 minerais à leur métal ou à leur formule, en 7 secondes.', 'Géomine UIYA', 10, 'Qualifications', 1, 'jeux/jeu_MINE/memory.php', 'mine'),
+  ('Échelle de Mohs', '5 manches : classer 3 minéraux du plus tendre au plus dur, 7 secondes par manche.', 'Géomine UIYA', 10, 'Qualifications', 1, 'jeux/jeu_MINE/mohs.php', 'mine'),
+  ('Galerie Grisou', 'Un démineur dans la mine : dégager un maximum de cases sans toucher le grisou, en 7 secondes.', 'Géomine UIYA', 10, 'Qualifications', 1, 'jeux/jeu_MINE/grisou.php', 'mine'),
+  ('Fouille au filon', 'Un maximum de coups de pioche en 7 secondes pour trouver diamants et pépites.', 'Géomine UIYA', 10, 'Qualifications', 1, 'jeux/jeu_MINE/fouille.php', 'mine')
+ON DUPLICATE KEY UPDATE
+  `description`=VALUES(`description`), `concepteur`=VALUES(`concepteur`), `points_max`=VALUES(`points_max`),
+  `phase`=VALUES(`phase`), `tentatives_max`=VALUES(`tentatives_max`), `chemin`=VALUES(`chemin`), `filiere`=VALUES(`filiere`);
+
+-- Garde-fou côté base : refuse un score de trop pour les jeux limités en tentatives,
+-- et tout score d'un étudiant sur un jeu d'une autre filière.
 DROP TRIGGER IF EXISTS `trg_scores_tentatives`;
 DELIMITER $$
 CREATE TRIGGER `trg_scores_tentatives` BEFORE INSERT ON `scores_jeux`
@@ -303,6 +353,10 @@ FOR EACH ROW
 BEGIN
   DECLARE max_t INT;
   DECLARE deja INT;
+  IF (SELECT `filiere` FROM `jeux` WHERE `id_jeu` = NEW.`id_jeu`)
+     <> (SELECT `filiere` FROM `etudiants` WHERE `id_etudiant` = NEW.`id_etudiant`) THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Ce jeu appartient à une autre filière';
+  END IF;
   SET max_t = (SELECT `tentatives_max` FROM `jeux` WHERE `id_jeu` = NEW.`id_jeu`);
   IF max_t IS NOT NULL THEN
     SET deja = (SELECT COUNT(*) FROM `scores_jeux`
@@ -316,7 +370,7 @@ DELIMITER ;
 
 
 -- ============================================================
--- 4. JEU « VRAI OU FAUX » (dossier jeux/vrai-ou-faux/)
+-- 4. JEU « VRAI OU FAUX » (dossier jeux/jeux_IGL/vrai-ou-faux/)
 -- ============================================================
 
 CREATE TABLE IF NOT EXISTS `quiz_questions` (
@@ -462,7 +516,7 @@ ON DUPLICATE KEY UPDATE
 
 
 -- ============================================================
--- 5. JEU « CODE CHALLENGE » (dossier jeux/code-challenge/)
+-- 5. JEU « CODE CHALLENGE » (dossier jeux/jeux_IGL/code-challenge/)
 -- ============================================================
 
 CREATE TABLE IF NOT EXISTS `cc_questions` (
@@ -611,7 +665,8 @@ Afficher total / {5}', 5, 30, '[["0"],[">="],["1"],["note"],["3"]]', 'valide') O
 --    (compatibles MySQL 5.7 : aucune fonction de fenêtrage)
 -- ============================================================
 
--- Classement général des qualifications : total des points, tous jeux confondus.
+-- Classement des qualifications : total des points de chaque étudiant sur les
+-- jeux de SA filière. Toujours filtrer par filière (WHERE filiere = 'igl'…).
 CREATE OR REPLACE VIEW `tableau_score` AS
 SELECT
   e.`id_etudiant`,
@@ -627,12 +682,14 @@ SELECT
   COUNT(s.`id_score`) AS `jeux_joues`
 FROM `etudiants` e
 LEFT JOIN `scores_jeux` s ON s.`id_etudiant` = e.`id_etudiant`
+     AND s.`id_jeu` IN (SELECT j.`id_jeu` FROM `jeux` j WHERE j.`filiere` = e.`filiere`)
 WHERE e.`banni` = 0
 GROUP BY e.`id_etudiant`, e.`nom`, e.`prenoms`, e.`pseudo`, e.`avatar`,
          e.`filiere`, e.`statut_competition`, e.`derniere_activite`
 ORDER BY `total_points` DESC, `jeux_joues` DESC, `candidat` ASC;
 
--- Les 10 premiers des qualifications : ceux qui disputent la finale.
+-- Les 10 premiers des qualifications, toutes filières mêlées : pour l'organisation.
+-- Par filière : SELECT * FROM tableau_score WHERE filiere = 'agro' LIMIT 10;
 CREATE OR REPLACE VIEW `top_10_finalistes` AS
 SELECT * FROM `tableau_score` LIMIT 10;
 
@@ -681,19 +738,19 @@ SET @demo := (SELECT COUNT(*) = 0 FROM `etudiants` WHERE `email` NOT LIKE '%.dem
 -- Les 7 premiers sont marqués « en ligne », les autres hors ligne depuis une heure.
 INSERT INTO `etudiants` (`nom`, `prenoms`, `pseudo`, `email`, `mot_de_passe`, `filiere`, `derniere_activite`)
 SELECT * FROM (
-  SELECT 'Koné' AS nom, 'Awa' AS prenoms, 'NightFox' AS pseudo, 'awa.demo@uiya.test' AS email, '$2y$10$gGGkmwirBQhWU0fk.cfaPuSJMZW77IbvrrvVgTRqtx20Z2uC1ixMK' AS mdp, 'Génie Informatique' AS filiere, UTC_TIMESTAMP() AS activite UNION ALL
-  SELECT 'Kouamé',   'Yao',     'Zephyr',   'yao.demo@uiya.test',     '$2y$10$gGGkmwirBQhWU0fk.cfaPuSJMZW77IbvrrvVgTRqtx20Z2uC1ixMK', 'Génie Informatique',                 UTC_TIMESTAMP() UNION ALL
-  SELECT 'Diallo',   'Fatou',   'BitStorm', 'fatou.demo@uiya.test',   '$2y$10$gGGkmwirBQhWU0fk.cfaPuSJMZW77IbvrrvVgTRqtx20Z2uC1ixMK', 'Génie Informatique',             UTC_TIMESTAMP() UNION ALL
-  SELECT 'Lahoban',  'Jean',    'Kernel',   'jean.demo@uiya.test',    '$2y$10$gGGkmwirBQhWU0fk.cfaPuSJMZW77IbvrrvVgTRqtx20Z2uC1ixMK', 'Génie Informatique', UTC_TIMESTAMP() UNION ALL
-  SELECT 'Traoré',   'Samir',   'Vortex',   'samir.demo@uiya.test',   '$2y$10$gGGkmwirBQhWU0fk.cfaPuSJMZW77IbvrrvVgTRqtx20Z2uC1ixMK', 'Génie Informatique',            UTC_TIMESTAMP() UNION ALL
-  SELECT 'Aka',      'Othniel', 'Phénix',   'othniel.demo@uiya.test', '$2y$10$gGGkmwirBQhWU0fk.cfaPuSJMZW77IbvrrvVgTRqtx20Z2uC1ixMK', 'Génie Informatique',          UTC_TIMESTAMP() UNION ALL
-  SELECT 'Yéo',      'Paul',    'NullPtr',  'paul.demo@uiya.test',    '$2y$10$gGGkmwirBQhWU0fk.cfaPuSJMZW77IbvrrvVgTRqtx20Z2uC1ixMK', 'Génie Informatique',                 UTC_TIMESTAMP() UNION ALL
-  SELECT 'Bamba',    'Aminata', 'Sigma',    'aminata.demo@uiya.test', '$2y$10$gGGkmwirBQhWU0fk.cfaPuSJMZW77IbvrrvVgTRqtx20Z2uC1ixMK', 'Génie Informatique',             UTC_TIMESTAMP() - INTERVAL 1 HOUR UNION ALL
-  SELECT 'Mensah',   'Kofi',    'Daemon',   'kofi.demo@uiya.test',    '$2y$10$gGGkmwirBQhWU0fk.cfaPuSJMZW77IbvrrvVgTRqtx20Z2uC1ixMK', 'Génie Informatique', UTC_TIMESTAMP() - INTERVAL 1 HOUR UNION ALL
-  SELECT 'Cissé',    'Mariam',  'RootKid',  'mariam.demo@uiya.test',  '$2y$10$gGGkmwirBQhWU0fk.cfaPuSJMZW77IbvrrvVgTRqtx20Z2uC1ixMK', 'Génie Informatique',            UTC_TIMESTAMP() - INTERVAL 1 HOUR UNION ALL
-  SELECT 'Gbagbo',   'Serge',   'Glitch',   'serge.demo@uiya.test',   '$2y$10$gGGkmwirBQhWU0fk.cfaPuSJMZW77IbvrrvVgTRqtx20Z2uC1ixMK', 'Génie Informatique',          UTC_TIMESTAMP() - INTERVAL 1 HOUR UNION ALL
-  SELECT 'Ouattara', 'Ines',    'Overflow', 'ines.demo@uiya.test',    '$2y$10$gGGkmwirBQhWU0fk.cfaPuSJMZW77IbvrrvVgTRqtx20Z2uC1ixMK', 'Génie Informatique',                 UTC_TIMESTAMP() - INTERVAL 1 HOUR UNION ALL
-  SELECT 'Sanogo',   'Ismaël',  'ByteMe',   'ismael.demo@uiya.test',  '$2y$10$gGGkmwirBQhWU0fk.cfaPuSJMZW77IbvrrvVgTRqtx20Z2uC1ixMK', 'Génie Informatique',             UTC_TIMESTAMP() - INTERVAL 1 HOUR
+  SELECT 'Koné' AS nom, 'Awa' AS prenoms, 'NightFox' AS pseudo, 'awa.demo@uiya.test' AS email, '$2y$10$gGGkmwirBQhWU0fk.cfaPuSJMZW77IbvrrvVgTRqtx20Z2uC1ixMK' AS mdp, 'igl' AS filiere, UTC_TIMESTAMP() AS activite UNION ALL
+  SELECT 'Kouamé',   'Yao',     'Zephyr',   'yao.demo@uiya.test',     '$2y$10$gGGkmwirBQhWU0fk.cfaPuSJMZW77IbvrrvVgTRqtx20Z2uC1ixMK', 'igl',                 UTC_TIMESTAMP() UNION ALL
+  SELECT 'Diallo',   'Fatou',   'BitStorm', 'fatou.demo@uiya.test',   '$2y$10$gGGkmwirBQhWU0fk.cfaPuSJMZW77IbvrrvVgTRqtx20Z2uC1ixMK', 'igl',             UTC_TIMESTAMP() UNION ALL
+  SELECT 'Lahoban',  'Jean',    'Kernel',   'jean.demo@uiya.test',    '$2y$10$gGGkmwirBQhWU0fk.cfaPuSJMZW77IbvrrvVgTRqtx20Z2uC1ixMK', 'igl', UTC_TIMESTAMP() UNION ALL
+  SELECT 'Traoré',   'Samir',   'Vortex',   'samir.demo@uiya.test',   '$2y$10$gGGkmwirBQhWU0fk.cfaPuSJMZW77IbvrrvVgTRqtx20Z2uC1ixMK', 'igl',            UTC_TIMESTAMP() UNION ALL
+  SELECT 'Aka',      'Othniel', 'Phénix',   'othniel.demo@uiya.test', '$2y$10$gGGkmwirBQhWU0fk.cfaPuSJMZW77IbvrrvVgTRqtx20Z2uC1ixMK', 'igl',          UTC_TIMESTAMP() UNION ALL
+  SELECT 'Yéo',      'Paul',    'NullPtr',  'paul.demo@uiya.test',    '$2y$10$gGGkmwirBQhWU0fk.cfaPuSJMZW77IbvrrvVgTRqtx20Z2uC1ixMK', 'igl',                 UTC_TIMESTAMP() UNION ALL
+  SELECT 'Bamba',    'Aminata', 'Sigma',    'aminata.demo@uiya.test', '$2y$10$gGGkmwirBQhWU0fk.cfaPuSJMZW77IbvrrvVgTRqtx20Z2uC1ixMK', 'igl',             UTC_TIMESTAMP() - INTERVAL 1 HOUR UNION ALL
+  SELECT 'Mensah',   'Kofi',    'Daemon',   'kofi.demo@uiya.test',    '$2y$10$gGGkmwirBQhWU0fk.cfaPuSJMZW77IbvrrvVgTRqtx20Z2uC1ixMK', 'igl', UTC_TIMESTAMP() - INTERVAL 1 HOUR UNION ALL
+  SELECT 'Cissé',    'Mariam',  'RootKid',  'mariam.demo@uiya.test',  '$2y$10$gGGkmwirBQhWU0fk.cfaPuSJMZW77IbvrrvVgTRqtx20Z2uC1ixMK', 'igl',            UTC_TIMESTAMP() - INTERVAL 1 HOUR UNION ALL
+  SELECT 'Gbagbo',   'Serge',   'Glitch',   'serge.demo@uiya.test',   '$2y$10$gGGkmwirBQhWU0fk.cfaPuSJMZW77IbvrrvVgTRqtx20Z2uC1ixMK', 'igl',          UTC_TIMESTAMP() - INTERVAL 1 HOUR UNION ALL
+  SELECT 'Ouattara', 'Ines',    'Overflow', 'ines.demo@uiya.test',    '$2y$10$gGGkmwirBQhWU0fk.cfaPuSJMZW77IbvrrvVgTRqtx20Z2uC1ixMK', 'igl',                 UTC_TIMESTAMP() - INTERVAL 1 HOUR UNION ALL
+  SELECT 'Sanogo',   'Ismaël',  'ByteMe',   'ismael.demo@uiya.test',  '$2y$10$gGGkmwirBQhWU0fk.cfaPuSJMZW77IbvrrvVgTRqtx20Z2uC1ixMK', 'igl',             UTC_TIMESTAMP() - INTERVAL 1 HOUR
 ) d
 WHERE @demo
 ON DUPLICATE KEY UPDATE
@@ -790,4 +847,4 @@ WHERE @demo AND s.`id_score` IS NULL;
 --    SELECT nom_jeu, points_max, tentatives_max FROM jeux;
 --    SELECT * FROM tableau_score;
 -- ============================================================
-SELECT 'Base hackathon_uiya_l1 prête : 5 jeux, 25 questions.' AS `Installation`;
+SELECT 'Base hackathon_uiya_l1 prête : 15 jeux (5 par filière : IGL, Agro, Mine).' AS `Installation`;

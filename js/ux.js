@@ -88,7 +88,7 @@ window.Ux = (() => {
   }
 
   document.querySelectorAll('form[data-ux-form]').forEach((formulaire) => {
-    const champs = [...formulaire.querySelectorAll('input:not([type=hidden]):not([type=checkbox])')];
+    const champs = [...formulaire.querySelectorAll('input:not([type=hidden]):not([type=checkbox]), select')];
 
     champs.forEach((champ) => {
       champ.addEventListener('blur', () => { if (champ.value !== '' || champ.hasAttribute('aria-invalid')) verifier(champ); });

@@ -1,6 +1,7 @@
 <?php
 /**
- * includes/app.php — gabarit commun de l'espace joueur « IGL PLAY ».
+ * includes/app.php — gabarit commun de l'espace joueur (« IGL PLAY »,
+ * « AGRO PLAY », « MINE PLAY » : même gabarit, couleurs de la filière).
  *
  * La barre latérale (navigation + carte du joueur) est définie ICI, une seule
  * fois, et reste affichée sur toutes les pages de l'espace connecté :
@@ -22,6 +23,11 @@ declare(strict_types=1);
 require_once __DIR__ . '/auth.php';
 require_once __DIR__ . '/demandes.php';
 
+// Toujours dans l'espace de sa filière (voir espace.php).
+if (!defined('ESPACE_LIBRE')) {
+    espace_exiger();
+}
+
 /**
  * Les entrées de la barre latérale, dans l'ordre d'affichage.
  *
@@ -29,27 +35,10 @@ require_once __DIR__ . '/demandes.php';
  * et on y revient par le logo « IGL PLAY », en haut de la barre.
  */
 const APP_MENU = [
-    'jeux' => ['Jeux', 'jeux.php'],
-    'classement' => ['Classement', 'classement-direct.php'],
-    'profil' => ['Profil', 'profil.php'],
+    'jeux' => ['Jeux', 'jeux'],
+    'classement' => ['Classement', 'classement'],
+    'profil' => ['Profil', 'profil'],
 ];
-
-/** Icônes du menu (dessinées en SVG, sans dépendance). */
-function app_icone(string $cle): string
-{
-    $icones = [
-        'jeux' => '<path d="M7 11h4M9 9v4M15.5 11h.01M18 13h.01"/><path d="M17.3 6H6.7a4.7 4.7 0 0 0-4.6 3.8l-1 5A3.5 3.5 0 0 0 4.5 19c1.1 0 2.1-.5 2.8-1.4L8.6 16h6.8l1.3 1.6c.7.9 1.7 1.4 2.8 1.4a3.5 3.5 0 0 0 3.4-4.2l-1-5A4.7 4.7 0 0 0 17.3 6Z"/>',
-        'classement' => '<path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"/><path d="M8 5H5v2a3 3 0 0 0 3 3M16 5h3v2a3 3 0 0 1-3 3"/><path d="M12 13v4M9 20h6M10 17h4" stroke-linecap="round"/>',
-        'profil' => '<circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/>',
-        'parametres' => '<circle cx="12" cy="12" r="3"/><path d="M19.1 14.4a1.6 1.6 0 0 0 .3 1.8l.1.1a1.9 1.9 0 1 1-2.7 2.7l-.1-.1a1.6 1.6 0 0 0-2.7 1.1v.3a1.9 1.9 0 1 1-3.8 0v-.2a1.6 1.6 0 0 0-2.8-1.1l-.1.1a1.9 1.9 0 1 1-2.7-2.7l.1-.1a1.6 1.6 0 0 0-1.1-2.7h-.2a1.9 1.9 0 1 1 0-3.8h.2a1.6 1.6 0 0 0 1.1-2.8l-.1-.1a1.9 1.9 0 1 1 2.7-2.7l.1.1a1.6 1.6 0 0 0 2.8-1.1v-.2a1.9 1.9 0 1 1 3.8 0v.2a1.6 1.6 0 0 0 2.7 1.1l.1-.1a1.9 1.9 0 1 1 2.7 2.7l-.1.1a1.6 1.6 0 0 0 1.1 2.8h.2a1.9 1.9 0 1 1 0 3.8h-.2a1.6 1.6 0 0 0-1.4.9Z"/>',
-        'aide' => '<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.3-2.4 2.3M12 16.5h.01" stroke-linecap="round"/>',
-        'admin' => '<path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m9 12 2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/>',
-        'demandes' => '<circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l3 3M14 9l2 2" stroke-linecap="round"/>',
-        'sortie' => '<path d="M15 17v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v2"/><path d="M19 12H9m10 0-3-3m3 3-3 3" stroke-linecap="round" stroke-linejoin="round"/>',
-    ];
-
-    return '<svg viewBox="0 0 24 24" aria-hidden="true">' . ($icones[$cle] ?? '') . '</svg>';
-}
 
 /**
  * Prochaine épreuve à jouer pour ce candidat.
@@ -77,7 +66,8 @@ function app_prochaine_epreuve(?int $idEtudiant): array
         $stmt = db()->prepare(
             'SELECT j.nom_jeu, j.chemin
              FROM jeux j
-             LEFT JOIN scores_jeux s ON s.id_jeu = j.id_jeu AND s.id_etudiant = :id
+             JOIN etudiants e ON e.id_etudiant = :id AND e.filiere = j.filiere
+             LEFT JOIN scores_jeux s ON s.id_jeu = j.id_jeu AND s.id_etudiant = e.id_etudiant
              WHERE s.id_score IS NULL AND j.chemin IS NOT NULL AND j.chemin <> ""
              ORDER BY j.id_jeu ASC
              LIMIT 1'
@@ -118,15 +108,17 @@ function app_entete(string $titre, string $actif = '', array $styles = [], strin
 
     $etudiant = auth_etudiant();
     $photo = $etudiant ? profil_avatar($etudiant) : null;
+    $filiere = filiere_courante() ?? 'igl';
+    $marque = filiere_nom($filiere) . ' PLAY';
     ?><!DOCTYPE html>
 <html lang="fr">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title><?= e($titre) ?> — IGL PLAY</title>
+  <title><?= e($titre) ?> — <?= e($marque) ?></title>
   <meta name="theme-color" content="#0a0a0a">
-  <link rel="icon" type="image/webp" href="assets/phoenix.webp">
+  <link rel="icon" href="<?= e(asset(filiere_info($filiere, 'icone'))) ?>">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -134,14 +126,17 @@ function app_entete(string $titre, string $actif = '', array $styles = [], strin
     rel="stylesheet">
 
   <link rel="stylesheet" href="<?= asset('css/dashboard.css') ?>">
+  <link rel="stylesheet" href="<?= asset('css/filieres/app.css') ?>">
   <link rel="stylesheet" href="<?= asset('css/app-pages.css') ?>">
   <?php foreach ($styles as $style): ?>
   <link rel="stylesheet" href="<?= e(asset($style)) ?>">
   <?php endforeach; ?>
   <link rel="stylesheet" href="<?= asset('css/ux.css') ?>">
+<?php chargement_tete(); ?>
 </head>
 
-<body>
+<body data-filiere="<?= e($filiere) ?>">
+  <?php chargement_ecran($filiere); ?>
   <a class="sr-only" href="#contenu">Aller au contenu</a>
 
   <div class="app">
@@ -149,9 +144,9 @@ function app_entete(string $titre, string $actif = '', array $styles = [], strin
     <!-- ===== Barre latérale (identique sur toutes les pages) ===== -->
     <aside class="lateral">
 
-      <a class="logo" href="dashboard.php" aria-label="IGL PLAY, retour au tableau de bord">
-        <img class="logo__phenix" src="<?= asset('assets/phoenix.webp') ?>" alt="" width="849" height="804">
-        <span class="logo__texte">IGL <span>PLAY</span></span>
+      <a class="logo" href="dashboard" aria-label="<?= e($marque) ?>, retour au tableau de bord">
+        <img class="logo__phenix" src="<?= e(asset(filiere_info($filiere, 'icone'))) ?>" alt="" width="849" height="804">
+        <span class="logo__texte"><?= e(filiere_nom($filiere)) ?> <span>PLAY</span></span>
       </a>
 
       <nav aria-label="Navigation principale">
@@ -159,8 +154,7 @@ function app_entete(string $titre, string $actif = '', array $styles = [], strin
           <?php foreach (APP_MENU as $cle => [$libelle, $lien]): ?>
             <li>
               <a class="menu__lien<?= $actif === $cle ? ' is-actif' : '' ?>" href="<?= e($lien) ?>"
-                <?= $actif === $cle ? ' aria-current="page"' : '' ?>>
-                <?= app_icone($cle) ?>
+                <?= $actif === $cle ? ' aria-current="page"' : '' ?>>
                 <span><?= e($libelle) ?></span>
               </a>
             </li>
@@ -168,16 +162,20 @@ function app_entete(string $titre, string $actif = '', array $styles = [], strin
           <?php if ($etudiant && ($etudiant['role'] ?? 'joueur') === 'admin'): ?>
             <li>
               <a class="menu__lien<?= $actif === 'admin' ? ' is-actif' : '' ?>" href="admin.php"
-                <?= $actif === 'admin' ? ' aria-current="page"' : '' ?>>
-                <?= app_icone('admin') ?>
+                <?= $actif === 'admin' ? ' aria-current="page"' : '' ?>>
                 <span>Administration</span>
+              </a>
+            </li>
+            <li>
+              <a class="menu__lien<?= $actif === 'admin-jeux' ? ' is-actif' : '' ?>" href="admin-jeux.php"
+                <?= $actif === 'admin-jeux' ? ' aria-current="page"' : '' ?>>
+                <span>Jeux des filières</span>
               </a>
             </li>
             <?php $enAttente = demandes_en_attente(); ?>
             <li>
               <a class="menu__lien<?= $actif === 'demandes' ? ' is-actif' : '' ?>" href="admin-demandes.php"
-                <?= $actif === 'demandes' ? ' aria-current="page"' : '' ?>>
-                <?= app_icone('demandes') ?>
+                <?= $actif === 'demandes' ? ' aria-current="page"' : '' ?>>
                 <span>Mots de passe</span>
                 <b class="menu__badge" id="menu-demandes" title="Demandes en attente"<?= $enAttente === 0 ? ' hidden' : '' ?>><?= $enAttente ?></b>
               </a>
@@ -187,26 +185,23 @@ function app_entete(string $titre, string $actif = '', array $styles = [], strin
       </nav>
 
       <nav class="menu menu--secondaire" aria-label="Navigation secondaire">
-        <a class="menu__lien<?= $actif === 'parametres' ? ' is-actif' : '' ?>" href="parametres.php"
-          <?= $actif === 'parametres' ? ' aria-current="page"' : '' ?>>
-          <?= app_icone('parametres') ?>
+        <a class="menu__lien<?= $actif === 'parametres' ? ' is-actif' : '' ?>" href="parametres"
+          <?= $actif === 'parametres' ? ' aria-current="page"' : '' ?>>
           <span>Paramètres</span>
         </a>
-        <a class="menu__lien" href="index.php#faq">
-          <?= app_icone('aide') ?>
+        <a class="menu__lien" href="./#faq">
           <span>Aide</span>
         </a>
-        <form method="post" action="deconnexion.php">
+        <form method="post" action="deconnexion">
           <input type="hidden" name="jeton" value="<?= e(auth_jeton()) ?>">
-          <button class="menu__lien menu__lien--sortie" type="submit">
-            <?= app_icone('sortie') ?>
+          <button class="menu__lien menu__lien--sortie" type="submit">
             <span>Déconnexion</span>
           </button>
         </form>
       </nav>
 
       <?php if ($etudiant): ?>
-        <a class="joueur" href="profil.php">
+        <a class="joueur" href="profil">
           <span class="avatar avatar--bordee" style="--teinte:<?= profil_teinte((int) $etudiant['id_etudiant']) ?>"
             aria-hidden="true">
             <?php if ($photo !== null): ?>

@@ -30,7 +30,7 @@ page_entete('Déconnexion');
   <p class="page__lead">Voulez-vous fermer votre session ?</p>
 </div>
 
-<form method="post" action="deconnexion.php">
+<form method="post" action="deconnexion">
   <input type="hidden" name="jeton" value="<?= e(auth_jeton()) ?>">
   <button class="btn btn--primary" type="submit">Me déconnecter</button>
 </form>

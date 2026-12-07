@@ -1,0 +1,106 @@
+/* ============================================================
+   squelette.css — blocs gris animés (skeleton) pendant le chargement
+   des contenus : cartes de jeux, lignes du classement, statistiques.
+
+   Classes communes :
+     .skeleton        bloc gris animé, utilisable seul ;
+     .skeleton-card   carte ou tuile : garde sa taille, son contenu est
+                      masqué et remplacé par un bloc animé ;
+     .skeleton-line   ligne : chaque cellule devient une barre animée.
+
+   Ces deux dernières n'agissent que dans une zone en attente :
+   [data-squelette].is-squelette (js/squelette.js retire is-squelette dès
+   que les données sont là). Le vrai contenu est déjà à sa place, juste
+   masqué : la page ne « saute » pas au remplacement.
+
+   Couleurs : celles de la filière (--orange-rgb, voir css/filieres/app.css).
+   ============================================================ */
+
+.skeleton,
+.is-squelette .skeleton-card::after,
+.is-squelette.skeleton-card::after,
+.is-squelette .skeleton-line > *::after,
+tbody.is-squelette > tr > td::after {
+  background:
+    linear-gradient(100deg,
+      rgba(255, 255, 255, 0.05) 30%,
+      rgb(var(--orange-rgb, 255 122 0) / 0.2) 50%,
+      rgba(255, 255, 255, 0.05) 70%)
+    0 0 / 300% 100%;
+  animation: skeleton-brillance 1.4s linear infinite;
+}
+
+.skeleton {
+  border-radius: 8px;
+  color: transparent;
+}
+
+/* ---------- Cartes, tuiles, statistiques ---------- */
+.is-squelette .skeleton-card,
+.is-squelette.skeleton-card {
+  position: relative;
+}
+
+.is-squelette .skeleton-card > *,
+.is-squelette.skeleton-card > * {
+  visibility: hidden;
+}
+
+.is-squelette .skeleton-card::after,
+.is-squelette.skeleton-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  visibility: visible;
+}
+
+/* ---------- Lignes (tableaux) ---------- */
+.is-squelette .skeleton-line > *,
+tbody.is-squelette > tr > td {
+  position: relative;
+  visibility: hidden;
+}
+
+.is-squelette .skeleton-line > *::after,
+tbody.is-squelette > tr > td::after {
+  content: "";
+  position: absolute;
+  inset: 30% 10%;
+  border-radius: 6px;
+  visibility: visible;
+}
+
+@keyframes skeleton-brillance {
+  from { background-position: 100% 0; }
+  to   { background-position: 0 0; }
+}
+
+/* Secours sans script : le vrai contenu réapparaît de lui-même. */
+.is-squelette .skeleton-card > *,
+.is-squelette.skeleton-card > *,
+.is-squelette .skeleton-line > *,
+tbody.is-squelette > tr > td {
+  animation: squelette-secours 0s linear 6s forwards;
+}
+
+.is-squelette .skeleton-card::after,
+.is-squelette.skeleton-card::after,
+.is-squelette .skeleton-line > *::after,
+tbody.is-squelette > tr > td::after {
+  animation: skeleton-brillance 1.4s linear infinite, squelette-fin 0s linear 6s forwards;
+}
+
+@keyframes squelette-secours { to { visibility: visible; } }
+@keyframes squelette-fin { to { opacity: 0; visibility: hidden; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton,
+  .is-squelette .skeleton-card::after,
+  .is-squelette.skeleton-card::after,
+  .is-squelette .skeleton-line > *::after,
+  tbody.is-squelette > tr > td::after {
+    animation: squelette-fin 0s linear 6s forwards;
+  }
+}

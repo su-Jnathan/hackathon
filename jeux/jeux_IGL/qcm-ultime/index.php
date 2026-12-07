@@ -7,9 +7,9 @@
 
 declare(strict_types=1);
 
-require __DIR__ . '/../../includes/auth.php';
+require __DIR__ . '/../../../includes/auth.php';
 
-$etudiant = auth_exiger('../../');
+$etudiant = auth_exiger('../../../');
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -23,8 +23,10 @@ $etudiant = auth_exiger('../../');
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="<?= asset('hackjeu.css') ?>">
+<?php chargement_tete('../../../'); ?>
 </head>
-<body>
+<body data-joueur="<?= (int) $etudiant['id_etudiant'] ?>">
+  <?php chargement_ecran(filiere_du_script(), '../../../'); ?>
 
 <canvas id="fx" aria-hidden="true"></canvas>
 <div class="glow" id="glow" aria-hidden="true"></div>
@@ -55,7 +57,7 @@ $etudiant = auth_exiger('../../');
     <p class="hint reveal" style="--d:.7s">Touches <kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> <kbd>D</kbd> ou <kbd>1</kbd>–<kbd>4</kbd> &nbsp;·&nbsp; <kbd>Entrée</kbd> pour lancer</p>
     <p class="hint reveal" style="--d:.8s">
       Candidat : <b><?= htmlspecialchars($etudiant['prenoms'] . ' ' . $etudiant['nom'], ENT_QUOTES, 'UTF-8') ?></b>
-      &nbsp;·&nbsp; <a class="lien-retour" href="../../dashboard.php">← Retour au dashboard</a>
+      &nbsp;·&nbsp; <a class="lien-retour" href="../../../dashboard.php">Retour au dashboard</a>
     </p>
   </div>
 </main>
@@ -106,8 +108,8 @@ $etudiant = auth_exiger('../../');
 <div class="countdown" id="countdown" aria-hidden="true"><span id="cd-num"></span></div>
 <div class="feedback" id="feedback" role="status"></div>
 
-<script src="<?= asset('../../js/ux.js') ?>"></script>
-<script src="<?= asset('../../js/epreuve.js') ?>"></script>
+<script src="<?= asset('../../../js/ux.js') ?>"></script>
+<script src="<?= asset('../../../js/epreuve.js') ?>"></script>
 <script src="<?= asset('hackjeu.js') ?>"></script>
 </body>
 </html>

@@ -1,0 +1,41 @@
+/* ============================================================
+   filieres/app.css — couleurs de l'espace joueur par filière
+   (dashboard, jeux, classement, profil, paramètres, administration).
+
+   dashboard.css et ses voisines n'utilisent que des variables pour leur
+   couleur d'accent : il suffit de les redéfinir selon l'attribut
+   data-filiere posé sur <body>. IGL garde les valeurs de dashboard.css.
+   ============================================================ */
+
+/* AGRO : vert (principale #2E7D32, claire #A5D6A7, accent #66BB6A) */
+body[data-filiere="agro"] {
+  --actif: #0e2310;
+  --orange: #66bb6a;
+  --orange-clair: #a5d6a7;
+  --orange-fonce: #2e7d32;
+  --orange-rgb: 102 187 106;
+  --ambre-rgb: 102 187 106;
+  --orange-fonce-rgb: 46 125 50;
+  --degrade: linear-gradient(135deg, #81c784, #2e7d32);
+  --encre: #06140a;
+  --bord: rgba(102, 187, 106, 0.14);
+  --bord-fort: rgba(102, 187, 106, 0.38);
+  --lueur-carte: 0 8px 24px rgba(102, 187, 106, 0.25);
+}
+
+/* MINE : jaune (principale #F9A825, claire #FFF59D, accent #FBC02D),
+   texte foncé sur les boutons jaunes pour rester lisible. */
+body[data-filiere="mine"] {
+  --actif: #231a05;
+  --orange: #f9a825;
+  --orange-clair: #fbc02d;
+  --orange-fonce: #f57f17;
+  --orange-rgb: 249 168 37;
+  --ambre-rgb: 251 192 45;
+  --orange-fonce-rgb: 245 127 23;
+  --degrade: linear-gradient(135deg, #fff59d, #f9a825);
+  --encre: #1a1200;
+  --bord: rgba(249, 168, 37, 0.14);
+  --bord-fort: rgba(249, 168, 37, 0.4);
+  --lueur-carte: 0 8px 24px rgba(249, 168, 37, 0.25);
+}

@@ -33,9 +33,10 @@ try {
         'SELECT j.id_jeu, j.nom_jeu, j.description, j.points_max, j.phase, j.chemin, s.points_obtenus
          FROM jeux j
          LEFT JOIN scores_jeux s ON s.id_jeu = j.id_jeu AND s.id_etudiant = :id
+         WHERE j.filiere = :filiere
          ORDER BY j.id_jeu ASC'
     );
-    $stmt->execute([':id' => $moi]);
+    $stmt->execute([':id' => $moi, ':filiere' => $etudiant['filiere']]);
 
     foreach ($stmt->fetchAll() as $jeu) {
         $fiche = JEUX_FICHES[$jeu['nom_jeu']] ?? [
@@ -62,7 +63,7 @@ try {
         ];
     }
 
-    foreach (classement_donnees($moi)['joueurs'] as $joueur) {
+    foreach (classement_donnees($moi, (string) $etudiant['filiere'])['joueurs'] as $joueur) {
         if ($joueur['moi']) {
             $monRang = $joueur['rang'];
             break;
@@ -81,7 +82,7 @@ foreach (JEUX_VEDETTE as $cle) {
     }
 }
 
-app_entete('Mes jeux', 'jeux', [], 'tableau');
+app_entete('Mes jeux', 'jeux', ['css/squelette.css'], 'tableau');
 ?>
 
       <?php app_message('erreur', $erreur, 'jeux.php'); ?>
@@ -117,11 +118,6 @@ app_entete('Mes jeux', 'jeux', [], 'tableau');
                   <?php endif; ?>
 
                   <a class="btn-texte" href="<?= e($diapo['lien']) ?>">
-                    <span class="btn-texte__rond" aria-hidden="true">
-                      <svg viewBox="0 0 10 10">
-                        <path d="M2 1l7 4-7 4z" />
-                      </svg>
-                    </span>
                     Voir les règles
                   </a>
                 </div>
@@ -156,13 +152,12 @@ app_entete('Mes jeux', 'jeux', [], 'tableau');
         <?php else: ?>
           <div class="rangee" id="rangee">
             <button class="rangee__fleche rangee__fleche--avant" type="button" data-sens="-1"
-              aria-label="Épreuves précédentes" hidden>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7" /></svg>
+              aria-label="Épreuves précédentes" hidden>Précédent
             </button>
 
-            <div class="rangee__piste" id="piste">
+            <div class="rangee__piste is-squelette" id="piste" data-squelette>
               <?php foreach ($epreuves as $jeu): ?>
-                <article class="vignette">
+                <article class="vignette skeleton-card">
                   <a class="vignette__visuel" href="<?= e($jeu['joue'] ? 'classement-direct.php' : $jeu['lien']) ?>"
                     aria-label="<?= e($jeu['libelle']) ?>">
                     <?php if ($jeu['cle'] !== ''): ?>
@@ -190,8 +185,7 @@ app_entete('Mes jeux', 'jeux', [], 'tableau');
             </div>
 
             <button class="rangee__fleche rangee__fleche--apres" type="button" data-sens="1"
-              aria-label="Épreuves suivantes" hidden>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
+              aria-label="Épreuves suivantes" hidden>Suivant
             </button>
           </div>
         <?php endif; ?>
@@ -204,4 +198,4 @@ app_entete('Mes jeux', 'jeux', [], 'tableau');
 
 <?php
 app_fin_centre();
-app_pied(['js/dashboard.js']);
+app_pied(['js/dashboard.js', 'js/squelette.js']);

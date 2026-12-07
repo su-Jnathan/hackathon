@@ -5,7 +5,7 @@
 
 declare(strict_types=1);
 
-require __DIR__ . '/../../includes/epreuve.php';
+require __DIR__ . '/../../../includes/epreuve.php';
 
 epreuve_traiter([
     'nom' => 'QCM Ultime', // nom exact dans la table `jeux`

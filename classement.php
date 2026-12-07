@@ -1,9 +1,10 @@
 <?php
 /**
- * classement.php — classement général des qualifications (page publique).
+ * classement.php — classement des qualifications de la filière du joueur.
  *
  * Même source de données que le tableau de bord (includes/classement.php),
- * mais une présentation sobre, consultable sans être connecté.
+ * mais une présentation sobre. Réservé aux joueurs connectés : chacun ne
+ * voit que sa filière.
  * Pour le suivi en direct, voir classement-direct.php.
  */
 
@@ -14,15 +15,16 @@ require __DIR__ . '/includes/classement.php';
 
 const CLASSEMENT_AFFICHES = 50; // lignes affichées
 
-$etudiant = auth_etudiant();
-$moi = $etudiant ? (int) $etudiant['id_etudiant'] : 0;
+$etudiant = auth_exiger();
+$moi = (int) $etudiant['id_etudiant'];
+$filiere = (string) $etudiant['filiere'];
 
 $erreur = '';
 $joueurs = [];
 $stats = ['joueurs' => 0, 'en_ligne' => 0, 'parties' => 0];
 
 try {
-    $donnees = classement_donnees($moi > 0 ? $moi : null);
+    $donnees = classement_donnees($moi, $filiere);
     $joueurs = $donnees['joueurs'];
     $stats = $donnees['stats'];
 } catch (PDOException $e) {
@@ -39,14 +41,14 @@ foreach ($joueurs as $joueur) {
     }
 }
 
-page_entete('Classement', 'Classement général des qualifications du Hackathon UIYA.', ['css/phenix.css']);
+page_entete('Classement', 'Classement général des qualifications du Hackathon UIYA.');
 ?>
 
 <div class="page__head">
   <p class="page__kicker">05 — Classement</p>
-  <h1 class="page__title">Classement <em>général</em></h1>
+  <h1 class="page__title">Classement <?= e(filiere_nom($filiere)) ?> : <em>qui atteindra le sommet ?</em></h1>
   <p class="page__lead">
-    Total des points obtenus sur les cinq épreuves.
+    Filière <strong><?= e(filiere_nom($filiere, true)) ?></strong> : total des points obtenus sur ses épreuves.
     Les <strong><?= CLASSEMENT_FINALISTES ?> premiers</strong> sont qualifiés pour la finale.
   </p>
 </div>
@@ -66,7 +68,7 @@ page_entete('Classement', 'Classement général des qualifications du Hackathon 
   <?php if ($joueurs === []): ?>
     <p class="vide">
       Aucun candidat inscrit pour le moment.
-      <a class="link-arrow" href="inscription.php">Être le premier <span aria-hidden="true">→</span></a>
+      <a class="link-arrow" href="inscription.php">Être le premier</a>
     </p>
   <?php else: ?>
     <table class="board">
@@ -88,7 +90,7 @@ page_entete('Classement', 'Classement général des qualifications du Hackathon 
             <td class="board__rank"><?= str_pad((string) $joueur['rang'], 2, '0', STR_PAD_LEFT) ?></td>
             <td class="board__team">
               <span class="tdb-joueur">
-                <?= classement_phenix((int) $joueur['rang'], (int) $joueur['total']) ?>
+                
                 <span class="avatar avatar--mini" style="--teinte:<?= (int) $joueur['teinte'] ?>">
                   <?php if ($joueur['avatar'] !== null): ?>
                     <img src="<?= e($joueur['avatar']) ?>" alt="" width="42" height="42" loading="lazy">
@@ -116,7 +118,7 @@ page_entete('Classement', 'Classement général des qualifications du Hackathon 
 <?php endif; ?>
 
 <p class="note" style="margin-top:48px">
-  <a class="link-arrow" href="classement-direct.php">Suivre le classement en direct <span aria-hidden="true">→</span></a>
+  <a class="link-arrow" href="classement-direct.php">Suivre le classement en direct</a>
 </p>
 
-<?php page_pied(['js/phenix.js']); ?>
+<?php page_pied(); ?>

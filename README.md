@@ -41,7 +41,13 @@ sur une seule base de données.
 
 ```
 hackathon/
-├─ index.php              Site vitrine (programme, défis, jeux, top 5 en direct)
+├─ index.php              Porte d'entrée : « / » → intro + choix ; « /agro/ » → accueil AGRO
+├─ accueil/               Pages d'accueil (servies par index.php, jamais en direct)
+│  ├─ choix.php           Vidéo d'intro, puis « Choisis ta filière »
+│  ├─ igl.php             Accueil IGL (l'ancien index.php)
+│  ├─ agro.php            Accueil AGRO (page de Samir)
+│  └─ mine.php            Accueil MINE (page Géomine)
+├─ changer-filiere.php    Retour au choix de filière (déconnecte)
 ├─ inscription.php        Création d'un compte étudiant
 ├─ connexion.php          Ouverture de session
 ├─ deconnexion.php
@@ -53,13 +59,14 @@ hackathon/
 ├─ profil.php             ★ Pseudo, filière et photo de profil
 ├─ parametres.php         ★ Mot de passe et informations du compte
 ├─ jeux.php               Liste des épreuves + état de participation
-├─ classement.php         Classement général (consultable sans compte)
+├─ classement.php         Classement sobre de la filière (connecté)
 │
 ├─ includes/              Socle commun
 │  ├─ app.php             ★ Gabarit de l'espace joueur (barre latérale commune)
 │  ├─ illustrations.php   ★ Fiches des jeux + illustrations SVG
 │  ├─ db.php              Connexion PDO unique + libellés des jeux
 │  ├─ auth.php            Session, comptes, présence, jeton anti-CSRF
+│  ├─ espace.php          ★ Espaces /igl/ /agro/ /mine/ : filière de l'adresse, redirections
 │  ├─ classement.php      Données et rendu du classement (source unique)
 │  ├─ demandes.php        Demandes « mot de passe oublié » et liens
 │  ├─ avatar.php          Réception et ré-encodage des photos de profil
@@ -73,23 +80,77 @@ hackathon/
 │  ├─ schema.sql          Script UNIQUE : structure, jeux et démonstration
 │  └─ MODELE.md           Modèle de données et requêtes utiles
 │
-├─ css/  js/              Habillage et scripts (dont tableau.css / tableau.js)
-├─ assets/               Images du site et dossier avatars/ (photos envoyées)
+├─ css/                   Habillage commun (style.css, dashboard.css, tableau.css…)
+│  ├─ choix.css           Écran « Choisis ta filière »
+│  └─ filieres/           agro.css, mine.css : couleurs des accueils ; app.css : espace joueur
+├─ js/                    Scripts (js/mine/init.js : accueil Mine sans vidéo)
+├─ assets/               phoenix.webp et video2.mp4 (IGL et intro), agro/sprout.svg, mine/crystal.svg,
+│                          avatars/ (photos envoyées)
+├─ tests/                 mot_de_passe.php (64 tests) et routeur.php (règles du .htaccess pour php -S)
 │
-└─ jeux/
-   ├─ vrai-ou-faux/       Quiz 15 questions · API serveur dédiée
-   ├─ code-challenge/     Pseudocode à trous · API serveur dédiée
-   ├─ qcm-ultime/         QCM 10 questions × 7 s
-   ├─ chasseur-bugs-c/    Erreurs de compilation en C
-   └─ reseau-linux/       Quiz Réseau & Linux, 10 questions × 15 s (questions dans questions.php)
+└─ jeux/                 Un dossier par filière (voir « Filières » ci-dessous)
+   ├─ jeux_IGL/           Génie logiciel
+   │  ├─ vrai-ou-faux/       Quiz 15 questions · API serveur dédiée
+   │  ├─ code-challenge/     Pseudocode à trous · API serveur dédiée
+   │  ├─ qcm-ultime/         QCM 10 questions × 7 s
+   │  ├─ chasseur-bugs-c/    Erreurs de compilation en C
+   │  └─ reseau-linux/       Quiz Réseau & Linux, 10 questions × 15 s
+   ├─ jeu_AGRO/           Agro : quiz, memory, cycle, parcelle, fouille (.php)
+   │                         moteur agro.js · scores via enregistrer_score.php
+   └─ jeu_MINE/           Mine & Géologie : quiz, memory, mohs, grisou, fouille (.php)
+                             moteur mine.js · scores via php/
 ```
+
+---
+
+## Filières : un espace par filière
+
+Trois filières concourent séparément, chacune dans son espace : **IGL** (Ingénierie du Génie
+Logiciel), **AGRO** (Agronomie) et **MINE** (Mines et Géologie).
+
+```
+/                    vidéo d'intro → « Choisis ta filière » (Continuer en … / Changer de filière)
+/agro/               accueil AGRO
+/agro/inscription    /agro/connexion    /agro/dashboard    /agro/jeux    /agro/classement
+```
+
+Les trois espaces servent **les mêmes fichiers PHP** : le `.htaccess` retire le préfixe
+(`/agro/dashboard` → `dashboard.php`) et `includes/espace.php` lit la filière dans l'adresse.
+Les liens relatifs des pages restent donc d'eux-mêmes dans le bon espace. Le thème suit la
+filière : attribut `data-filiere` sur `<body>`, `css/filieres/<filière>.css` pour les pages du site,
+`css/filieres/app.css` pour l'espace joueur.
+
+| Règle | Où |
+|---|---|
+| Compte enregistré avec `filiere = 'agro'` quand on s'inscrit dans `/agro/` | `inscription.php` |
+| Connexion refusée hors de sa filière : « Ce compte appartient à la filière X. » + bouton (dit seulement après le bon mot de passe) | `connexion.php` |
+| Étudiant MINE qui tape `/igl/dashboard` → `/mine/dashboard` ; visiteur sur un dashboard → connexion de la filière ; adresse sans espace → écran de choix | `espace_exiger()` |
+| Jeux, scores, classements (pages, API, Top 5 de l'accueil) : ceux de la filière seulement | `jeux.filiere`, `classement_donnees()` |
+| Jeu d'une autre filière : page renvoyée au dashboard, API refusée (403), score refusé par la base (trigger) | `auth_filiere_autorisee()` |
+| « Changer de filière » (pied de page, barre latérale) : déconnecte et revient au choix | `changer-filiere.php` |
+| Administration : toutes les filières, une à la fois (`admin.php?filiere=agro`) | `admin.php` |
+
+Le serveur intégré de PHP ne lit pas le `.htaccess` : pour tester sans Apache,
+`php -S 127.0.0.1:8000 -t . tests/routeur.php`.
+
+### Ajouter une filière (ex. « info »)
+
+1. `includes/db.php` : une entrée dans `FILIERES` (nom court, nom complet, accroche, icône, thème)
+   et son dossier de jeux dans `FILIERES_DOSSIERS`.
+2. `accueil/info.php` : sa page d'accueil ; `assets/info/` : ses images.
+3. `css/filieres/info.css` (couleurs des pages du site) et un bloc `body[data-filiere="info"]`
+   dans `css/filieres/app.css` (couleurs de l'espace joueur).
+4. `jeux/jeu_INFO/` : ses jeux, inscrits dans `db/schema.sql` avec `filiere = 'info'`.
+5. Ajouter `info` aux règles du `.htaccess` (`igl|agro|mine|info`) et de `tests/routeur.php`.
+
+L'écran de choix, les classements, le cloisonnement et l'administration suivent tout seuls.
 
 ---
 
 ## Le parcours du joueur
 
 ```
-index.php ──┬─ « Inscription » ─→ inscription.php ─┐
+/<filière>/ ┬─ « Inscription » ─→ inscription.php ─┐
             └─ « Connexion »   ─→ connexion.php   ─┴─→ dashboard.php
                                                           │
           barre latérale du dashboard ────────────────────┤

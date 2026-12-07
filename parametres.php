@@ -121,7 +121,8 @@ app_titre('Para', 'mètres', 'Ce qui touche à la sécurité de votre compte. Ps
       </div>
       <div>
         <dt>Filière</dt>
-        <dd><?= e($etudiant['filiere']) ?></dd>
+        <dd><?= e(filiere_nom((string) $etudiant['filiere'], true)) ?>
+          <span class="tete__sous">Fixée : seul un administrateur peut la changer.</span></dd>
       </div>
       <div>
         <dt>Statut</dt>
@@ -181,7 +182,7 @@ app_titre('Para', 'mètres', 'Ce qui touche à la sécurité de votre compte. Ps
 </div>
 
 <p class="panneau__pied" style="border:0">
-  <a class="lien" href="dashboard.php">← Retour au dashboard</a>
+  <a class="lien" href="dashboard.php">Retour au dashboard</a>
 </p>
 
 <?php

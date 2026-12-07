@@ -28,6 +28,10 @@
   --orange-clair: #ff9a1f;
   --orange-fonce: #ff5e00;
   --degrade: linear-gradient(135deg, #ff9a1f, #ff5e00);
+  --orange-rgb: 255 122 0;       /* mêmes couleurs, en composantes (rgb(var(--orange-rgb) / .3)) */
+  --ambre-rgb: 255 140 0;
+  --orange-fonce-rgb: 255 94 0;
+  --encre: #150a00;              /* texte posé sur un fond orange */
 
   --vert: #3ddc84;
   --rouge: #ff4d4d;
@@ -82,8 +86,8 @@ body::before {
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(42% 46% at 50% 42%, rgba(255, 122, 0, 0.15), transparent 70%),
-    radial-gradient(30% 34% at 18% 82%, rgba(255, 94, 0, 0.1), transparent 72%);
+    radial-gradient(42% 46% at 50% 42%, rgb(var(--orange-rgb) / 0.15), transparent 70%),
+    radial-gradient(30% 34% at 18% 82%, rgb(var(--orange-fonce-rgb) / 0.1), transparent 72%);
 }
 
 a {
@@ -113,7 +117,7 @@ svg {
   white-space: nowrap;
 }
 
-/* Liens « Voir tout › » */
+/* Liens « Voir tout » */
 .voir-tout {
   min-height: 28px;
   display: inline-flex;
@@ -155,8 +159,8 @@ svg {
   border: 0;
   border-radius: 0;
   background:
-    radial-gradient(58% 46% at 50% 0%, rgba(255, 122, 0, 0.1), transparent 72%),
-    radial-gradient(40% 40% at 100% 100%, rgba(255, 94, 0, 0.07), transparent 70%),
+    radial-gradient(58% 46% at 50% 0%, rgb(var(--orange-rgb) / 0.1), transparent 72%),
+    radial-gradient(40% 40% at 100% 100%, rgb(var(--orange-fonce-rgb) / 0.07), transparent 70%),
     var(--panneau);
 }
 
@@ -180,7 +184,7 @@ svg {
   flex: none;
   width: 38px;
   height: auto;
-  filter: drop-shadow(0 0 6px rgba(255, 122, 0, 0.55));
+  filter: drop-shadow(0 0 6px rgb(var(--orange-rgb) / 0.55));
 }
 
 .logo__texte {
@@ -247,7 +251,7 @@ svg {
   width: 3px;
   border-radius: 0 3px 3px 0;
   background: var(--orange);
-  box-shadow: 0 0 10px rgba(255, 122, 0, 0.8);
+  box-shadow: 0 0 10px rgb(var(--orange-rgb) / 0.8);
 }
 
 /* Second groupe, plus discret */
@@ -278,7 +282,7 @@ svg {
   padding: 1px 6px;
   border-radius: 999px;
   background: var(--rouge);
-  color: #170a02;
+  color: var(--encre);
   font-size: 11px;
   font-weight: 700;
   line-height: 16px;
@@ -396,24 +400,11 @@ svg {
   min-width: 0;
 }
 
-.recherche svg {
-  position: absolute;
-  left: 14px;
-  top: 50%;
-  translate: 0 -50%;
-  width: 15px;
-  height: 15px;
-  fill: none;
-  stroke: var(--gris);
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  pointer-events: none;
-}
 
 .recherche input {
   width: 100%;
   height: 38px;
-  padding: 0 16px 0 38px;
+  padding: 0 16px;
   border: 1px solid transparent;
   border-radius: 999px;
   background: var(--surface);
@@ -430,7 +421,7 @@ svg {
   outline: none;
   background: var(--surface-survol);
   border-color: var(--orange);
-  box-shadow: 0 0 0 3px rgba(255, 122, 0, 0.14);
+  box-shadow: 0 0 0 3px rgb(var(--orange-rgb) / 0.14);
 }
 
 .bouton-icone {
@@ -438,11 +429,14 @@ svg {
   display: grid;
   place-items: center;
   flex: none;
-  width: 38px;
   height: 38px;
+  padding: 0 14px;
   border-radius: 11px;
   background: var(--surface);
   color: var(--gris-clair);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
   transition: background var(--transition), color var(--transition);
 }
 
@@ -451,15 +445,6 @@ svg {
   color: var(--orange);
 }
 
-.bouton-icone svg {
-  width: 17px;
-  height: 17px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.7;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
 
 .bouton-icone__point {
   position: absolute;
@@ -502,7 +487,7 @@ svg {
   padding: 12px 16px;
   border-left: 3px solid var(--orange);
   border-radius: 8px;
-  background: rgba(255, 122, 0, 0.1);
+  background: rgb(var(--orange-rgb) / 0.1);
   font-size: 12px;
   color: var(--texte);
 }
@@ -583,7 +568,7 @@ svg {
 .heros__titre span {
   display: block;
   color: var(--orange);
-  text-shadow: 0 0 28px rgba(255, 122, 0, 0.45);
+  text-shadow: 0 0 28px rgb(var(--orange-rgb) / 0.45);
 }
 
 .heros__texte {
@@ -608,30 +593,30 @@ svg {
   padding: 0 22px;
   border-radius: 999px;
   background: var(--degrade);
-  color: #150a00;
+  color: var(--encre);
   font-size: 13px;
   font-weight: 700;
-  box-shadow: 0 10px 26px -10px rgba(255, 122, 0, 0.9);
+  box-shadow: 0 10px 26px -10px rgb(var(--orange-rgb) / 0.9);
   transition: transform var(--transition), box-shadow var(--transition), filter var(--transition);
 }
 
 .btn-principal:hover {
   transform: translateY(-2px);
   filter: brightness(1.07);
-  box-shadow: 0 14px 30px -10px rgba(255, 122, 0, 1);
+  box-shadow: 0 14px 30px -10px rgb(var(--orange-rgb) / 1);
 }
 
 /* Épreuve déjà jouée : le bouton principal devient discret */
 .btn-principal--fait {
   background: linear-gradient(135deg, #3b2a17, #26190d);
   color: var(--gris-clair);
-  border: 1px solid rgba(255, 122, 0, 0.3);
+  border: 1px solid rgb(var(--orange-rgb) / 0.3);
   box-shadow: none;
 }
 
 .btn-principal--fait:hover {
   filter: none;
-  box-shadow: 0 10px 24px -14px rgba(255, 122, 0, 0.8);
+  box-shadow: 0 10px 24px -14px rgb(var(--orange-rgb) / 0.8);
 }
 
 .btn-texte {
@@ -660,7 +645,7 @@ svg {
 
 .btn-texte:hover .btn-texte__rond {
   border-color: var(--orange);
-  background: rgba(255, 122, 0, 0.12);
+  background: rgb(var(--orange-rgb) / 0.12);
 }
 
 .btn-texte__rond svg {
@@ -706,7 +691,7 @@ svg {
 .puce.is-actif {
   width: 30px;
   background: var(--degrade);
-  box-shadow: 0 0 10px rgba(255, 122, 0, 0.75);
+  box-shadow: 0 0 10px rgb(var(--orange-rgb) / 0.75);
 }
 
 /* ---------- 6. Cartes des jeux ---------- */
@@ -814,8 +799,8 @@ svg {
 
 .badge--moyen {
   color: var(--orange-clair);
-  background: rgba(255, 122, 0, 0.12);
-  border: 1px solid rgba(255, 122, 0, 0.32);
+  background: rgb(var(--orange-rgb) / 0.12);
+  border: 1px solid rgb(var(--orange-rgb) / 0.32);
 }
 
 .badge--difficile {
@@ -830,7 +815,7 @@ svg {
   padding: 0 14px;
   border-radius: 999px;
   background: var(--degrade);
-  color: #150a00;
+  color: var(--encre);
   font-size: 11px;
   font-weight: 700;
   display: inline-flex;
@@ -846,7 +831,7 @@ svg {
 /* Épreuve déjà jouée : on affiche le score obtenu */
 .btn-jouer--fait {
   background: #241a10;
-  border: 1px solid rgba(255, 122, 0, 0.35);
+  border: 1px solid rgb(var(--orange-rgb) / 0.35);
   color: var(--orange-clair);
 }
 

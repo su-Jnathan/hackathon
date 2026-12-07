@@ -6,8 +6,9 @@
  * api/admin.php (rafraîchissement en direct) : les deux produisent
  * exactement les mêmes lignes.
  *
- * Contrairement au classement, cette liste montre TOUS les comptes,
- * y compris les joueurs suspendus.
+ * Contrairement au classement, cette liste montre TOUS les comptes d'une
+ * filière, y compris les joueurs suspendus. L'administrateur choisit la
+ * filière affichée.
  */
 
 declare(strict_types=1);
@@ -19,17 +20,20 @@ require_once __DIR__ . '/demandes.php';
 /**
  * Tous les comptes avec leur score par épreuve, leur rang et leur état.
  *
- * @param int|null $moi Administrateur connecté, pour ne pas lui proposer
- *                      de se suspendre lui-même.
+ * @param int|null $moi     Administrateur connecté, pour ne pas lui proposer
+ *                         de se suspendre lui-même.
+ * @param string   $filiere Filière affichée (voir FILIERES).
  * @return array{jeux: array, joueurs: array, stats: array, horodatage: string}
  */
-function admin_donnees(?int $moi = null): array
+function admin_donnees(?int $moi, string $filiere): array
 {
     $pdo = db();
 
-    // Les épreuves, pour les colonnes de scores.
+    // Les épreuves de la filière, pour les colonnes de scores.
     $jeux = [];
-    foreach ($pdo->query('SELECT id_jeu, nom_jeu FROM jeux ORDER BY id_jeu ASC') as $jeu) {
+    $stmt = $pdo->prepare('SELECT id_jeu, nom_jeu FROM jeux WHERE filiere = ? ORDER BY id_jeu ASC');
+    $stmt->execute([$filiere]);
+    foreach ($stmt as $jeu) {
         $jeux[] = [
             'id' => (int) $jeu['id_jeu'],
             'nom' => jeu_libelle((string) $jeu['nom_jeu']),
@@ -39,17 +43,23 @@ function admin_donnees(?int $moi = null): array
 
     // Score de chaque joueur, épreuve par épreuve.
     $parJoueur = [];
-    foreach ($pdo->query('SELECT id_etudiant, id_jeu, points_obtenus FROM scores_jeux') as $s) {
+    $stmt = $pdo->prepare(
+        'SELECT s.id_etudiant, s.id_jeu, s.points_obtenus
+         FROM scores_jeux s JOIN jeux j ON j.id_jeu = s.id_jeu
+         WHERE j.filiere = ?'
+    );
+    $stmt->execute([$filiere]);
+    foreach ($stmt as $s) {
         $parJoueur[(int) $s['id_etudiant']][(int) $s['id_jeu']] = (int) $s['points_obtenus'];
     }
 
     // Rang officiel : celui du classement, donc hors joueurs suspendus.
     $rangs = [];
-    foreach (classement_donnees()['joueurs'] as $joueur) {
+    foreach (classement_donnees(null, $filiere)['joueurs'] as $joueur) {
         $rangs[$joueur['id']] = $joueur['rang'];
     }
 
-    $lignes = $pdo->query(
+    $stmt = $pdo->prepare(
         'SELECT e.id_etudiant, e.nom, e.prenoms, e.pseudo, e.avatar, e.email, e.filiere,
                 e.role, e.statut_competition, e.banni, e.banni_le,
                 e.date_inscription, e.derniere_activite,
@@ -57,11 +67,18 @@ function admin_donnees(?int $moi = null): array
                 COUNT(s.id_score) AS jeux_joues
          FROM etudiants e
          LEFT JOIN scores_jeux s ON s.id_etudiant = e.id_etudiant
+              AND s.id_jeu IN (SELECT j.id_jeu FROM jeux j WHERE j.filiere = e.filiere)
+         WHERE e.filiere = ?
          GROUP BY e.id_etudiant, e.nom, e.prenoms, e.pseudo, e.avatar, e.email, e.filiere,
                   e.role, e.statut_competition, e.banni, e.banni_le,
                   e.date_inscription, e.derniere_activite
          ORDER BY e.banni ASC, total_points DESC, e.nom ASC'
-    )->fetchAll();
+    );
+    $stmt->execute([$filiere]);
+    $lignes = $stmt->fetchAll();
+
+    $parties = $pdo->prepare('SELECT COUNT(*) FROM scores_jeux s JOIN jeux j ON j.id_jeu = s.id_jeu WHERE j.filiere = ?');
+    $parties->execute([$filiere]);
 
     $joueurs = [];
     $enLigne = 0;
@@ -111,6 +128,7 @@ function admin_donnees(?int $moi = null): array
     }
 
     return [
+        'filiere' => $filiere,
         'jeux' => $jeux,
         'joueurs' => $joueurs,
         'stats' => [
@@ -119,7 +137,7 @@ function admin_donnees(?int $moi = null): array
             'bannis' => $bannis,
             'admins' => $admins,
             'demandes' => demandes_en_attente(),
-            'parties' => (int) $pdo->query('SELECT COUNT(*) FROM scores_jeux')->fetchColumn(),
+            'parties' => (int) $parties->fetchColumn(),
         ],
         'horodatage' => gmdate('H:i:s'),
     ];
@@ -291,13 +309,34 @@ function admin_lignes_html(array $donnees, string $filtre, string $jeton, string
                 ? 'Réintégrer ' . $joueur['nom'] . ' dans la compétition ?'
                 : 'Suspendre ' . $joueur['nom'] . ' ? Son compte sera déconnecté et retiré du classement.';
 
-            $html .= '<form method="post" action="admin.php" class="adm-form"'
+            $html .= '<form method="post" action="admin.php?filiere=' . e(rawurlencode($donnees['filiere'] ?? '')) . '" class="adm-form"'
                 . ' data-confirme="' . e($confirme) . '">'
                 . '<input type="hidden" name="jeton" value="' . e($jeton) . '">'
                 . '<input type="hidden" name="action" value="' . $action . '">'
                 . '<input type="hidden" name="id" value="' . (int) $joueur['id'] . '">'
                 . '<button class="' . $classe . '" type="submit">' . $libelle . '</button>'
                 . '</form>';
+
+            // Changement de filière : réservé à l'administrateur, un bouton par autre filière
+            // (pas de liste déroulante : la liste se rafraîchit toute seule et la viderait).
+            $html .= '<span class="adm-filiere" aria-label="Changer la filière de ' . e($joueur['nom']) . '">';
+            foreach (FILIERES as $code => $infos) {
+                if ($code === ($donnees['filiere'] ?? '')) {
+                    continue;
+                }
+                $html .= '<form method="post" action="admin.php?filiere=' . e(rawurlencode($donnees['filiere'] ?? '')) . '" class="adm-form"'
+                    . ' data-confirme="' . e('Passer ' . $joueur['nom'] . ' en filière ' . $infos['court']
+                        . ' ? Il ne verra plus que les jeux et le classement ' . $infos['court']
+                        . ' ; ses scores actuels ne compteront plus.') . '">'
+                    . '<input type="hidden" name="jeton" value="' . e($jeton) . '">'
+                    . '<input type="hidden" name="action" value="filiere">'
+                    . '<input type="hidden" name="nouvelle" value="' . e($code) . '">'
+                    . '<input type="hidden" name="id" value="' . (int) $joueur['id'] . '">'
+                    . '<button class="adm-btn adm-btn--filiere" type="submit" title="Passer en filière ' . e($infos['nom']) . '">Vers '
+                    . e($infos['court']) . '</button>'
+                    . '</form>';
+            }
+            $html .= '</span>';
         }
         $html .= '</td></tr>';
     }

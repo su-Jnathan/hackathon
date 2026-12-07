@@ -7,7 +7,7 @@
  * l'est donc aussi ici, et les identifiants de base ne sont écrits qu'une fois.
  */
 
-require_once __DIR__ . '/../../includes/auth.php';
+require_once __DIR__ . '/../../../includes/auth.php';
 
 // --- Règles du jeu ---
 const NOM_JEU         = 'code_challenge'; // nom exact du jeu dans la table jeux
@@ -17,7 +17,7 @@ const TOLERANCE_S     = 1.0;   // marge (secondes) pour le délai réseau
 const RETOUR_IMMEDIAT = false; // true : le serveur dit juste/faux après chaque réponse
 
 // --- Plateforme ---
-const URL_CONNEXION   = '../../connexion.php'; // où renvoyer un visiteur non connecté
+const URL_CONNEXION   = '../../../connexion.php'; // où renvoyer un visiteur non connecté
 const MODE_DEV        = false;                 // true : ignore la fenêtre horaire (tests uniquement)
 
 auth_session();
@@ -56,6 +56,9 @@ function exiger_etudiant(): array
     }
     if ($e['statut_competition'] === 'Elimine') {
         repondre_json(['erreur' => 'Compte éliminé de la compétition'], 403);
+    }
+    if (!auth_filiere_autorisee($e)) {
+        repondre_json(['erreur' => auth_message_filiere($e)], 403);
     }
     return $e;
 }

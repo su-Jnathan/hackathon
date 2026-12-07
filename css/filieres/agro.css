@@ -1,0 +1,43 @@
+/* ============================================================
+   filieres/agro.css — identité AGRO des pages du site
+   (accueil, connexion, inscription, classement…).
+
+   Chargé APRÈS css/style.css. Reprend à l'identique la palette et le
+   logo de la page d'accueil Agro d'origine : ce fichier ne contient que
+   ce qui la distingue du thème IGL.
+   ============================================================ */
+
+:root {
+  /* Palette Agro : terre sombre, feuillage, blé et crème. */
+  --bg: #07120a;
+  --bg-top: #10281a;
+  --bg-deep: #050b07;
+  --text: #eef4e8;
+  --title: #d9edc7;
+  --muted: #a3b59b;
+  --faint: #829479;
+  --ink: #07120a;
+  --line: rgba(155, 225, 93, 0.12);
+  --line-strong: rgba(155, 225, 93, 0.3);
+  --accent: #6fbf3b;
+  --accent-hover: #9be15d;
+  --accent-rgb: 111 191 59;
+  --accent-ink: #9be15d;
+  --hero-grad-rgb: 63 154 46; /* halo vert derrière le logo Agro */
+}
+
+/* Logo : pousse + « DevSquad Hackathon Agro » */
+.logo--agro { flex-direction: row; align-items: center; gap: 10px; }
+.logo--agro img { display: block; width: 42px; height: 42px; object-fit: contain; }
+.logo--agro > span { color: var(--text); font-size: .78em; letter-spacing: .1em; }
+.logo--agro b { color: var(--accent); font-weight: inherit; }
+.logo--devsquad > span { display: flex; flex-direction: column; gap: 3px; color: var(--text); font-size: .58em; line-height: 1.1; letter-spacing: .03em; text-transform: none; white-space: nowrap; }
+.logo--devsquad b { color: var(--accent); font-weight: 600; }
+
+/* Héros : la pousse à la place du phénix */
+.hero__agro-mark { position: relative; z-index: 1; display: block; width: 86%; height: auto; margin: 7% auto 0; filter: drop-shadow(0 18px 24px rgba(0, 0, 0, .48)); animation: phoenixIn 1.8s var(--ease) .5s both; }
+.hero__agro-mark-wrap .hero__blaze {
+  background: radial-gradient(42% 46% at 50% 62%, rgb(232 180 60 / .24), transparent 70%),
+              radial-gradient(62% 66% at 50% 56%, rgb(var(--accent-rgb) / .4), transparent 72%),
+              radial-gradient(86% 84% at 50% 50%, rgb(47 125 36 / .28), transparent 76%);
+}

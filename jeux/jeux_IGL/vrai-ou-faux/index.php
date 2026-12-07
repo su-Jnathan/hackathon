@@ -11,7 +11,7 @@ declare(strict_types=1);
 
 require __DIR__ . '/api/config.php';
 
-$etudiant = auth_exiger('../../');
+$etudiant = auth_exiger('../../../');
 
 // Score déjà enregistré : l'épreuve est verrouillée, on ne la relance pas.
 $dejaJoue = null;
@@ -39,34 +39,31 @@ quiz_page_headers();
   <title>VRAI ou FAUX — Quiz tech | Hackathon UIYA</title>
   <meta name="description" content="<?= (int) QUIZ_NB_QUESTIONS ?> affirmations sur l'informatique, <?= (int) QUIZ_DUREE_SECONDES ?> secondes par question et un score sur <?= (int) QUIZ_SCORE_MAX ?>. Le quiz VRAI ou FAUX du Hackathon UIYA.">
   <meta name="theme-color" content="#17140f">
-  <link rel="icon" type="image/webp" href="../../assets/phoenix.webp">
+  <link rel="icon" type="image/webp" href="../../../assets/phoenix.webp">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="<?= asset('../../css/style.css') ?>">
+  <link rel="stylesheet" href="<?= asset('../../../css/style.css') ?>">
   <link rel="stylesheet" href="<?= asset('css/quiz.css') ?>">
+<?php chargement_tete('../../../'); ?>
 </head>
 <body class="quiz-page">
+  <?php chargement_ecran(filiere_du_script(), '../../../'); ?>
   <a class="skip-link" href="#jeu">Aller au jeu</a>
 
   <header class="qhead">
     <div class="qhead__inner">
-      <a class="logo" href="../../dashboard.php" aria-label="Retour au tableau de bord">
+      <a class="logo" href="../../../dashboard.php" aria-label="Retour au tableau de bord">
         <span>Dev</span><span>Squad</span>
       </a>
       <div class="qhead__actions">
         <span class="qhead__tag">Quiz tech</span>
         <button class="qsound" id="sound-toggle" type="button" aria-pressed="true" aria-label="Couper les sons">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M11 5 6 9H3v6h3l5 4V5Z"/>
-            <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
-            <path d="M18.5 5.5a9 9 0 0 1 0 13"/>
-          </svg>
           <span class="qsound__label">Son</span>
         </button>
-        <a class="qhead__back" href="../../dashboard.php">Quitter</a>
+        <a class="qhead__back" href="../../../dashboard.php">Quitter</a>
       </div>
     </div>
   </header>
@@ -117,7 +114,7 @@ quiz_page_headers();
               (<?= (int) $dejaJoue['bonnes_reponses'] ?> bonnes réponses sur <?= (int) QUIZ_NB_QUESTIONS ?>).
             </p>
 
-            <a class="qbtn qbtn--ink" href="../../classement-direct.php">Voir le classement</a>
+            <a class="qbtn qbtn--ink" href="../../../classement-direct.php">Voir le classement</a>
 
             <p class="qform__legal">Une seule tentative par jeu : ton score est définitif.</p>
           </div>
@@ -193,17 +190,11 @@ quiz_page_headers();
 
         <div class="qanswers" id="qanswers">
           <button class="qanswer" id="btn-true" type="button" data-answer="true">
-            <span class="qanswer__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>
-            </span>
             <span class="qanswer__label">Vrai</span>
             <kbd aria-hidden="true">V</kbd>
           </button>
 
           <button class="qanswer" id="btn-false" type="button" data-answer="false">
-            <span class="qanswer__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
-            </span>
             <span class="qanswer__label">Faux</span>
             <kbd aria-hidden="true">F</kbd>
           </button>
@@ -248,10 +239,10 @@ quiz_page_headers();
             <div><strong id="final-pseudo">—</strong><span>joueur</span></div>
           </div>
 
-          <p class="qresult__saved">✓ Ton score a bien été enregistré.</p>
+          <p class="qresult__saved">Ton score a bien été enregistré.</p>
 
           <div class="qresult__actions">
-            <a class="qbtn qbtn--ink" href="../../dashboard.php">Retour au dashboard</a>
+            <a class="qbtn qbtn--ink" href="../../../dashboard.php">Retour au dashboard</a>
           </div>
         </div>
       </div>
@@ -268,7 +259,7 @@ quiz_page_headers();
 
   <footer class="qfoot">
     <p>Hackathon UIYA · DevSquad</p>
-    <p><a href="../../dashboard.php">Retour au dashboard</a></p>
+    <p><a href="../../../dashboard.php">Retour au dashboard</a></p>
   </footer>
 
   <!-- ================= MODALE D'ERREUR ================= -->

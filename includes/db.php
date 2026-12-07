@@ -113,6 +113,18 @@ const JEUX_LIBELLES = [
     'QCM Ultime'                          => ['QCM Ultime', 'QCM'],
     'Chasseur de bugs C'                  => ['Chasseur de bugs', 'BUGS'],
     'Quiz Réseau & Linux'                 => ['Quiz Réseau & Linux', 'R&L'],
+    // Agro
+    'Quiz Terre vivante'                  => ['Quiz Terre vivante', 'TERRE'],
+    'Memory du bureau'                    => ['Memory du bureau', 'BUREAU'],
+    'Cell Lab'                            => ['Cell Lab', 'CELL'],
+    'Atlas tectonique'                    => ['Atlas tectonique', 'ATLAS'],
+    'Enquête documentaire'                => ['Enquête documentaire', 'DOC'],
+    // Mine
+    'Quiz Géologie'                       => ['Quiz Géologie', 'GÉO'],
+    'Memory Minéraux'                     => ['Memory Minéraux', 'MINÉR'],
+    'Échelle de Mohs'                     => ['Échelle de Mohs', 'MOHS'],
+    'Galerie Grisou'                      => ['Galerie Grisou', 'GRISOU'],
+    'Fouille au filon'                    => ['Fouille au filon', 'FILON'],
 ];
 
 /** Nom lisible d'un jeu (sinon son nom en base). */
@@ -128,10 +140,83 @@ function jeu_abrege(string $nomJeu): string
 }
 
 /**
- * Filière unique de la compétition : attribuée d'office à chaque inscrit,
- * le joueur n'a rien à choisir.
+ * Filières de la compétition. Le code (clé) est celui enregistré en base
+ * (etudiants.filiere, jeux.filiere) ET celui de l'adresse (/agro/…).
+ *
+ * Ajouter une filière : voir « Ajouter une filière » dans le README.
  */
-const FILIERE = 'Génie Informatique';
+const FILIERES = [
+    'igl' => [
+        'court' => 'IGL',
+        'nom' => 'Ingénierie du Génie Logiciel',
+        'accroche' => 'Code, affronte et vise le sommet.',
+        'icone' => 'assets/phoenix.webp',
+        'theme' => '',                       // couleurs de base de css/style.css
+        'couleur' => '#1d1612',              // barre du navigateur mobile
+    ],
+    'agro' => [
+        'court' => 'AGRO',
+        'nom' => 'Agronomie',
+        'accroche' => 'Cultive tes savoirs, récolte la victoire.',
+        'icone' => 'assets/agro/sprout.svg',
+        'theme' => 'css/filieres/agro.css',
+        'couleur' => '#07120a',
+    ],
+    'mine' => [
+        'court' => 'MINE',
+        'nom' => 'Mines et Géologie',
+        'accroche' => 'Creuse plus profond, grimpe plus haut.',
+        'icone' => 'assets/mine/crystal.svg',
+        'theme' => 'css/filieres/mine.css',
+        'couleur' => '#140e09',
+    ],
+];
+
+/** Dossier des jeux de chaque filière, sous jeux/. */
+const FILIERES_DOSSIERS = [
+    'jeux_IGL' => 'igl',
+    'jeu_AGRO' => 'agro',
+    'jeu_MINE' => 'mine',
+];
+
+/** Le code est-il celui d'une filière existante ? */
+function filiere_valide($code): bool
+{
+    return is_string($code) && isset(FILIERES[$code]);
+}
+
+/** Nom d'une filière : court (« AGRO ») ou complet (« Agronomie »). */
+function filiere_nom(string $code, bool $complet = false): string
+{
+    return FILIERES[$code][$complet ? 'nom' : 'court'] ?? $code;
+}
+
+/** Une donnée de FILIERES : filiere_info('agro', 'icone'). */
+function filiere_info(string $code, string $cle): string
+{
+    return (string) (FILIERES[$code][$cle] ?? '');
+}
+
+/**
+ * Filière du jeu en cours, d'après le dossier du script appelé
+ * (jeux/jeu_AGRO/quiz.php → agro). Null hors du dossier jeux/.
+ * Un script de jeux/ rangé hors d'un dossier de filière n'appartient à
+ * personne : il est refusé à tous.
+ */
+function filiere_du_script(): ?string
+{
+    $script = (string) ($_SERVER['SCRIPT_FILENAME'] ?? '');
+    $script = str_replace('\\', '/', realpath($script) ?: $script);
+    $racine = str_replace('\\', '/', dirname(__DIR__)) . '/jeux/';
+
+    if (strncasecmp($script, $racine, strlen($racine)) !== 0) {
+        return null;
+    }
+
+    $dossier = explode('/', substr($script, strlen($racine)))[0];
+
+    return FILIERES_DOSSIERS[$dossier] ?? 'aucune';
+}
 
 /**
  * Identifiant d'un jeu à partir de son nom exact dans la table `jeux`.

@@ -1,7 +1,7 @@
 <?php
 /**
  * profil.php — pseudo et photo de profil du joueur.
- * La filière est unique (constante FILIERE) : elle n'est pas modifiable.
+ * La filière est choisie à l'inscription : elle n'est pas modifiable ici.
  *
  * Le pseudo est le nom affiché partout : classement, tableau de bord, jeux.
  * S'il n'est pas renseigné, c'est « prénoms nom » qui s'affiche.
@@ -119,7 +119,7 @@ $nbJeux = 0;
 $qualifie = false;
 
 try {
-    $classement = classement_donnees($moi);
+    $classement = classement_donnees($moi, (string) $etudiant['filiere']);
     $nbJeux = count($classement['jeux']);
     foreach ($classement['joueurs'] as $joueur) {
         if ($joueur['moi']) {
@@ -168,9 +168,9 @@ app_titre('Mon', 'profil', 'Votre pseudo et votre photo apparaissent dans le cla
       </svg>
 
       <nav class="pcarte__liens" aria-label="Raccourcis">
-        <a href="jeux.php" aria-label="Mes jeux" title="Mes jeux"><?= app_icone('jeux') ?></a>
-        <a href="classement-direct.php" aria-label="Classement" title="Classement"><?= app_icone('classement') ?></a>
-        <a href="parametres.php" aria-label="Paramètres" title="Paramètres"><?= app_icone('parametres') ?></a>
+        <a href="jeux.php">Mes jeux</a>
+        <a href="classement-direct.php">Classement</a>
+        <a href="parametres.php">Paramètres</a>
       </nav>
     </div>
 
@@ -189,15 +189,14 @@ app_titre('Mon', 'profil', 'Votre pseudo et votre photo apparaissent dans le cla
       <h2 class="pcarte__nom">
         <?= e(profil_nom($etudiant)) ?>
         <?php if ($qualifie): ?>
-          <span class="pcarte__badge" title="Dans le top 10, qualifié pour la finale" aria-label="Qualifié pour la finale">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4 4L19 7" /></svg>
+          <span class="pcarte__badge" title="Dans le top 10, qualifié pour la finale" aria-label="Qualifié pour la finale">Qualifié
           </span>
         <?php endif; ?>
       </h2>
       <p class="pcarte__identifiant">@<?= e($identifiant) ?></p>
 
       <p class="pcarte__bio">
-        <?= e($etudiant['filiere']) ?> · Licence 1 à l'UIYA.
+        <?= e(filiere_nom((string) $etudiant['filiere'], true)) ?> · Licence 1 à l'UIYA.
         <?= $mesJeux === 0
             ? 'Aucune épreuve jouée pour l’instant : le classement attend vos premiers points.'
             : ($qualifie

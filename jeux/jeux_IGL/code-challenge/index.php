@@ -2,7 +2,7 @@
 // Page du jeu : exige un étudiant connecté, puis affiche le HTML.
 // Sans session, on renvoie vers connexion.php puis on revient ici automatiquement.
 require __DIR__ . '/config.php';
-$etudiant = auth_exiger('../../');
+$etudiant = auth_exiger('../../../');
 $nomComplet = htmlspecialchars($etudiant['prenoms'] . ' ' . $etudiant['nom'], ENT_QUOTES, 'UTF-8');
 ?>
 <!DOCTYPE html>
@@ -12,11 +12,13 @@ $nomComplet = htmlspecialchars($etudiant['prenoms'] . ' ' . $etudiant['nom'], EN
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Code Challenge Evolution</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Poppins:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="<?= asset('../../css/style.css') ?>">
-<link rel="stylesheet" href="<?= asset('../../css/ux.css') ?>">
+<link rel="stylesheet" href="<?= asset('../../../css/style.css') ?>">
+<link rel="stylesheet" href="<?= asset('../../../css/ux.css') ?>">
 <link rel="stylesheet" href="<?= asset('game.css') ?>">
+<?php chargement_tete('../../../'); ?>
 </head>
 <body class="cc">
+  <?php chargement_ecran(filiere_du_script(), '../../../'); ?>
 <canvas id="fond" class="cc-fond" aria-hidden="true"></canvas>
 <button id="son" class="cc-son" type="button">Son : oui</button>
 
@@ -39,7 +41,7 @@ $nomComplet = htmlspecialchars($etudiant['prenoms'] . ' ' . $etudiant['nom'], EN
     <button id="b-essai" class="cc-btn ghost" type="button">Mode essai</button>
     <button id="b-start" class="cc-btn" type="button">Démarrer l'épreuve</button>
   </div>
-  <p class="cc-muted"><a href="../../dashboard.php">← Retour au dashboard</a> · <a href="../../jeux.php">Mes jeux</a></p>
+  <p class="cc-muted"><a href="../../../dashboard.php">Retour au dashboard</a> · <a href="../../../jeux.php">Mes jeux</a></p>
 </div>
 
 <div id="s-decompte" class="cc-screen"><div id="cpt" class="cc-big">3</div></div>
@@ -61,13 +63,13 @@ $nomComplet = htmlspecialchars($etudiant['prenoms'] . ' ' . $etudiant['nom'], EN
   <ul id="r-liste" class="cc-liste"></ul>
   <div class="cc-row">
     <button id="b-retour" class="cc-btn ghost" type="button">Retour</button>
-    <a id="b-classement" class="cc-btn" href="../../classement-direct.php">Voir le classement</a>
+    <a id="b-classement" class="cc-btn" href="../../../classement-direct.php">Voir le classement</a>
   </div>
 </div>
 
 <div id="alerte" class="cc-alerte"><div role="alertdialog" aria-labelledby="a-t" aria-describedby="a-p"><h2 id="a-t"></h2><p id="a-p"></p><button id="a-ok" class="cc-btn" type="button">Reprendre</button></div></div>
 
-<script src="<?= asset('../../js/ux.js') ?>"></script>
+<script src="<?= asset('../../../js/ux.js') ?>"></script>
 <script src="<?= asset('api_client.js') ?>"></script>
 <script src="<?= asset('fond.js') ?>"></script>
 <script src="<?= asset('script.js') ?>"></script>

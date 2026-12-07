@@ -152,6 +152,9 @@ function epreuve_executer(array $cfg): void
     if ($etudiant['statut_competition'] === 'Elimine') {
         epreuve_refus(403, 'Tu es éliminé de la compétition.');
     }
+    if (!auth_filiere_autorisee($etudiant)) {
+        epreuve_refus(403, auth_message_filiere($etudiant));
+    }
 
     $jeu = jeu_par_nom($cfg['nom']);
     if ($jeu === null) {

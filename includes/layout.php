@@ -11,6 +11,32 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/auth.php';
 
+// Toute page du site appartient à un espace de filière (voir espace.php).
+// Une page qui doit rester joignable sans espace pose ESPACE_LIBRE avant.
+if (!defined('ESPACE_LIBRE')) {
+    espace_exiger();
+}
+
+/** Filière de la page affichée (IGL par défaut hors espace). */
+function page_filiere(): string
+{
+    return filiere_courante() ?? 'igl';
+}
+
+/** Logo du site, aux couleurs de la filière (repris de son accueil). */
+function page_logo(string $href, string $aria): string
+{
+    $f = page_filiere();
+    if ($f === 'agro') {
+        return '<a class="logo logo--agro logo--devsquad" href="' . e($href) . '" aria-label="' . e($aria) . '">'
+            . '<img src="' . e(asset('assets/agro/sprout.svg')) . '" alt="" width="42" height="42">'
+            . '<span>DevSquad <b>Hackathon Agro</b></span></a>';
+    }
+    $badge = $f === 'mine' ? '<span class="logo__mine">Mine</span>' : '';
+
+    return '<a class="logo" href="' . e($href) . '" aria-label="' . e($aria) . '"><span>Dev</span><span>Squad</span>' . $badge . '</a>';
+}
+
 /**
  * Ouvre la page : <head>, navigation, menu plein écran et <main>.
  *
@@ -28,12 +54,12 @@ function page_entete(string $titre, string $description = '', array $styles = []
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title><?= e($titre) ?> — Hackathon UIYA</title>
+  <title><?= e($titre) ?> — Hackathon <?= e(filiere_nom(page_filiere())) ?></title>
   <?php if ($description !== ''): ?>
   <meta name="description" content="<?= e($description) ?>">
   <?php endif; ?>
-  <meta name="theme-color" content="#1d1612">
-  <link rel="icon" type="image/webp" href="assets/phoenix.webp">
+  <meta name="theme-color" content="<?= e(filiere_info(page_filiere(), 'couleur')) ?>">
+  <link rel="icon" href="<?= e(asset(filiere_info(page_filiere(), 'icone'))) ?>">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,22 +67,27 @@ function page_entete(string $titre, string $description = '', array $styles = []
     rel="stylesheet">
 
   <link rel="stylesheet" href="<?= asset('css/style.css') ?>">
+  <?php if (filiere_info(page_filiere(), 'theme') !== ''): ?>
+  <link rel="stylesheet" href="<?= e(asset(filiere_info(page_filiere(), 'theme'))) ?>">
+  <?php endif; ?>
   <link rel="stylesheet" href="<?= asset('css/pages.css') ?>">
   <?php foreach ($styles as $style): ?>
   <link rel="stylesheet" href="<?= e(asset($style)) ?>">
   <?php endforeach; ?>
   <link rel="stylesheet" href="<?= asset('css/ux.css') ?>">
+<?php chargement_tete(); ?>
 </head>
 
-<body<?= $classe !== '' ? ' class="' . e($classe) . '"' : '' ?>>
+<body data-filiere="<?= e(page_filiere()) ?>"<?= $classe !== '' ? ' class="' . e($classe) . '"' : '' ?>>
+  <?php chargement_ecran(page_filiere()); ?>
   <a class="skip-link" href="#main">Aller au contenu</a>
   <div class="gridlines" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
 
   <header class="nav" id="nav">
-    <a class="logo" href="index.php#top" aria-label="DevSquad, retour à l'accueil"><span>Dev</span><span>Squad</span></a>
+    <?= page_logo('./#top', 'DevSquad ' . filiere_nom(page_filiere()) . ', retour à l’accueil') ?>
     <nav class="nav__actions" aria-label="Navigation principale">
       <?php if ($etudiant): ?>
-        <a class="nav__profil" href="profil.php" title="Mon profil">
+        <a class="nav__profil" href="profil" title="Mon profil">
           <span class="avatar avatar--mini" style="--teinte:<?= profil_teinte((int) $etudiant['id_etudiant']) ?>">
             <?php $photo = profil_avatar($etudiant); ?>
             <?php if ($photo !== null): ?>
@@ -67,49 +98,37 @@ function page_entete(string $titre, string $description = '', array $styles = []
           </span>
           <span class="nav__user"><?= e(profil_nom($etudiant)) ?></span>
         </a>
-        <a class="nav__cta nav__cta--ghost ux-sortie" href="deconnexion.php">Déconnexion</a>
-        <a class="nav__cta" href="dashboard.php">Mon dashboard</a>
+        <a class="nav__cta nav__cta--ghost ux-sortie" href="deconnexion">Déconnexion</a>
+        <a class="nav__cta" href="dashboard">Mon dashboard</a>
       <?php else: ?>
-        <a class="nav__cta nav__cta--ghost" href="connexion.php">Connexion</a>
-        <a class="nav__cta" href="inscription.php">Inscription</a>
+        <a class="nav__cta nav__cta--ghost" href="connexion">Connexion</a>
+        <a class="nav__cta" href="inscription">Inscription</a>
       <?php endif; ?>
     </nav>
     <button class="menu-btn" id="menu-btn" type="button" aria-controls="menu" aria-expanded="false"
-      aria-label="Ouvrir le menu">
-      <svg viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
-        <circle cx="2" cy="2" r="1.6" />
-        <circle cx="9" cy="2" r="1.6" />
-        <circle cx="16" cy="2" r="1.6" />
-        <circle cx="2" cy="9" r="1.6" />
-        <circle cx="9" cy="9" r="1.6" />
-        <circle cx="16" cy="9" r="1.6" />
-        <circle cx="2" cy="16" r="1.6" />
-        <circle cx="9" cy="16" r="1.6" />
-        <circle cx="16" cy="16" r="1.6" />
-      </svg>
-    </button>
+      aria-label="Ouvrir le menu">Menu</button>
   </header>
 
   <div class="menu" id="menu" aria-hidden="true">
     <div class="menu__top">
-      <span class="logo"><span>Dev</span><span>Squad</span></span>
-      <button class="menu__close" id="menu-close" type="button">Fermer ✕</button>
+      <?= page_logo('./#top', 'DevSquad ' . filiere_nom(page_filiere()) . ', accueil') ?>
+      <button class="menu__close" id="menu-close" type="button">Fermer</button>
     </div>
     <ol class="menu__list">
-      <li><a href="index.php#apropos"><small>01</small>À propos</a></li>
-      <li><a href="index.php#programme"><small>02</small>Programme</a></li>
-      <li><a href="index.php#defis"><small>03</small>Défis</a></li>
-      <li><a href="jeux.php"><small>04</small>Jeux</a></li>
-      <li><a href="classement.php"><small>05</small>Classement</a></li>
-      <li><a href="index.php#prix"><small>06</small>Prix</a></li>
-      <li><a href="index.php#faq"><small>07</small>FAQ</a></li>
+      <li><a href="./#apropos"><small>01</small>À propos</a></li>
+      <li><a href="./#programme"><small>02</small>Programme</a></li>
+      <li><a href="./#defis"><small>03</small>Défis</a></li>
+      <li><a href="jeux"><small>04</small>Jeux</a></li>
+      <li><a href="classement"><small>05</small>Classement</a></li>
+      <li><a href="./#prix"><small>06</small>Prix</a></li>
+      <li><a href="./#faq"><small>07</small>FAQ</a></li>
       <?php if ($etudiant): ?>
-        <li><a href="dashboard.php"><small>08</small>Mon dashboard</a></li>
-        <li><a href="profil.php"><small>09</small>Mon profil</a></li>
-        <li><a href="parametres.php"><small>10</small>Paramètres</a></li>
-        <li><a href="deconnexion.php"><small>11</small>Déconnexion</a></li>
+        <li><a href="dashboard"><small>08</small>Mon dashboard</a></li>
+        <li><a href="profil"><small>09</small>Mon profil</a></li>
+        <li><a href="parametres"><small>10</small>Paramètres</a></li>
+        <li><a href="deconnexion"><small>11</small>Déconnexion</a></li>
       <?php else: ?>
-        <li><a href="inscription.php"><small>08</small>Inscription</a></li>
+        <li><a href="inscription"><small>08</small>Inscription</a></li>
       <?php endif; ?>
     </ol>
     <p class="menu__foot">Édition 2026 · 21 – 22 novembre</p>
@@ -133,14 +152,15 @@ function page_pied(array $scripts = [], bool $pied = true): void
   <?php if ($pied): ?>
   <footer class="footer">
     <div class="row">
-      <a class="logo" href="index.php#top" aria-label="DevSquad, retour à l'accueil"><span>Dev</span><span>Squad</span></a>
+      <?= page_logo('./#top', 'DevSquad ' . filiere_nom(page_filiere()) . ', retour à l’accueil') ?>
       <nav class="footer__links" aria-label="Liens du pied de page">
-        <a href="index.php#apropos">À propos</a>
-        <a href="index.php#programme">Programme</a>
-        <a href="jeux.php">Jeux</a>
-        <a href="classement.php">Classement</a>
+        <a href="./#apropos">À propos</a>
+        <a href="./#programme">Programme</a>
+        <a href="jeux">Jeux</a>
+        <a href="classement">Classement</a>
       </nav>
-      <p class="footer__copy">© 2026 DevSquad Hackathon</p>
+      <p class="footer__copy">© 2026 DevSquad Hackathon <?= e(filiere_nom(page_filiere())) ?></p>
+      <a class="footer__changer" href="changer-filiere">Changer de filière</a>
     </div>
   </footer>
   <?php endif; ?>
@@ -162,7 +182,9 @@ function page_pied(array $scripts = [], bool $pied = true): void
  */
 function page_phenix(): void
 {
-    $phenix = asset('assets/phoenix.webp');
+    // Emblème de la filière : phénix (IGL), pousse (AGRO), cristaux (MINE).
+    $phenix = asset(filiere_info(page_filiere(), 'icone'));
+    $flammes = page_filiere() === 'igl';
     ?>
 <div class="auth__visuel" aria-hidden="true">
   <div class="auth__scene">
@@ -172,6 +194,7 @@ function page_phenix(): void
     <div class="hero__bird">
       <div class="hero__blaze"></div>
       <img class="hero__phoenix" src="<?= $phenix ?>" alt="" width="849" height="804" draggable="false">
+      <?php if ($flammes): ?>
       <img class="hero__phoenix hero__flames" src="<?= $phenix ?>" alt="" width="849" height="804" draggable="false">
       <div class="hero__fire">
         <span style="--x:50%;--y:0%;--s:0.30;--d:-0.00s"></span>
@@ -189,6 +212,7 @@ function page_phenix(): void
         <span style="--x:10%;--y:48%;--s:0.15;--d:-1.15s"></span>
         <span style="--x:90%;--y:48%;--s:0.15;--d:-0.39s"></span>
       </div>
+      <?php endif; ?>
       <div class="hero__embers"></div>
     </div>
   </div>
@@ -201,7 +225,7 @@ function page_phenix(): void
  *
  * @param string $type « erreur », « succes » ou « info »
  */
-function page_message(string $type, string $message, string $reessayer = ''): void
+function page_message(string $type, string $message, string $reessayer = '', string $libelle = 'Réessayer'): void
 {
     if ($message === '') {
         return;
@@ -209,6 +233,6 @@ function page_message(string $type, string $message, string $reessayer = ''): vo
     $roles = ['erreur' => 'alert', 'succes' => 'status', 'info' => 'status'];
     $role = $roles[$type] ?? 'status';
     ?>
-    <p class="alerte alerte--<?= e($type) ?>" role="<?= $role ?>"><?= e($message) ?><?php if ($reessayer !== ''): ?> <a class="ux-action" href="<?= e($reessayer) ?>">Réessayer</a><?php endif; ?></p>
+    <p class="alerte alerte--<?= e($type) ?>" role="<?= $role ?>"><?= e($message) ?><?php if ($reessayer !== ''): ?> <a class="ux-action" href="<?= e($reessayer) ?>"><?= e($libelle) ?></a><?php endif; ?></p>
     <?php
 }

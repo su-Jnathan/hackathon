@@ -162,7 +162,7 @@ function liens_annuler(int $idEtudiant): void
 }
 
 /** Adresse complète à transmettre à l'utilisateur. */
-function lien_adresse(string $jeton): string
+function lien_adresse(string $jeton, string $filiere = ''): string
 {
     $base = SITE_URL;
     if ($base === '') {
@@ -170,7 +170,8 @@ function lien_adresse(string $jeton): string
         $base = (securite_https() ? 'https' : 'http') . '://' . ($_SERVER['HTTP_HOST'] ?? 'localhost') . $dossier;
     }
 
-    return rtrim($base, '/') . '/reinitialisation.php?lien=' . $jeton;
+    // Dans l'espace de la filière du compte : la page prend ses couleurs.
+    return rtrim($base, '/') . '/' . ($filiere !== '' ? $filiere . '/' : '') . 'reinitialisation.php?lien=' . $jeton;
 }
 
 /**
@@ -184,7 +185,7 @@ function lien_verifier(string $jeton, bool $verrouiller = false): array
     if (preg_match('/^[0-9a-f]{64}$/D', $jeton)) {
         $stmt = db()->prepare(
             "SELECT d.id_demande, d.id_etudiant, d.utilise_le, (d.expire_le > UTC_TIMESTAMP()) AS actif,
-                    e.nom, e.prenoms, e.email
+                    e.nom, e.prenoms, e.email, e.filiere
              FROM demandes_mot_de_passe d
              JOIN etudiants e ON e.id_etudiant = d.id_etudiant
              WHERE d.hash_lien = ? AND d.statut = 'approuvee'" . ($verrouiller ? ' FOR UPDATE' : '')

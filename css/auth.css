@@ -152,7 +152,8 @@
   line-height: 1.4;
 }
 
-.auth .champ input {
+.auth .champ input,
+.auth .champ select {
   height: clamp(40px, 6.4vh, 52px);
   padding: 0 14px;
   font-size: 16px;
@@ -269,7 +270,8 @@
     padding-inline: 8px;
   }
 
-  .auth .champ input {
+  .auth .champ input,
+  .auth .champ select {
     height: clamp(40px, 5.2vh, 48px);
   }
 

@@ -55,7 +55,7 @@ mysql -u root < db/schema.sql
 - `scores_jeux.uq_etudiant_jeu` est la contrainte qui applique la règle
   « une seule tentative par jeu ». Le déclencheur `trg_scores_tentatives` la double
   en s'appuyant sur `jeux.tentatives_max`.
-- `jeux.chemin` indique le dossier de l'épreuve (`jeux/vrai-ou-faux/`…) : c'est ce
+- `jeux.chemin` indique le dossier de l'épreuve (`jeux/jeux_IGL/vrai-ou-faux/`…) : c'est ce
   qui permet à `jeux.php` de construire la liste sans rien coder en dur.
 - Les colonnes `score_dix`, `bonnes_reponses` et `temps_total_ms` ne sont remplies
   que par le quiz « Vrai ou Faux », qui a besoin d'un détail plus fin.

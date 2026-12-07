@@ -20,7 +20,7 @@ $donnees = ['jeux' => [], 'joueurs' => [], 'stats' => ['joueurs' => 0, 'en_ligne
             'finalistes' => CLASSEMENT_FINALISTES, 'horodatage' => gmdate('H:i:s')];
 
 try {
-    $donnees = classement_donnees($moi);
+    $donnees = classement_donnees($moi, (string) $etudiant['filiere']);
 } catch (PDOException $e) {
     error_log('[classement-direct] ' . $e->getMessage());
     $erreur = 'Le classement est momentanément indisponible.';
@@ -46,11 +46,11 @@ if (in_array($_GET['vue'] ?? null, ['en_ligne', 'tous'], true)) {
 $tout = isset($_GET['tout']);
 $suiteTout = $tout ? '&tout=1' : '';
 
-app_entete('Classement', 'classement', ['css/tableau.css', 'css/phenix.css']);
+app_entete('Classement', 'classement', ['css/tableau.css', 'css/squelette.css']);
 app_titre(
-    'Classement',
-    'en direct',
-    'Les points des cinq épreuves, mis à jour tout seuls. Le trait rouge marque la limite du top 10.'
+    'Classement ' . filiere_nom((string) $etudiant['filiere']) . ' :',
+    'qui atteindra le sommet ?',
+    'Les points des épreuves de ta filière, mis à jour en direct. Le trait rouge marque la limite du top 10.'
 );
 ?>
 
@@ -61,12 +61,12 @@ app_titre(
   <?php app_message('erreur', $erreur, 'classement-direct.php'); ?>
 
   <!-- ===== Chiffres clés ===== -->
-  <div class="tdb-chiffres">
-    <div><strong id="tdb-rang"><?= $monRang > 0 ? str_pad((string) $monRang, 2, '0', STR_PAD_LEFT) : '—' ?></strong><span>mon rang</span></div>
-    <div><strong id="tdb-total"><?= $monTotal ?></strong><span>mes points</span></div>
-    <div><strong id="tdb-mes-jeux"><?= $mesJeux ?>/<?= count($donnees['jeux']) ?></strong><span>mes épreuves</span></div>
-    <div><strong id="tdb-enligne"><?= (int) $donnees['stats']['en_ligne'] ?></strong><span>joueurs en ligne</span></div>
-    <div><strong id="tdb-joueurs"><?= (int) $donnees['stats']['joueurs'] ?></strong><span>inscrits</span></div>
+  <div class="tdb-chiffres is-squelette" data-squelette="classement">
+    <div class="skeleton-card"><strong id="tdb-rang"><?= $monRang > 0 ? str_pad((string) $monRang, 2, '0', STR_PAD_LEFT) : '—' ?></strong><span>mon rang</span></div>
+    <div class="skeleton-card"><strong id="tdb-total"><?= $monTotal ?></strong><span>mes points</span></div>
+    <div class="skeleton-card"><strong id="tdb-mes-jeux"><?= $mesJeux ?>/<?= count($donnees['jeux']) ?></strong><span>mes épreuves</span></div>
+    <div class="skeleton-card"><strong id="tdb-enligne"><?= (int) $donnees['stats']['en_ligne'] ?></strong><span>joueurs en ligne</span></div>
+    <div class="skeleton-card"><strong id="tdb-joueurs"><?= (int) $donnees['stats']['joueurs'] ?></strong><span>inscrits</span></div>
   </div>
 
   <!-- ===== Barre d'outils ===== -->
@@ -102,7 +102,7 @@ app_titre(
           <th scope="col" class="c-total">Total</th>
         </tr>
       </thead>
-      <tbody id="tdb-corps" data-podium>
+      <tbody id="tdb-corps" class="is-squelette" data-squelette="classement">
         <?= classement_lignes_html($donnees, $filtreDefaut, $tout ? 0 : CLASSEMENT_LIMITE) ?>
       </tbody>
     </table>
@@ -116,7 +116,7 @@ app_titre(
   <?php endif; ?>
 
   <p class="tdb-legende">
-    Chaque épreuve rapporte jusqu'à 10 points (20 pour le Quiz Réseau &amp; Linux), une seule tentative par jeu.
+    Chaque épreuve rapporte jusqu'à 10 points<?= $etudiant['filiere'] === 'igl' ? ' (20 pour le Quiz Réseau &amp; Linux)' : '' ?>, une seule tentative par jeu.
     Le trait rouge marque la limite du top <?= (int) $donnees['finalistes'] ?>, qualifié pour la finale.
   </p>
 
@@ -131,4 +131,4 @@ app_titre(
 
 <?php
 app_fin_centre();
-app_pied(['js/tableau.js', 'js/phenix.js']);
+app_pied(['js/tableau.js', 'js/squelette.js']);

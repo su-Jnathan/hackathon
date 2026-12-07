@@ -3,7 +3,8 @@
  * api/classement.php — classement complet au format JSON.
  *
  * Appelé en boucle par le tableau de bord pour se mettre à jour en direct,
- * sans recharger la page. Lecture seule : aucune écriture, aucun paramètre.
+ * sans recharger la page. Lecture seule. Réservé aux joueurs connectés :
+ * chacun ne reçoit que le classement de sa filière.
  *
  *   GET api/classement.php → { ok, jeux[], joueurs[], stats{}, horodatage }
  */
@@ -26,9 +27,15 @@ if (strtoupper((string) ($_SERVER['REQUEST_METHOD'] ?? '')) !== 'GET') {
 try {
     // auth_etudiant() rafraîchit aussi la présence : tant que le tableau de
     // bord est ouvert, le joueur reste « en ligne ».
-    $moi = auth_id();
+    $etudiant = auth_etudiant();
+    if ($etudiant === null) {
+        http_response_code(401);
+        echo json_encode(['ok' => false, 'message' => 'Connecte-toi pour voir le classement de ta filière.'], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+    $moi = (int) $etudiant['id_etudiant'];
 
-    $donnees = classement_donnees($moi);
+    $donnees = classement_donnees($moi, (string) $etudiant['filiere']);
     $donnees['ok'] = true;
     $donnees['moi'] = $moi;
 

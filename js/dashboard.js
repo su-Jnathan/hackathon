@@ -92,7 +92,7 @@
     pause.type = 'button';
     pause.className = 'ux-pause';
     const majPause = () => {
-      pause.textContent = enPause ? '▶' : '❚❚';
+      pause.textContent = enPause ? 'Lecture' : 'Pause';
       pause.setAttribute('aria-label', enPause ? 'Reprendre le défilement' : 'Mettre le défilement en pause');
     };
     pause.addEventListener('click', () => {

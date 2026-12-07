@@ -22,16 +22,22 @@ const CLASSEMENT_LIMITE = 100;
 /**
  * Construit le classement complet : un joueur par ligne, une colonne par jeu.
  *
- * @param int|null $moi Identifiant du joueur connecté, pour surligner sa ligne.
- * @return array{jeux: array, joueurs: array, stats: array, finalistes: int, horodatage: string}
+ * Une filière à la fois : ses jeux, ses étudiants et leurs scores. Aucune
+ * donnée d'une autre filière n'est lue.
+ *
+ * @param int|null $moi     Identifiant du joueur connecté, pour surligner sa ligne.
+ * @param string   $filiere Code de la filière (voir FILIERES).
+ * @return array{jeux: array, joueurs: array, stats: array, finalistes: int, horodatage: string, filiere: string}
  */
-function classement_donnees(?int $moi = null): array
+function classement_donnees(?int $moi, string $filiere): array
 {
     $pdo = db();
 
-    // 1. Les épreuves, dans l'ordre d'affichage des colonnes.
+    // 1. Les épreuves de la filière, dans l'ordre d'affichage des colonnes.
     $jeux = [];
-    foreach ($pdo->query('SELECT id_jeu, nom_jeu, points_max FROM jeux ORDER BY id_jeu ASC') as $jeu) {
+    $stmt = $pdo->prepare('SELECT id_jeu, nom_jeu, points_max FROM jeux WHERE filiere = ? ORDER BY id_jeu ASC');
+    $stmt->execute([$filiere]);
+    foreach ($stmt as $jeu) {
         $jeux[] = [
             'id' => (int) $jeu['id_jeu'],
             'nom' => jeu_libelle((string) $jeu['nom_jeu']),
@@ -40,19 +46,32 @@ function classement_donnees(?int $moi = null): array
         ];
     }
 
-    // 2. Le score de chaque joueur, jeu par jeu.
+    // 2. Le score de chaque joueur, jeu par jeu (jeux de la filière seulement).
     $parJoueur = [];
-    foreach ($pdo->query('SELECT id_etudiant, id_jeu, points_obtenus FROM scores_jeux') as $score) {
+    $stmt = $pdo->prepare(
+        'SELECT s.id_etudiant, s.id_jeu, s.points_obtenus
+         FROM scores_jeux s
+         JOIN jeux j ON j.id_jeu = s.id_jeu
+         WHERE j.filiere = ?'
+    );
+    $stmt->execute([$filiere]);
+    foreach ($stmt as $score) {
         $parJoueur[(int) $score['id_etudiant']][(int) $score['id_jeu']] = (int) $score['points_obtenus'];
     }
 
-    // 3. Les joueurs, déjà triés par la vue (total, épreuves jouées, nom).
-    $lignes = $pdo->query(
+    // 3. Les joueurs de la filière, triés (total, épreuves jouées, nom).
+    $stmt = $pdo->prepare(
         'SELECT id_etudiant, candidat, filiere, avatar, pseudo, nom, prenoms,
                 statut_competition, derniere_activite, total_points, jeux_joues
          FROM tableau_score
+         WHERE filiere = ?
          ORDER BY total_points DESC, jeux_joues DESC, candidat ASC'
-    )->fetchAll();
+    );
+    $stmt->execute([$filiere]);
+    $lignes = $stmt->fetchAll();
+
+    $parties = $pdo->prepare('SELECT COUNT(*) FROM scores_jeux s JOIN jeux j ON j.id_jeu = s.id_jeu WHERE j.filiere = ?');
+    $parties->execute([$filiere]);
 
     $joueurs = [];
     $enLigne = 0;
@@ -105,45 +124,11 @@ function classement_donnees(?int $moi = null): array
         'stats' => [
             'joueurs' => count($joueurs),
             'en_ligne' => $enLigne,
-            'parties' => (int) $pdo->query('SELECT COUNT(*) FROM scores_jeux')->fetchColumn(),
+            'parties' => (int) $parties->fetchColumn(),
         ],
         'horodatage' => gmdate('H:i:s'),
+        'filiere' => $filiere,
     ];
-}
-
-/**
- * Phénix du podium, placé devant le nom : or (1er), argent (2e), bronze (3e).
- * Rien au-delà du 3e rang. Un joueur sans point ne monte pas sur le podium.
- *
- * Les flammes (.phenix__feu) restent invisibles ; js/phenix.js ajoute la
- * classe « is-flamme » quand un joueur vient de prendre cette place.
- */
-function classement_phenix(int $rang, int $total = 1): string
-{
-    $metaux = [1 => ['or', 'Phénix d’or, 1re place'], 2 => ['argent', 'Phénix d’argent, 2e place'], 3 => ['bronze', 'Phénix de bronze, 3e place']];
-
-    if ($total <= 0 || !isset($metaux[$rang])) {
-        return '';
-    }
-
-    [$metal, $libelle] = $metaux[$rang];
-
-    return '<span class="phenix phenix--' . $metal . '" role="img" aria-label="' . e($libelle) . '" title="' . e($libelle) . '">'
-        . '<span class="phenix__feu" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>'
-        . '<svg class="phenix__oiseau" viewBox="0 0 24 24" aria-hidden="true">'
-        // ailes déployées
-        . '<path d="M12 9.2C9.2 7.4 6.3 4.6 1.8 3.4c1.9 2.6 3 5.3 5.8 7.4-1.9.1-3.6-.3-5.1-.9 2 2.6 4.6 3.7 7.3 3.7Z"/>'
-        . '<path d="M12 9.2c2.8-1.8 5.7-4.6 10.2-5.8-1.9 2.6-3 5.3-5.8 7.4 1.9.1 3.6-.3 5.1-.9-2 2.6-4.6 3.7-7.3 3.7Z"/>'
-        // corps et tête
-        . '<path d="M12 6.4c1.3 0 1.9 1.2 1.5 2.6l1 4.6c-.5 2.4-1.5 3.9-2.5 4.4-1-.5-2-2-2.5-4.4l1-4.6c-.4-1.4.2-2.6 1.5-2.6Z"/>'
-        // aigrette
-        . '<path d="M12.1 6.5c-.5-1.5.1-2.8 1.2-3.6-.2 1.2.2 2 .5 2.6Z"/>'
-        // queue en flammes
-        . '<path d="M12 17.8c-1 1.5-2.5 2.6-4.2 3.1 1.6.5 3.1.1 4.2-.9 1.1 1 2.6 1.4 4.2.9-1.7-.5-3.2-1.6-4.2-3.1Z"/>'
-        . '<path d="M12 18.4c-.5 1.6-.3 3.1 0 4.6.3-1.5.5-3 0-4.6Z"/>'
-        // reflet métallique
-        . '<path class="phenix__reflet" d="M12 7.2c.6 0 .9.6.7 1.4l-.7 3.2-.7-3.2c-.2-.8.1-1.4.7-1.4Z"/>'
-        . '</svg></span>';
 }
 
 /**
@@ -213,7 +198,6 @@ function classement_lignes_html(array $donnees, string $filtre = 'tous', int $li
         $html .= '<tr class="' . implode(' ', $classes) . '" data-id="' . (int) $joueur['id'] . '" data-rang="' . (int) $joueur['rang'] . '">';
         $html .= '<td class="c-rang">' . str_pad((string) $joueur['rang'], 2, '0', STR_PAD_LEFT) . '</td>';
         $html .= '<td class="c-joueur"><span class="tdb-joueur">'
-            . classement_phenix((int) $joueur['rang'], (int) $joueur['total'])
             . '<span class="avatar" style="--teinte:' . (int) $joueur['teinte'] . '">' . $pastille . '</span>'
             . '<span class="tdb-id"><span class="tdb-nom">' . e($joueur['nom'])
             . ($joueur['en_ligne'] ? '<i class="tdb-point" title="En ligne"></i>' : '')

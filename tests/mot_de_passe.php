@@ -54,14 +54,14 @@ function compte(string $nom, string $email, string $mdp, string $role = 'joueur'
 {
     db()->prepare(
         'INSERT INTO etudiants (nom, prenoms, pseudo, email, mot_de_passe, filiere, role) VALUES (?, ?, ?, ?, ?, ?, ?)'
-    )->execute([$nom, 'Test', $pseudo, $email, password_hash($mdp, PASSWORD_DEFAULT), FILIERE, $role]);
+    )->execute([$nom, 'Test', $pseudo, $email, password_hash($mdp, PASSWORD_DEFAULT), 'igl', $role]);
 
     return (int) db()->lastInsertId();
 }
 
 /* ---------- Serveur et navigateur ---------- */
 $processus = proc_open(
-    [PHP_BINARY, '-S', "127.0.0.1:$port", '-t', $racine],
+    [PHP_BINARY, '-S', "127.0.0.1:$port", '-t', $racine, "$racine/tests/routeur.php"], // règles du .htaccess
     [['pipe', 'r'], ['file', PHP_OS_FAMILY === 'Windows' ? 'NUL' : '/dev/null', 'w'],
         ['file', PHP_OS_FAMILY === 'Windows' ? 'NUL' : '/dev/null', 'w']],
     $tubes
@@ -121,7 +121,7 @@ final class Navigateur
     }
 }
 
-$site = "http://127.0.0.1:$port/";
+$site = "http://127.0.0.1:$port/igl/"; // espace IGL : les comptes de test y sont inscrits
 $nav = static fn (): Navigateur => new Navigateur($site);
 $echecs = 0;
 $test = static function (string $nom, bool $ok) use (&$echecs): void {
@@ -283,7 +283,7 @@ $n->aller('reinitialisation.php', ['lien' => $lien, 'nouveau' => 'abc123!x', 'co
 $test('jeton CSRF faux refusé', $n->code === 403 && $etat($idAmi)['utilise_le'] === null);
 $test('session du joueur ouverte avant', $joueur->aller('parametres.php') !== '' && $joueur->code === 200);
 $changer($lien, ' abc123!');
-$test('8 caractères (dont un espace) acceptés', $n->code === 303 && $n->vers === 'connexion.php');
+$test('8 caractères (dont un espace) acceptés', $n->code === 303 && $n->vers === 'connexion'); // /igl/connexion
 $joueur->aller('parametres.php');
 $test('session du joueur fermée après', $joueur->code === 302 && $joueur->vers === 'connexion.php');
 $test('ancien mot de passe refusé', !$nav()->connecter('ami@uiya.test', 'ancien-mdp'));

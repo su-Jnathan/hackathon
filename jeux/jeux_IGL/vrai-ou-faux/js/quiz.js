@@ -874,7 +874,7 @@
 
       const status = document.createElement("span");
       status.className = `qrecap__status ${item.correct ? "is-good" : "is-bad"}`;
-      status.textContent = item.correct ? "✓" : "×";
+      status.textContent = item.correct ? "Juste" : "Faux";
       status.setAttribute("role", "img");
       status.setAttribute(
         "aria-label",

@@ -40,7 +40,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             } else {
                 // Pas de redirection : le lien n'est gardé nulle part, pas même en
                 // session. Recharger la page ne le réaffiche pas (déjà traitée).
-                $adresse = lien_adresse($jetonLien);
+                $f = db()->prepare('SELECT e.filiere FROM demandes_mot_de_passe d JOIN etudiants e ON e.id_etudiant = d.id_etudiant WHERE d.id_demande = ?');
+                $f->execute([$cible]);
+                $adresse = lien_adresse($jetonLien, strtolower((string) $f->fetchColumn()));
             }
         } catch (PDOException $e) {
             error_log('[admin-demandes] ' . $e->getMessage());

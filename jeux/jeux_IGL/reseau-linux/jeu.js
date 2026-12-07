@@ -13,7 +13,8 @@ const POINTS_MAX = NB_QUESTIONS * POINTS; // 20
 const WARNING_MS = 3000;
 const RING_RADIUS = 35;
 const RING_LENGTH = 2 * Math.PI * RING_RADIUS;
-const STORAGE_KEY = 'reseau-linux-best-v2';
+// Meilleur score rangé par compte : sur un ordinateur partagé, chacun voit le sien.
+const STORAGE_KEY = 'reseau-linux-best-v2-' + (document.body.dataset.joueur || 'invite');
 const reduceMotion = window.matchMedia
   ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
   : false;
@@ -636,8 +637,8 @@ function updateScore() {
 function displayFeedback(isCorrect, tempsEcoule) {
   const feedback = $('#feedback');
   feedback.className = 'feedback';
-  if (tempsEcoule) feedback.textContent = '⏱ TIMEOUT';
-  else feedback.textContent = isCorrect ? '✓ CORRECT' : '✗ FAUX';
+  if (tempsEcoule) feedback.textContent = 'TEMPS ÉCOULÉ';
+  else feedback.textContent = isCorrect ? 'CORRECT' : 'FAUX';
   feedback.classList.add(isCorrect ? 'correct' : 'wrong');
   void feedback.offsetWidth;
   feedback.classList.add('show');
@@ -679,7 +680,7 @@ const RANKS = [
   {
     max: Infinity,
     rank: 'Légende du kernel',
-    message: "Score <strong>légendaire</strong>. Root incontesté. 🏆"
+    message: "Score <strong>légendaire</strong>. Root incontesté."
   }
 ];
 
@@ -718,8 +719,8 @@ function afficherCorrections() {
     const item = document.createElement('li');
     item.append(
       ligne('', erreur.question),
-      ligne('ko', `✗ ${erreur.donnee}`),
-      ligne('ok', `✓ ${erreur.bonne}`)
+      ligne('ko', `Ta réponse : ${erreur.donnee}`),
+      ligne('ok', `Bonne réponse : ${erreur.bonne}`)
     );
     return item;
   }));
@@ -909,7 +910,7 @@ const homeButton = $('#home-btn');
 if (homeButton) {
   homeButton.addEventListener('click', () => {
     goHome();
-    window.location.href = '../../classement-direct.php';
+    window.location.href = '../../../classement-direct.php';
   });
 }
 

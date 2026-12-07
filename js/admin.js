@@ -155,7 +155,7 @@
 
   async function rafraichir() {
     const demandee = vue;
-    const reponse = await window.Ux.json(`${URL_API}?vue=${demandee}`);
+    const reponse = await window.Ux.json(`${URL_API}?vue=${demandee}&filiere=${encodeURIComponent(barre.dataset.filiere || '')}`);
 
     if (reponse.statut === 401 || reponse.statut === 403) {
       window.location.href = 'connexion.php?suite=' + encodeURIComponent(location.pathname);

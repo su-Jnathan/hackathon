@@ -5,7 +5,7 @@
  * Reprend la maquette « IGL PLAY » (noir et orange, trois colonnes) et la
  * branche sur les données réelles :
  *   - le joueur connecté (session) ;
- *   - les cinq épreuves et celles qu'il a déjà jouées ;
+ *   - les épreuves de sa filière et celles qu'il a déjà jouées ;
  *   - les autres joueurs, en ligne ou non ;
  *   - les derniers scores enregistrés sur la plateforme.
  *
@@ -35,9 +35,10 @@ try {
         'SELECT j.id_jeu, j.nom_jeu, j.points_max, j.chemin, s.points_obtenus
          FROM jeux j
          LEFT JOIN scores_jeux s ON s.id_jeu = j.id_jeu AND s.id_etudiant = :id
+         WHERE j.filiere = :filiere
          ORDER BY j.id_jeu ASC'
     );
-    $stmt->execute([':id' => $moi]);
+    $stmt->execute([':id' => $moi, ':filiere' => $etudiant['filiere']]);
 
     foreach ($stmt->fetchAll() as $jeu) {
         $fiche = JEUX_FICHES[$jeu['nom_jeu']] ?? null;
@@ -53,7 +54,7 @@ try {
     }
 
     // Classement : mon rang, mes points, et les autres joueurs.
-    $classement = classement_donnees($moi);
+    $classement = classement_donnees($moi, (string) $etudiant['filiere']);
 
     foreach ($classement['joueurs'] as $joueur) {
         if ($joueur['moi']) {
@@ -78,35 +79,25 @@ foreach (JEUX_VEDETTE as $cle) {
 
 $photoJoueur = profil_avatar($etudiant);
 
-app_entete('Dashboard', '', [], 'tableau');
+app_entete('Dashboard', '', ['css/squelette.css'], 'tableau');
 ?>
 
 
       <!-- ---------- Barre du haut ---------- -->
       <div class="barre-haut">
         <form class="recherche" role="search" data-sans-envoi>
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="11" cy="11" r="7" fill="none" />
-            <path d="m16.5 16.5 4 4" />
-          </svg>
           <label class="sr-only" for="recherche">Rechercher un jeu</label>
           <input id="recherche" type="search" placeholder="Rechercher un jeu…" autocomplete="off">
         </form>
 
         <?php if ($monRang > 0): ?>
-          <p class="rang-pastille" title="Votre position au classement général">
+          <p class="rang-pastille skeleton-card is-squelette" data-squelette title="Votre position au classement général">
             <span>Rang</span><strong><?= str_pad((string) $monRang, 2, '0', STR_PAD_LEFT) ?></strong>
             <span><?= (int) $mesPoints ?> pts</span>
           </p>
         <?php endif; ?>
 
-        <a class="bouton-icone" href="classement-direct.php" aria-label="Voir le classement en direct">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M8 4h8v5a4 4 0 0 1-8 0V4Z" />
-            <path d="M8 5H5v2a3 3 0 0 0 3 3M16 5h3v2a3 3 0 0 1-3 3" />
-            <path d="M12 13v4M9 20h6M10 17h4" stroke-linecap="round" />
-          </svg>
-        </a>
+        <a class="bouton-icone" href="classement-direct.php" aria-label="Voir le classement en direct">Classement</a>
       </div>
 
       <?php if ($erreur !== ''): ?>
@@ -141,11 +132,6 @@ app_entete('Dashboard', '', [], 'tableau');
                   <?php endif; ?>
 
                   <a class="btn-texte" href="<?= e($diapo['lien']) ?>">
-                    <span class="btn-texte__rond" aria-hidden="true">
-                      <svg viewBox="0 0 10 10">
-                        <path d="M2 1l7 4-7 4z" />
-                      </svg>
-                    </span>
                     Voir les règles
                   </a>
                 </div>
@@ -166,14 +152,14 @@ app_entete('Dashboard', '', [], 'tableau');
       <section class="jeux" aria-labelledby="titre-jeux">
         <div class="jeux__tete">
           <h2 class="section-titre" id="titre-jeux">Nos jeux</h2>
-          <a class="voir-tout" href="jeux.php">Voir tout <span aria-hidden="true">›</span></a>
+          <a class="voir-tout" href="jeux.php">Voir tout</a>
         </div>
 
-        <div class="jeux__grille">
+        <div class="jeux__grille is-squelette" data-squelette>
           <?php foreach (JEUX_FICHES as $fiche): ?>
             <?php $jeu = $epreuves[$fiche['cle']] ?? null; ?>
             <?php if ($jeu === null) { continue; } ?>
-            <article class="carte">
+            <article class="carte skeleton-card">
               <div class="carte__image" aria-hidden="true"><?= illustration_carte($fiche['cle']) ?></div>
               <div class="carte__bas">
                 <h3 class="carte__nom"><?= e($jeu['libelle']) ?></h3>
@@ -195,4 +181,4 @@ app_entete('Dashboard', '', [], 'tableau');
       </section>
     <?php app_fin_centre(); ?>
 
-<?php app_pied(['js/dashboard.js']); ?>
+<?php app_pied(['js/dashboard.js', 'js/squelette.js']); ?>

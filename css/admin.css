@@ -123,7 +123,7 @@
 
 .adm-filtre.is-on {
   background: var(--degrade);
-  color: #170a02;
+  color: var(--encre);
 }
 
 .adm-outils {
@@ -312,7 +312,7 @@
 }
 
 .adm-l--moi td {
-  background: rgba(255, 122, 0, 0.05);
+  background: rgb(var(--orange-rgb) / 0.05);
 }
 
 .adm-vide td {
@@ -408,4 +408,27 @@ a.adm-filtre {
 
 .adm-refus {
   margin-top: 8px;
+}
+
+/* Choix de la filière affichée, au-dessus des chiffres. */
+.adm-filieres {
+  margin-bottom: 16px;
+}
+
+/* Changement de filière d'un compte (réservé à l'administrateur). */
+.adm-filiere {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.adm-btn--filiere {
+  border-color: var(--bord-fort);
+  color: var(--gris-clair);
+}
+
+.adm-btn--filiere:hover {
+  border-color: var(--orange);
+  color: var(--orange);
 }

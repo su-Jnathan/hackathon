@@ -8,6 +8,9 @@
 
 declare(strict_types=1);
 
+// Lien reçu par message : il doit s'ouvrir tel quel, espace ou pas.
+const ESPACE_LIBRE = true;
+
 require __DIR__ . '/includes/layout.php';
 require __DIR__ . '/includes/demandes.php';
 
@@ -54,7 +57,7 @@ try {
                     error_log('[reinitialisation] ' . $e->getMessage());
                 }
                 flash_poser('succes', 'Mot de passe modifié. Vous pouvez vous connecter.');
-                rediriger('connexion.php');
+                rediriger(espace_url(strtolower((string) $demande['filiere']), 'connexion'));
             }
             $utilisable = false;
             $code = 410;

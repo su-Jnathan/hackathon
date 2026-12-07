@@ -12,7 +12,7 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/../../../includes/auth.php';
+require_once __DIR__ . '/../../../../includes/auth.php';
 
 /* ============================================================
    PARAMÈTRES DU JEU — tout se règle ici
@@ -154,6 +154,9 @@ function quiz_etudiant(): array
     }
     if ($etudiant['statut_competition'] === 'Elimine') {
         quiz_fail('Ce compte est éliminé de la compétition.', 403);
+    }
+    if (!auth_filiere_autorisee($etudiant)) {
+        quiz_fail(auth_message_filiere($etudiant), 403);
     }
 
     return $etudiant;
