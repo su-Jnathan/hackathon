@@ -57,7 +57,6 @@ body::after {
   content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px;
   background: repeating-linear-gradient(-45deg, var(--amber) 0 10px, #120c07 10px 20px);
 }
-.game__icon { color: var(--amber); }
 .game .game__time { color: var(--amber); text-decoration: none; display: block; }
 .game .game__time:hover { color: #fff; }
 

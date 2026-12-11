@@ -204,12 +204,6 @@
   color: #989898;
 }
 
-.grille-champs {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 14px;
-}
-
 .champ--large {
   grid-column: 1 / -1;
 }
@@ -358,7 +352,6 @@
   transform: translateY(-2px);
 }
 
-
 /* ---------- Corps ---------- */
 .pcarte__corps {
   position: relative;
@@ -472,23 +465,6 @@
 }
 
 /* ---------- Profil ---------- */
-.profil-carte {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  margin-bottom: 18px;
-}
-
-.avatar--grand {
-  width: 96px;
-  height: 96px;
-  border-radius: 14px;
-  font-size: 28px;
-}
-
-.profil-identite {
-  min-width: 0;
-}
 
 /* Initiales affichées dans la grande pastille, faute de photo */
 .avatar-initiales {
@@ -506,25 +482,6 @@
   clip: rect(0 0 0 0);
   clip-path: inset(50%);
   white-space: nowrap;
-}
-
-.profil-nom {
-  font-size: 18px;
-  font-weight: 800;
-  letter-spacing: -0.01em;
-  overflow-wrap: anywhere;
-}
-
-.profil-meta {
-  margin-top: 4px;
-  font-size: 12px;
-  color: var(--gris);
-  overflow-wrap: anywhere;
-}
-
-.profil-meta--discret {
-  font-size: 11px;
-  color: #989898;
 }
 
 /* ---------- Chiffres clés ---------- */
@@ -617,16 +574,6 @@
   background: #0a0a0a;
   color: var(--orange);
   transform: scale(1.06);
-}
-
-.rangee__fleche svg {
-  width: 16px;
-  height: 16px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }
 
 .rangee__fleche--avant {
@@ -749,7 +696,6 @@
   padding: 0;
 }
 
-
 .centre--page .tdb-table {
   min-width: 560px;
 }
@@ -771,10 +717,6 @@
   font-size: 13px;
 }
 
-.centre--page .tdb-filiere {
-  font-size: 11px;
-}
-
 .centre--page .tdb-legende,
 .centre--page .tdb-chiffres div span {
   font-size: 11px;
@@ -784,15 +726,5 @@
 @media (max-width: 760px) {
   .centre--page {
     padding: 16px 14px 24px;
-  }
-
-  .grille-champs {
-    grid-template-columns: 1fr;
-  }
-
-  .profil-carte {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
   }
 }

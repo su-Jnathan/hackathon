@@ -221,13 +221,6 @@ video {
   font-size: 0.78rem;
 }
 
-.avatar--grand {
-  width: clamp(110px, 22vw, 150px);
-  height: clamp(110px, 22vw, 150px);
-  border-radius: 8px;
-  font-size: 2.4rem;
-}
-
 /* Photo + nom côte à côte (classement public et tableau de bord).
    Le conteneur est interne à la cellule : le tableau garde sa structure. */
 .tdb-joueur {
@@ -284,33 +277,6 @@ video {
   transform: translateY(-3px);
 }
 
-.jeu__top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.jeu__pts {
-  padding: 5px 12px;
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  font-size: 0.96rem;
-  letter-spacing: 0.04em;
-  color: var(--accent);
-}
-
-.jeu__etat {
-  font-size: 0.96rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--faint);
-}
-
-.jeu__etat--joue {
-  color: #4fcf7a;
-}
-
 .jeu h2 {
   font-family: var(--display);
   font-size: 1.45rem;
@@ -323,11 +289,6 @@ video {
   color: var(--muted);
   font-size: 1.06rem;
   line-height: 1.6;
-}
-
-.jeu__auteur {
-  font-size: 0.98rem;
-  color: var(--faint);
 }
 
 .jeu .btn {
@@ -346,38 +307,6 @@ video {
   grid-template-columns: minmax(280px, 0.85fr) minmax(320px, 1fr);
   gap: 24px;
   align-items: start;
-}
-
-.profil__carte {
-  display: flex;
-  align-items: center;
-  gap: 22px;
-  padding: 4px 0 8px;
-}
-
-.profil__identite {
-  min-width: 0;
-}
-
-.profil__nom {
-  font-family: var(--display);
-  font-size: 1.5rem;
-  line-height: 1.2;
-  text-transform: uppercase;
-  color: var(--text);
-  overflow-wrap: anywhere;
-}
-
-.profil__meta {
-  margin-top: 6px;
-  font-size: 1.02rem;
-  color: var(--muted);
-  overflow-wrap: anywhere;
-}
-
-.profil__meta--discret {
-  font-size: 0.94rem;
-  color: var(--faint);
 }
 
 /* Fiche d'informations (paramètres) */
@@ -399,16 +328,6 @@ video {
   font-size: 1.1rem;
   color: var(--text);
   overflow-wrap: anywhere;
-}
-
-.lien-simple {
-  color: var(--accent);
-  border-bottom: 1px solid transparent;
-  transition: border-color 0.3s ease;
-}
-
-.lien-simple:hover {
-  border-color: var(--accent);
 }
 
 .case {

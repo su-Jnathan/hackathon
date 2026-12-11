@@ -1,177 +1,391 @@
 /* ============================================================
    choix.css — écran « Choisis ta filière » (accueil/choix.php).
-   S'appuie sur css/style.css (polices, boutons, intro vidéo, fond).
-   Chaque carte prend la couleur de sa filière via data-filiere.
+
+   Une frise de cartes en parallélogramme (côtés penchés de 20°), en
+   zigzag : image en haut puis texte (cartes impaires), texte puis image
+   en bas (cartes paires). Les bords penchés de deux cartes voisines sont
+   parallèles, séparés par une bande de fond sombre ; le texte occupe
+   l'espace libre et ne touche jamais une image.
+
+   Couleur : chaque carte reçoit --accent (couleur de sa filière, définie
+   une seule fois dans FILIERES, includes/db.php).
+
+   S'appuie sur css/style.css pour la vidéo d'intro et le lien d'évitement.
    ============================================================ */
 
-.choix-page [data-filiere="igl"]  { --f: #f77d27; --f-rgb: 247 125 39; --f-encre: #170a02; }
-.choix-page [data-filiere="agro"] { --f: #66bb6a; --f-rgb: 102 187 106; --f-encre: #06140a; }
-.choix-page [data-filiere="mine"] { --f: #f9a825; --f-rgb: 249 168 37; --f-encre: #1a1200; }
+.choix-page {
+  --fond: #282828;
+  --texte: #ffffff;
+  --gris: #a8a8a8;              /* descriptions : 6,3:1 sur le fond */
+  --gris-clair: #c4c4c4;        /* sous-titre */
+  --gris-fonce: #8f8f8f;        /* pied de page : 4,6:1 */
 
-.choix {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(10px, 2vh, 22px);
-  min-height: 100vh;
-  min-height: 100dvh;
-  padding: clamp(20px, 4vh, 48px) clamp(16px, 4vw, 48px);
-  text-align: center;
+  /* Géométrie de la frise (desktop) */
+  --l-frise: min(90vw, 1500px);                   /* largeur utile : toute la page, marges de 5vw */
+  --h-image: clamp(480px, 60vh, 680px);           /* hauteur de l'image */
+  --h-texte: calc(var(--h-image) * 0.32);         /* zigzag : la carte basse descend d'≈ 1/3 */
+  --pente: 0.364;                                 /* tan(20°) */
+  --decal: calc(var(--h-image) * var(--pente));   /* déport horizontal des côtés penchés */
+  --bande: 60px;                                  /* bande sombre entre deux cartes, mesurée à l'horizontale
+                                                     (≈ 56 px perpendiculairement aux bords penchés) */
+  --marge-texte: 24px;                            /* écart minimal entre un texte et une image */
+  /* Déport dû au zigzag : une carte basse est plus bas de --h-texte, donc ses
+     bords penchés sont décalés de --h-texte × pente vers la gauche. */
+  --zigzag: calc(var(--h-texte) * var(--pente));
+
+  background: var(--fond);
+  color: var(--texte);
+  font-family: "Poppins", "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
-.choix__logo {
-  font-size: clamp(1.1rem, 2.4vh, 1.5rem);
+/* ---------- Ossature : en-tête, frise, pied de page ---------- */
+.choix {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: clamp(8px, 0.9vh, 16px);
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: clamp(12px, 1.6vh, 32px) 5vw clamp(8px, 1.2vh, 18px);
+}
+
+.choix__tete {
+  max-width: 980px;
 }
 
 .choix__titre {
   margin: 0;
-  font-family: var(--display);
-  font-size: clamp(2rem, min(7vh, 6vw), 4.2rem);
-  font-weight: 400;
-  line-height: 1.05;
-  text-transform: uppercase;
-  color: var(--title);
-}
-
-.choix__titre em {
-  font-style: normal;
-  color: var(--accent);
+  font-size: clamp(40px, 4vw, 64px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
 }
 
 .choix__lead {
-  max-width: 560px;
-  margin: 0;
-  font-size: clamp(0.95rem, 2vh, 1.1rem);
-  line-height: 1.5;
-  color: var(--muted);
+  margin: 6px 0 0;
+  color: var(--gris-clair);
+  font-size: clamp(0.95rem, 1.2vw, 1.05rem);
+  line-height: 1.55;
 }
 
-/* « Continuer en … » / « Changer de filière » */
 .choix__memo {
+  margin: 6px 0 0;
+  color: var(--gris);
+  font-size: 0.9rem;
+}
+
+/* Lien « continuer en … » : couleur de la filière, éclaircie pour rester lisible en petit. */
+.choix__memo a {
+  color: color-mix(in srgb, var(--accent) 70%, #ffffff);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.choix__pied {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
+  justify-content: space-between;
+  color: var(--gris-fonce);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
 }
 
-.choix__memo .choix__continuer {
-  background: var(--f);
-  border-color: var(--f);
-  color: var(--f-encre);
-  box-shadow: 0 12px 28px -12px rgb(var(--f-rgb) / 0.8);
-}
-
-/* ---------- Les trois cartes ---------- */
-.choix__cartes {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(12px, 2vw, 28px);
-  width: min(100%, 1100px);
-  margin: clamp(4px, 1.5vh, 16px) 0 0;
-  padding: 0;
+/* ---------- La frise ---------- */
+.frise {
+  display: flex;
+  align-items: flex-start;
+  align-self: center;
+  justify-content: safe center;
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 8px 0 4px;            /* place pour la carte soulevée au survol */
   list-style: none;
+  /* Largeur d'une carte : de quoi remplir toute la frise, bandes comprises
+     (--n = nombre de cartes, posé par accueil/choix.php). Déclarée ici, où
+     --n est connu. */
+  --l-carte: calc((var(--l-frise) - (var(--n, 3) - 1) * (var(--bande) - var(--decal))) / var(--n, 3));
 }
 
-.carte-filiere {
+.frise__item {
+  position: relative;
+  flex: none;
+  width: var(--l-carte);
+}
+
+/* Bords penchés parallèles, séparés par la même bande sombre partout :
+   les boîtes se recouvrent, jamais les parallélogrammes. Le déport du
+   zigzag est compensé dans un sens (carte basse) puis dans l'autre. */
+.frise__item--bas {
+  margin-left: calc(var(--bande) - var(--decal) - var(--zigzag));
+}
+
+.frise__item:not(.frise__item--bas) + .frise__item:not(.frise__item--bas),
+.frise__item--bas + .frise__item {
+  margin-left: calc(var(--bande) - var(--decal) + var(--zigzag));
+}
+
+.frise__item:hover,
+.frise__item:focus-within {
+  z-index: 2;
+}
+
+/* Plus de 4 filières : défilement horizontal, carte par carte. */
+.frise--defile {
+  --l-carte: calc(var(--l-frise) * 0.3);       /* plus de 4 cartes : 30 % chacune, et on défile */
+  justify-content: flex-start;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-color: #555 transparent;
+}
+
+.frise--defile .frise__item {
+  scroll-snap-align: start;
+}
+
+/* ---------- Une carte : toute la carte est le lien ---------- */
+.carte {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  height: 100%;
-  padding: clamp(16px, 3vh, 32px) clamp(14px, 2vw, 26px);
-  border: 1px solid rgb(var(--f-rgb) / 0.35);
-  border-radius: 16px;
-  background:
-    radial-gradient(80% 60% at 50% 0%, rgb(var(--f-rgb) / 0.22), transparent 70%),
-    rgba(12, 9, 7, 0.82);
-  color: var(--text);
+  flex-direction: column;                     /* image en haut, texte dessous */
+  height: calc(var(--h-image) + var(--h-texte));
+  color: inherit;
   text-decoration: none;
-  transition: transform 0.3s var(--ease), border-color 0.3s ease, box-shadow 0.3s ease;
+  transition: transform 0.3s ease;
 }
 
-.carte-filiere:hover,
-.carte-filiere:focus-visible {
-  transform: translateY(-6px);
-  border-color: var(--f);
-  box-shadow: 0 18px 40px -18px rgb(var(--f-rgb) / 0.75);
+.frise__item--bas .carte {
+  flex-direction: column-reverse;             /* texte en haut, image en bas */
 }
 
-.carte-filiere:focus-visible {
-  outline: 3px solid var(--f);
-  outline-offset: 4px;
+.carte__visuel {
+  position: relative;
+  flex: none;
+  height: var(--h-image);
+  /* Fond : la couleur de la filière à 25 % en haut, vers le gris sombre en bas. */
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--accent) 25%, transparent) 0%, transparent 85%),
+    #303030;
+  /* Parallélogramme incliné vers la droite ; l'image dedans n'est pas déformée. */
+  clip-path: polygon(var(--decal) 0, 100% 0, calc(100% - var(--decal)) 100%, 0 100%);
 }
 
-.carte-filiere__icone img {
+/* Voile de survol : couleur pleine de la filière à 85 %. */
+.carte__voile {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--accent) 85%, transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.carte__image {
+  position: relative;
   display: block;
-  width: clamp(64px, 13vh, 120px);
-  height: clamp(64px, 13vh, 120px);
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: filter 0.3s ease, transform 0.6s ease;
+}
+
+/* --- Illustration (phénix, pousse, cristaux), en attendant les photos --- */
+.carte--embleme .carte__image {
   object-fit: contain;
-  filter: drop-shadow(0 10px 24px rgb(var(--f-rgb) / 0.45));
+  padding: 0 22.5%;                           /* l'illustration occupe 55 % de la largeur */
+  /* Gris, plus un halo lumineux de la couleur de la filière. */
+  filter: grayscale(100%) brightness(1.15) drop-shadow(0 0 30px var(--accent));
 }
 
-.carte-filiere__code {
-  font-family: var(--display);
-  font-size: clamp(1.6rem, 4vh, 2.4rem);
-  letter-spacing: 0.04em;
-  color: var(--f);
+/* Teinte : la couleur de la filière, découpée à la forme de l'illustration
+   (masque) et fondue sur ses gris (mode « color » : garde le relief). */
+.carte__teinte {
+  position: absolute;
+  inset: 0 22.5%;
+  background: var(--accent);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  mix-blend-mode: color;
+  transition: opacity 0.3s ease;
 }
 
-.carte-filiere__nom {
-  font-size: 0.95rem;
+/* --- Vraie photo : noir et blanc, voile multiplié par-dessus au survol --- */
+.carte--photo .carte__image {
+  filter: grayscale(100%) contrast(1.05);
+}
+
+.carte--photo .carte__voile {
+  z-index: 1;
+  background: var(--accent);
+  mix-blend-mode: multiply;
+}
+
+/* Flèche blanche, visible au survol */
+.carte__fleche {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: 9%;
+  color: #ffffff;
+  font-size: clamp(2rem, 2.6vw, 3rem);
   font-weight: 600;
+  line-height: 1;
+  opacity: 0;
+  transform: translate(-50%, 8px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
-.carte-filiere__accroche {
-  font-size: 0.95rem;
-  line-height: 1.45;
-  color: var(--muted);
+/* ---------- Texte ---------- */
+/* Texte sous l'image : aligné sur le coin bas-gauche de la carte. À droite,
+   il s'arrête avant le bord penché de la voisine (dont l'image descend). */
+.carte__texte {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  justify-content: flex-start;                /* loin de l'image, au-dessus */
+  gap: 8px;
+  height: var(--h-texte);
+  padding-top: var(--marge-texte);
+  padding-right: calc(var(--decal) + var(--zigzag) - var(--bande) + var(--marge-texte));
 }
 
-.carte-filiere__entrer {
-  margin-top: auto;
-  padding: 8px 20px;
-  border-radius: 999px;
-  background: var(--f);
-  color: var(--f-encre);
-  font-weight: 600;
+/* Texte au-dessus de l'image : aligné sur le coin haut-gauche de l'image,
+   ou un peu plus loin si l'image de la voisine de gauche l'exige. */
+.frise__item--bas .carte__texte {
+  justify-content: flex-end;                  /* loin de l'image, en dessous */
+  padding-top: 0;
+  padding-bottom: var(--marge-texte);
+  padding-right: 0;
+  padding-left: max(var(--decal), calc(var(--decal) + var(--zigzag) - var(--bande) + var(--marge-texte)));
 }
 
-/* Mobile : une carte par ligne, compacte */
-@media (max-width: 760px) {
-  .choix__cartes {
-    grid-template-columns: minmax(0, 1fr);
+/* Nom de la filière, dans sa couleur, sous un trait de 32 × 3 px. */
+.carte__nom {
+  color: var(--accent);
+  font-size: clamp(28px, 2.4vw, 40px);        /* gras : « grand texte » au sens WCAG */
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.carte__nom::before {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 4px;
+  margin-bottom: 12px;
+  background: var(--accent);
+}
+
+.carte__description {
+  max-width: 300px;
+  color: var(--gris);
+  font-size: clamp(15px, 1vw, 18px);
+  line-height: 1.6;
+}
+
+/* ---------- Survol, focus clavier, carte choisie, dernière filière ---------- */
+.carte:hover,
+.carte:focus-visible,
+.carte.is-choisie,
+.carte.is-memo {
+  transform: translateY(-6px);
+}
+
+.carte:hover .carte__voile,
+.carte:focus-visible .carte__voile,
+.carte.is-choisie .carte__voile,
+.carte.is-memo .carte__voile {
+  opacity: 1;
+}
+
+/* L'illustration devient blanche (et la teinte s'efface). */
+.carte--embleme:hover .carte__image,
+.carte--embleme:focus-visible .carte__image,
+.carte--embleme.is-choisie .carte__image,
+.carte--embleme.is-memo .carte__image {
+  filter: brightness(0) invert(1) drop-shadow(0 0 22px rgba(255, 255, 255, 0.35));
+}
+
+.carte:hover .carte__teinte,
+.carte:focus-visible .carte__teinte,
+.carte.is-choisie .carte__teinte,
+.carte.is-memo .carte__teinte {
+  opacity: 0;
+}
+
+.carte:hover .carte__fleche,
+.carte:focus-visible .carte__fleche,
+.carte.is-choisie .carte__fleche,
+.carte.is-memo .carte__fleche {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.carte--photo:hover .carte__image {
+  transform: scale(1.04);
+}
+
+.carte:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 6px;
+  border-radius: 4px;
+}
+
+/* ---------- Sous 1024 px : cartes empilées, 90 % de la largeur, sans zigzag ---------- */
+@media (max-width: 1023px) {
+  .choix-page {
+    --h-image: 50vh;
+    --pente: 0.14;                              /* inclinaison réduite (≈ 8°) */
   }
 
-  .carte-filiere {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    grid-template-areas:
-      "icone code"
-      "icone nom"
-      "icone accroche"
-      "icone entrer";
-    column-gap: 14px;
-    row-gap: 2px;
-    justify-items: start;
-    text-align: left;
+  .frise {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 36px;
   }
 
-  .carte-filiere__icone { grid-area: icone; align-self: center; }
-  .carte-filiere__code { grid-area: code; }
-  .carte-filiere__nom { grid-area: nom; }
-  .carte-filiere__accroche { grid-area: accroche; }
-  .carte-filiere__entrer { grid-area: entrer; margin-top: 6px; padding: 4px 14px; }
+  .frise__item,
+  .frise__item--bas,
+  .frise__item:not(.frise__item--bas) + .frise__item:not(.frise__item--bas),
+  .frise__item--bas + .frise__item {
+    width: 100%;                                /* = 90 % de l'écran (marges de 5vw) */
+    margin-left: 0;
+  }
 
-  .carte-filiere__icone img {
-    width: 64px;
-    height: 64px;
+  .carte,
+  .frise__item--bas .carte {
+    flex-direction: column;                     /* image puis texte, pour toutes */
+    gap: var(--marge-texte);
+    height: auto;
+  }
+
+  .carte__texte,
+  .frise__item--bas .carte__texte {
+    justify-content: flex-start;
+    height: auto;
+    padding: 0;
+  }
+
+  .frise--defile {
+    overflow-x: visible;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .carte-filiere { transition: none; }
-  .carte-filiere:hover, .carte-filiere:focus-visible { transform: none; }
+  .carte,
+  .carte__image,
+  .carte__voile,
+  .carte__teinte,
+  .carte__fleche {
+    transition: none;
+  }
+
+  .carte:hover,
+  .carte:focus-visible,
+  .carte.is-choisie,
+  .carte.is-memo,
+  .carte--photo:hover .carte__image {
+    transform: none;
+  }
 }

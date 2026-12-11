@@ -124,19 +124,6 @@ WHERE id_etudiant IN (SELECT id_etudiant FROM top_10_finalistes);
 
 ---
 
-## Données de démonstration
-
-La section 7 de `db/schema.sql` ajoute 13 joueurs fictifs avec leurs scores, pour présenter le
-tableau de bord avant l'arrivée des vrais candidats. Elle ne
-fait rien dès qu'un vrai compte existe.
-
-Tous leurs e-mails se terminent par `.demo@uiya.test`, ce qui rend le ménage
-immédiat :
-
-```sql
-DELETE FROM etudiants WHERE email LIKE '%.demo@uiya.test';
-```
-
 ## Remise à zéro avant la compétition
 
 À n'exécuter **qu'avant le jour J** : ces commandes effacent les parties de test.

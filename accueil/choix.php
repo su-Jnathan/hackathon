@@ -2,11 +2,14 @@
 /**
  * accueil/choix.php — première page du site (incluse par index.php à « / »).
  *
- * 1. La vidéo d'intro (celle de l'accueil IGL) se joue une fois par session ;
- *    « Passer » ou la fin de la vidéo dévoile l'écran suivant (js/main.js).
- * 2. « Choisis ta filière » : trois cartes, une par entrée de FILIERES.
- *    Si une filière a déjà été choisie sur cet appareil, on propose
- *    « Continuer en … » ou « Changer de filière ».
+ * 1. La vidéo d'intro se joue une fois par session ; « Passer » ou la fin
+ *    de la vidéo dévoile l'écran suivant (js/main.js).
+ * 2. « Choisis ta filière » : une frise de cartes en parallélogramme, en
+ *    zigzag (image en haut, puis en bas, puis en haut…). Une carte par
+ *    entrée du tableau FILIERES (includes/db.php) : en ajouter une là-bas
+ *    l'ajoute ici, sans toucher à ce fichier.
+ *    Si une filière a déjà été choisie sur cet appareil, on propose aussi
+ *    « Continuer en … ».
  *
  * ?choix=1 (retour depuis « Changer de filière ») : pas de vidéo.
  */
@@ -15,6 +18,27 @@ declare(strict_types=1);
 
 $memo = espace_memorisee();
 $avecIntro = !isset($_GET['choix']);
+
+/**
+ * Cartes à afficher, préparées depuis FILIERES.
+ * Photo : celle de FILIERES['…']['photo'] si le fichier existe ; sinon,
+ * provisoirement, l'emblème de la filière (phénix, pousse, cristaux).
+ */
+$cartes = [];
+foreach (FILIERES as $slug => $infos) {
+    $photo = (string) ($infos['photo'] ?? '');
+    $aPhoto = $photo !== '' && is_file(dirname(__DIR__) . '/' . $photo);
+    $cartes[] = [
+        'slug' => $slug,
+        'nom' => $infos['court'],
+        'complet' => $infos['nom'],
+        'description' => $infos['description'] ?? $infos['accroche'],
+        'image' => $aPhoto ? $photo : $infos['icone'],
+        'photo' => $aPhoto,
+        'embleme' => $infos['icone'],
+        'accent' => $infos['accent'] ?? '#8CC63F',
+    ];
+}
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -22,15 +46,14 @@ $avecIntro = !isset($_GET['choix']);
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DevSquad Hackathon — Choisis ta filière</title>
-  <meta name="description" content="Hackathon des étudiants : choisis ta filière (IGL, AGRO ou MINE), relève les défis et grimpe au classement.">
-  <meta name="theme-color" content="#0c0907">
+  <title>Hackathon UIYA — Choisis ta filière</title>
+  <meta name="description" content="Hackathon UIYA : choisis ta filière, relève les défis seul pendant 24 heures et grimpe au classement.">
+  <meta name="theme-color" content="#282828">
   <link rel="icon" type="image/webp" href="<?= asset('assets/phoenix.webp') ?>">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Poppins:wght@400;500;600;700&display=swap"
-    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <?php if ($avecIntro): ?>
   <!-- Dans <head>, sans defer : prépare l'intro avant le premier affichage -->
@@ -55,39 +78,62 @@ $avecIntro = !isset($_GET['choix']);
   <?php endif; ?>
 
   <a class="skip-link" href="#filieres">Aller au choix de la filière</a>
-  <div class="gridlines" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
 
   <main class="choix" id="main">
-    <p class="choix__logo logo" aria-label="DevSquad Hackathon"><span>Dev</span><span>Squad</span></p>
+    <!-- ===== En-tête : titre et sous-titre, en haut à gauche ===== -->
+    <header class="choix__tete">
+      <h1 class="choix__titre">Choisis ta filière</h1>
+      <p class="choix__lead">Chaque filière a son espace, ses jeux et son classement. 24 heures, toi seul : vise le sommet de la tienne.</p>
+      <?php if ($memo !== null): ?>
+        <p class="choix__memo" style="--accent: <?= e(filiere_info($memo, 'accent')) ?>">
+          Dernière filière choisie :
+          <a href="<?= e($memo) ?>/">continuer en <?= e(filiere_nom($memo)) ?></a>
+        </p>
+      <?php endif; ?>
+    </header>
 
-    <h1 class="choix__titre">Choisis ta <em>filière</em></h1>
-    <p class="choix__lead">Chaque filière a son espace : ses jeux, ses scores et son classement. Vise le sommet de la tienne.</p>
-
-    <?php if ($memo !== null): ?>
-      <div class="choix__memo" data-filiere="<?= e($memo) ?>">
-        <a class="btn btn--primary choix__continuer" href="<?= e($memo) ?>/">Continuer en <?= e(filiere_nom($memo)) ?></a>
-        <a class="btn btn--ghost" href="#filieres">Changer de filière</a>
-      </div>
-    <?php endif; ?>
-
-    <ul class="choix__cartes" id="filieres" aria-label="Filières">
-      <?php foreach (FILIERES as $code => $infos): ?>
-        <li>
-          <a class="carte-filiere" data-filiere="<?= e($code) ?>" href="<?= e($code) ?>/">
-            <span class="carte-filiere__icone" aria-hidden="true">
-              <img src="<?= e(asset($infos['icone'])) ?>" alt="" width="120" height="120">
+    <!-- ===== La frise : cartes en parallélogramme, en zigzag ===== -->
+    <ul class="frise<?= count($cartes) > 4 ? ' frise--defile' : '' ?>" id="filieres" aria-label="Filières en compétition"
+      style="--n: <?= count($cartes) ?>">
+      <?php foreach ($cartes as $i => $carte): ?>
+        <?php $enBas = $i % 2 === 1; /* cartes 2, 4… : texte en haut, image en bas */ ?>
+        <?php $memoire = $carte['slug'] === $memo; /* dernière filière choisie : mise en avant */ ?>
+        <li class="frise__item<?= $enBas ? ' frise__item--bas' : '' ?>" style="--accent: <?= e($carte['accent']) ?>">
+          <a class="carte carte--<?= $carte['photo'] ? 'photo' : 'embleme' ?><?= $memoire ? ' is-memo' : '' ?>"
+            href="<?= e($carte['slug']) ?>/" data-filiere="<?= e($carte['slug']) ?>"
+            aria-label="Choisir la filière <?= e($carte['nom'] . ' — ' . $carte['complet']) ?>">
+            <span class="carte__visuel">
+              <span class="carte__voile" aria-hidden="true"></span>
+              <img class="carte__image"
+                src="<?= e(asset($carte['image'])) ?>"
+                alt="<?= e($carte['photo'] ? 'Étudiants de la filière ' . $carte['complet'] : 'Emblème de la filière ' . $carte['complet']) ?>"
+                loading="lazy" decoding="async" width="600" height="800">
+              <?php if (!$carte['photo']): ?>
+                <?php $masque = "url('" . e(asset($carte['image'])) . "')"; ?>
+                <!-- Teinte de la filière, découpée à la forme exacte de l'emblème -->
+                <span class="carte__teinte" aria-hidden="true"
+                  style="-webkit-mask-image: <?= $masque ?>; mask-image: <?= $masque ?>"></span>
+              <?php endif; ?>
+              <span class="carte__fleche" aria-hidden="true">→</span>
             </span>
-            <span class="carte-filiere__code"><?= e($infos['court']) ?></span>
-            <span class="carte-filiere__nom"><?= e($infos['nom']) ?></span>
-            <span class="carte-filiere__accroche">« <?= e($infos['accroche']) ?> »</span>
-            <span class="carte-filiere__entrer">Entrer</span>
+            <span class="carte__texte">
+              <span class="carte__nom"><?= e($carte['nom']) ?></span>
+              <span class="carte__description"><?= e($carte['description']) ?></span>
+            </span>
           </a>
         </li>
       <?php endforeach; ?>
     </ul>
+
+    <!-- ===== Pied de page ===== -->
+    <footer class="choix__pied">
+      <span>Hackathon UIYA</span>
+      <span><?= date('Y') ?></span>
+    </footer>
   </main>
 
   <script src="<?= asset('js/main.js') ?>" defer></script>
+  <script src="<?= asset('js/choix.js') ?>" defer></script>
 </body>
 
 </html>

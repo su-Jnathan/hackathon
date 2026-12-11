@@ -219,17 +219,6 @@ svg {
   transition: background var(--transition), color var(--transition);
 }
 
-.menu__lien svg {
-  width: 17px;
-  height: 17px;
-  flex: none;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.7;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
 .menu__lien:hover {
   background: var(--surface);
   color: var(--orange);
@@ -263,11 +252,6 @@ svg {
   height: 34px;
   font-size: 12px;
   color: #989898;
-}
-
-.menu--secondaire .menu__lien svg {
-  width: 15px;
-  height: 15px;
 }
 
 .menu__lien--sortie:hover {
@@ -370,11 +354,6 @@ svg {
   box-shadow: 0 0 7px rgba(61, 220, 132, 0.9);
 }
 
-.point--gris {
-  background: var(--gris);
-  box-shadow: none;
-}
-
 /* ---------- 4. Zone centrale : barre du haut ---------- */
 .centre {
   display: flex;
@@ -399,7 +378,6 @@ svg {
   margin-right: auto;
   min-width: 0;
 }
-
 
 .recherche input {
   width: 100%;
@@ -443,18 +421,6 @@ svg {
 .bouton-icone:hover {
   background: var(--surface-survol);
   color: var(--orange);
-}
-
-
-.bouton-icone__point {
-  position: absolute;
-  top: 9px;
-  right: 10px;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--orange);
-  box-shadow: 0 0 0 2px var(--surface);
 }
 
 /* Rang du joueur, à droite de la recherche */
@@ -631,27 +597,6 @@ svg {
 
 .btn-texte:hover {
   color: var(--texte);
-}
-
-.btn-texte__rond {
-  display: grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  border-radius: 50%;
-  transition: border-color var(--transition), background var(--transition);
-}
-
-.btn-texte:hover .btn-texte__rond {
-  border-color: var(--orange);
-  background: rgb(var(--orange-rgb) / 0.12);
-}
-
-.btn-texte__rond svg {
-  width: 9px;
-  height: 9px;
-  fill: currentColor;
 }
 
 /* Indicateurs du carrousel */

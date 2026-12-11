@@ -77,7 +77,7 @@ hackathon/
 │  └─ classement.php          Classement au format JSON (temps réel)
 │
 ├─ db/
-│  ├─ schema.sql          Script UNIQUE : structure, jeux et démonstration
+│  ├─ schema.sql          Script UNIQUE : structure et jeux
 │  └─ MODELE.md           Modèle de données et requêtes utiles
 │
 ├─ css/                   Habillage commun (style.css, dashboard.css, tableau.css…)
@@ -273,20 +273,6 @@ au sort, et l'ancienne photo est supprimée à chaque remplacement.
 > L'extension PHP **GD** est nécessaire pour les photos. Sans elle, tout le reste
 > fonctionne et l'envoi affiche un message clair.
 
-## Données de démonstration
-
-Pour présenter le tableau de bord sans attendre de vrais candidats, `db/schema.sql`
-(section 7) installe aussi, tant qu'aucun vrai compte n'existe :
-
-13 joueurs fictifs avec leurs scores, dont 7 marqués « en ligne ». Mot de passe
-commun : `demo12345` (exemple : `awa.demo@uiya.test`). Le script est rejouable.
-
-**Avant la vraie compétition**, tout effacer :
-
-```sql
-DELETE FROM etudiants WHERE email LIKE '%.demo@uiya.test';
-```
-
 ## Les cinq épreuves
 
 | Épreuve | Principe | Barème | Conception |
@@ -328,7 +314,6 @@ Les épreuves ne sont pas écrites en dur dans les pages : elles viennent de la 
 | Rythme du temps réel | [`classement-direct.php`](classement-direct.php) (`data-intervalle`) | 5 000 ms |
 | Délai avant « hors ligne » | [`includes/auth.php`](includes/auth.php) (`AUTH_PRESENCE_MINUTES`) | 5 minutes |
 | Identifiants MySQL | `includes/config.local.php` (non versionné) | `root`, sans mot de passe |
-| Joueurs de démonstration | base de données | 13 comptes `*.demo@uiya.test` **à supprimer** |
 
 Pour resserrer la fenêtre de Code Challenge :
 
@@ -339,6 +324,33 @@ UPDATE cc_config SET ouverture = '2026-11-21 09:30:00', fermeture = '2026-11-21 
 > Les heures de la base sont en **UTC**, soit l'heure de la Côte d'Ivoire.
 
 ---
+
+## Mise en ligne
+
+**Ce qu'on envoie sur le serveur** : l'archive produite par Git, sans les tests ni la
+documentation (liste dans `.gitattributes`) :
+
+```bash
+git archive --format=zip -o hackathon.zip HEAD
+```
+
+Ne partent pas non plus : `includes/config.local.php` (identifiants de votre machine),
+`assets/avatars/*` (photos de test) et `.vscode/` (ignorés par Git).
+
+**Sur le serveur :**
+
+1. Apache avec `AllowOverride All` (le `.htaccess` route `/igl/`, `/agro/`, `/mine/` et
+   protège `db/`, `includes/`, les banques de questions) et PHP 8 avec PDO MySQL et GD.
+2. Importer `db/schema.sql`, puis créer le compte MySQL à droits minimaux (section 7 du script).
+3. Copier `includes/config.local.exemple.php` en `includes/config.local.php` et y mettre
+   l'hôte, la base, ce compte MySQL et l'adresse publique du site (`url`, utilisée pour les
+   liens « mot de passe oublié »).
+4. Activer HTTPS.
+5. Créer le premier administrateur : s'inscrire, puis
+   `UPDATE etudiants SET role = 'admin' WHERE email = '…';`
+6. Régler la fenêtre d'ouverture de Code Challenge (table `cc_config`, voir plus haut) :
+   elle est large par défaut, pour les tests.
+7. Faire une sauvegarde de la base et vérifier qu'elle se restaure.
 
 ## Dépannage
 
@@ -383,4 +395,4 @@ Tests (base jetable, sans toucher aux données) : `php tests/mot_de_passe.php`.
 - `includes/securite.php` : en-têtes HTTP, origine des requêtes, limitation des essais, règles de mot de passe.
 - `includes/epreuve.php` : corrige les quiz côté serveur ; le navigateur n'envoie jamais de score.
 - `.htaccess` : bloque `.git`, `db/`, `includes/` et les banques de questions (Apache, `AllowOverride All`).
-- Avant la mise en ligne : HTTPS, compte MySQL dédié, suppression des comptes de démonstration, sauvegarde testée.
+- Avant la mise en ligne : HTTPS, compte MySQL dédié, sauvegarde testée (voir « Mise en ligne »).

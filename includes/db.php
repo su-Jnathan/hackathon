@@ -144,12 +144,21 @@ function jeu_abrege(string $nomJeu): string
  * (etudiants.filiere, jeux.filiere) ET celui de l'adresse (/agro/…).
  *
  * Ajouter une filière : voir « Ajouter une filière » dans le README.
+ *
+ * Champs : court (nom affiché), nom (complet), accroche (une phrase),
+ * description (2-3 lignes, écran de choix), icone (emblème), photo et accent
+ * (photo et couleur de la carte sur l'écran de choix ; tant que la photo
+ * manque, l'emblème s'affiche à sa place),
+ * theme (CSS des pages du site), couleur (barre du navigateur mobile).
  */
 const FILIERES = [
     'igl' => [
         'court' => 'IGL',
         'nom' => 'Ingénierie du Génie Logiciel',
         'accroche' => 'Code, affronte et vise le sommet.',
+        'description' => 'Algorithmes, code C, réseau et Linux : prouve ta logique, seul face au chrono.',
+        'photo' => 'assets/choix/igl.jpg',      // photo de l'écran de choix (voir accueil/choix.php)
+        'accent' => '#3B82F6',              // bleu électrique : couleur de la carte (écran de choix)
         'icone' => 'assets/phoenix.webp',
         'theme' => '',                       // couleurs de base de css/style.css
         'couleur' => '#1d1612',              // barre du navigateur mobile
@@ -158,6 +167,9 @@ const FILIERES = [
         'court' => 'AGRO',
         'nom' => 'Agronomie',
         'accroche' => 'Cultive tes savoirs, récolte la victoire.',
+        'description' => 'Géodynamique, biologie, bureautique : sème tes savoirs, récolte tes points.',
+        'photo' => 'assets/choix/agro.jpg',
+        'accent' => '#8CC63F',              // vert citron : couleur de la carte (écran de choix)
         'icone' => 'assets/agro/sprout.svg',
         'theme' => 'css/filieres/agro.css',
         'couleur' => '#07120a',
@@ -166,6 +178,9 @@ const FILIERES = [
         'court' => 'MINE',
         'nom' => 'Mines et Géologie',
         'accroche' => 'Creuse plus profond, grimpe plus haut.',
+        'description' => 'Roches, minéraux et grisou : descends au fond, remonte en tête.',
+        'photo' => 'assets/choix/mine.jpg',
+        'accent' => '#F59E0B',              // orange ambré : couleur de la carte (écran de choix)
         'icone' => 'assets/mine/crystal.svg',
         'theme' => 'css/filieres/mine.css',
         'couleur' => '#140e09',
