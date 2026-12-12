@@ -7,7 +7,7 @@
  * un joueur. Le tableau se met à jour tout seul toutes les 5 secondes.
  *
  * Pour nommer un administrateur :
- *     UPDATE etudiants SET role = 'admin' WHERE email = 'vous@uiya.ci';
+ *     UPDATE etudiants SET role = 'admin' WHERE email = 'jonathansidibe43@gmail.com';
  */
 
 declare(strict_types=1);

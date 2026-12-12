@@ -131,7 +131,7 @@ function page_entete(string $titre, string $description = '', array $styles = []
         <li><a href="inscription"><small>08</small>Inscription</a></li>
       <?php endif; ?>
     </ol>
-    <p class="menu__foot">Édition 2026 · 21 – 22 novembre</p>
+    <p class="menu__foot">Édition 2026 · 15 – 16 décembre</p>
   </div>
 
   <main class="page" id="main">

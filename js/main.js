@@ -10,7 +10,7 @@
 document.documentElement.classList.add('js');
 
 // À MODIFIER : date et heure de lancement du hackathon
-const EVENT_DATE = new Date('2026-11-21T09:30:00');
+const EVENT_DATE = new Date('2026-12-15T01:00:00'); // ouverture du site : mardi 15 décembre, 01:00
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = (v, min = 0, max = 1) => Math.min(max, Math.max(min, v));

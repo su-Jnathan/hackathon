@@ -2,7 +2,7 @@
 /**
  * Identifiants MySQL de CETTE installation.
  * Copier ce fichier sous le nom config.local.php (ignoré par Git) et l'adapter.
- * Le compte conseillé se crée avec la section 8 de db/schema.sql.
+ * Le compte conseillé se crée avec la section 7 de db/schema.sql.
  */
 
 declare(strict_types=1);

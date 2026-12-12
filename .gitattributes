@@ -1,8 +1,0 @@
-# Fichiers utiles à l'équipe mais pas au site en ligne :
-# « git archive » (voir « Mise en ligne » dans le README) ne les met pas
-# dans l'archive à envoyer sur le serveur.
-/tests            export-ignore
-/README.md        export-ignore
-/db/MODELE.md     export-ignore
-/.gitignore       export-ignore
-/.gitattributes   export-ignore

@@ -121,7 +121,7 @@ try {
         <li><a href="deconnexion.php"><small>10</small>Déconnexion</a></li>
       <?php endif; ?>
     </ol>
-    <p class="menu__foot">Édition 2026 · 21 – 22 novembre</p>
+    <p class="menu__foot">Édition 2026 · 15 – 16 décembre</p>
   </div>
 
   <main id="main">
@@ -175,7 +175,7 @@ try {
               <a class="btn btn--primary" href="<?= $etudiant ? 'dashboard.php' : 'inscription.php' ?>"><?= $etudiant ? 'Mon dashboard' : 'Relever le défi' ?></a>
               <div class="countdown" id="countdown">
                 <!-- À MODIFIER : dates -->
-                <p class="hero__date">21 – 22 novembre 2026</p>
+                <p class="hero__date">15 – 16 décembre 2026</p>
                 <p class="countdown__line" id="countdown-line">Lancement dans <span data-unit="days">--</span> j <span
                     data-unit="hours">--</span> h <span data-unit="minutes">--</span> min <span
                     data-unit="seconds">--</span> s</p>
@@ -228,7 +228,7 @@ try {
         <div class="row__body cols-4" data-stagger>
           <div class="cell fact" data-reveal>
             <p class="fact__label">Dates</p>
-            <p class="fact__value">21 – 22 nov. 2026</p>
+            <p class="fact__value">15 – 16 déc. 2026</p>
           </div>
           <div class="cell fact" data-reveal>
             <p class="fact__label">Durée</p>
@@ -310,20 +310,14 @@ try {
           <div class="cols-2">
             <article class="cell day" data-reveal>
               <div class="day__head">
-                <h3 class="day__title">Jour 1</h3><span class="day__date">Samedi 21 nov.</span>
+                <h3 class="day__title">Jour 1</h3><span class="day__date">Mardi 15 déc.</span>
               </div>
               <ol class="timeline">
+                <li class="is-key"><time>01:00</time>
+                  <div><strong>Ouverture du site, début des 24 h</strong><span>Les jeux s'ouvrent : silence, chacun face à son code</span></div>
+                </li>
                 <li><time>08:30</time>
-                  <div><strong>Accueil et inscription</strong><span>Enregistrement et installation en salle</span></div>
-                </li>
-                <li><time>09:30</time>
-                  <div><strong>Ouverture</strong><span>Règles du silence et des défis</span></div>
-                </li>
-                <li><time>10:30</time>
-                  <div><strong>Échauffement</strong><span>Découverte des jeux et des rivaux</span></div>
-                </li>
-                <li class="is-key"><time>11:00</time>
-                  <div><strong>Début des 24 h</strong><span>Silence : chacun face à son code</span></div>
+                  <div><strong>Accueil en salle</strong><span>Installation à ton poste, règles du silence</span></div>
                 </li>
                 <li><time>13:00</time>
                   <div><strong>Déjeuner</strong></div>
@@ -338,14 +332,14 @@ try {
             </article>
             <article class="cell day" data-reveal style="--d:.15s">
               <div class="day__head">
-                <h3 class="day__title">Jour 2</h3><span class="day__date">Dimanche 22 nov.</span>
+                <h3 class="day__title">Jour 2</h3><span class="day__date">Mercredi 16 déc.</span>
               </div>
               <ol class="timeline">
-                <li><time>08:00</time>
-                  <div><strong>Petit-déjeuner</strong><span>Point sur le classement</span></div>
+                <li class="is-key"><time>01:00</time>
+                  <div><strong>Fermeture du site, fin des 24 h</strong><span>Les scores sont figés</span></div>
                 </li>
-                <li class="is-key"><time>11:00</time>
-                  <div><strong>Fin des défis</strong><span>Les scores sont figés</span></div>
+                <li><time>09:00</time>
+                  <div><strong>Annonce des finalistes</strong><span>Les 10 premiers du classement</span></div>
                 </li>
                 <li><time>12:00</time>
                   <div><strong>Déjeuner</strong></div>

@@ -16,7 +16,7 @@ require_once __DIR__ . '/securite.php';
 $reglages = is_file(__DIR__ . '/config.local.php') ? require __DIR__ . '/config.local.php' : [];
 define('DB_HOST', (string) ($reglages['hote'] ?? '127.0.0.1'));
 define('DB_PORT', (int) ($reglages['port'] ?? 3306));
-// HACKATHON_BASE : base jetable des tests (tests/mot_de_passe.php).
+// HACKATHON_BASE : variable d'environnement facultative, pour viser une autre base (tests).
 define('DB_NAME', (string) (getenv('HACKATHON_BASE') ?: ($reglages['base'] ?? 'hackathon_uiya_l1')));
 define('DB_USER', (string) ($reglages['utilisateur'] ?? 'root'));
 define('DB_PASS', (string) ($reglages['mot_de_passe'] ?? ''));
@@ -143,7 +143,12 @@ function jeu_abrege(string $nomJeu): string
  * Filières de la compétition. Le code (clé) est celui enregistré en base
  * (etudiants.filiere, jeux.filiere) ET celui de l'adresse (/agro/…).
  *
- * Ajouter une filière : voir « Ajouter une filière » dans le README.
+ * Ajouter une filière (ex. « info ») :
+ *   1. une entrée ici, et son dossier de jeux dans FILIERES_DOSSIERS ;
+ *   2. sa page d'accueil accueil/info.php et ses images dans assets/info/ ;
+ *   3. css/filieres/info.css et un bloc body[data-filiere="info"] dans css/filieres/app.css ;
+ *   4. ses jeux dans jeux/jeu_INFO/, inscrits dans db/schema.sql avec filiere = 'info' ;
+ *   5. son code dans les règles du .htaccess (igl|agro|mine|info).
  *
  * Champs : court (nom affiché), nom (complet), accroche (une phrase),
  * description (2-3 lignes, écran de choix), icone (emblème), photo et accent

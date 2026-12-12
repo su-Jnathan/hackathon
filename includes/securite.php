@@ -57,8 +57,8 @@ function securite_entetes(): void
     header('Permissions-Policy: camera=(), microphone=(), geolocation=()');
     header(
         "Content-Security-Policy: default-src 'self'; script-src 'self'; " .
-        "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; " .
-        "font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; " .
+        "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; " .
+        "font-src 'self' https://fonts.gstatic.com; " .
         "img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; " .
         "object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
     );

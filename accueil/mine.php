@@ -81,7 +81,7 @@ require_once __DIR__ . '/../includes/auth.php';
       <li><a href="#faq"><small>07</small>FAQ</a></li>
       <li><a href="#inscription"><small>08</small>Inscription</a></li>
     </ol>
-    <p class="menu__foot">Édition 2026 · 21 – 22 novembre</p>
+    <p class="menu__foot">Édition 2026 · 15 – 16 décembre</p>
   </div>
 
   <main id="main">
@@ -112,7 +112,7 @@ require_once __DIR__ . '/../includes/auth.php';
               <a class="btn btn--primary" href="inscription.php">Je m'inscris</a>
               <div class="countdown" id="countdown">
                 <!-- À MODIFIER : dates -->
-                <p class="hero__date">21 – 22 novembre 2026</p>
+                <p class="hero__date">15 – 16 décembre 2026</p>
                 <p class="countdown__line" id="countdown-line">Lancement dans <span data-unit="days">--</span> j <span data-unit="hours">--</span> h <span data-unit="minutes">--</span> min <span data-unit="seconds">--</span> s</p>
               </div>
             </div>
@@ -154,7 +154,7 @@ require_once __DIR__ . '/../includes/auth.php';
       <div class="row">
         <div class="row__label"><p class="label" data-reveal="label"><span class="label__num">i</span><span class="label__bar"></span><span>Infos</span></p></div>
         <div class="row__body cols-4" data-stagger>
-          <div class="cell fact" data-reveal><p class="fact__label">Dates</p><p class="fact__value">21 – 22 nov. 2026</p></div>
+          <div class="cell fact" data-reveal><p class="fact__label">Dates</p><p class="fact__value">15 – 16 déc. 2026</p></div>
           <div class="cell fact" data-reveal><p class="fact__label">Durée</p><p class="fact__value">24 h en silence</p></div>
           <div class="cell fact" data-reveal><p class="fact__label">Format</p><p class="fact__value">En solo</p></div>
           <div class="cell fact" data-reveal><p class="fact__label">Lieu</p><p class="fact__value">À confirmer</p></div>
@@ -202,22 +202,20 @@ require_once __DIR__ . '/../includes/auth.php';
           </div>
           <div class="cols-2">
             <article class="cell day" data-reveal>
-              <div class="day__head"><h3 class="day__title">Jour 1</h3><span class="day__date">Samedi 21 nov.</span></div>
+              <div class="day__head"><h3 class="day__title">Jour 1</h3><span class="day__date">Mardi 15 déc.</span></div>
               <ol class="timeline">
-                <li><time>08:30</time><div><strong>Accueil et inscription</strong><span>Enregistrement et installation en salle</span></div></li>
-                <li><time>09:30</time><div><strong>Ouverture</strong><span>Règles du silence et des défis</span></div></li>
-                <li><time>10:30</time><div><strong>Préparation</strong><span>Chacun prend place, seul à son poste</span></div></li>
-                <li class="is-key"><time>11:00</time><div><strong>Début des 24 h</strong><span>Silence : la descente commence</span></div></li>
+                <li class="is-key"><time>01:00</time><div><strong>Ouverture du site, début des 24 h</strong><span>Silence : la descente commence</span></div></li>
+                <li><time>08:30</time><div><strong>Accueil en salle</strong><span>Chacun prend place, seul à son poste</span></div></li>
                 <li><time>13:00</time><div><strong>Déjeuner</strong></div></li>
                 <li><time>16:00</time><div><strong>Concentration</strong><span>Aucune aide extérieure, toi seul au fond</span></div></li>
                 <li><time>20:00</time><div><strong>Dîner &amp; nuit dans la galerie</strong></div></li>
               </ol>
             </article>
             <article class="cell day" data-reveal style="--d:.15s">
-              <div class="day__head"><h3 class="day__title">Jour 2</h3><span class="day__date">Dimanche 22 nov.</span></div>
+              <div class="day__head"><h3 class="day__title">Jour 2</h3><span class="day__date">Mercredi 16 déc.</span></div>
               <ol class="timeline">
-                <li><time>08:00</time><div><strong>Petit-déjeuner</strong><span>Point sur le classement</span></div></li>
-                <li class="is-key"><time>11:00</time><div><strong>Fin des 24 h</strong><span>Les scores sont figés</span></div></li>
+                <li class="is-key"><time>01:00</time><div><strong>Fermeture du site, fin des 24 h</strong><span>Les scores sont figés</span></div></li>
+                <li><time>09:00</time><div><strong>Annonce des finalistes</strong><span>Les meilleurs du classement</span></div></li>
                 <li><time>12:00</time><div><strong>Déjeuner</strong></div></li>
                 <li><time>13:30</time><div><strong>Finale en salle</strong><span>Les meilleurs devant les aînés</span></div></li>
                 <li><time>16:30</time><div><strong>Délibération des organisateurs</strong></div></li>
@@ -335,7 +333,7 @@ require_once __DIR__ . '/../includes/auth.php';
           </div>
           <div class="cell" data-reveal>
             <table class="board">
-              <caption class="board__status"><span class="board__dot" aria-hidden="true"></span>Ouverture du classement le 21 novembre à 11:00</caption>
+              <caption class="board__status"><span class="board__dot" aria-hidden="true"></span>Ouverture du classement le 15 décembre à 01:00</caption>
               <thead>
                 <tr><th scope="col">Rang</th><th scope="col">Étudiant</th><th scope="col">Défi</th><th scope="col" class="board__num">Points</th></tr>
               </thead>

@@ -14,11 +14,22 @@
 --  Contenu :
 --    1. Socle commun       : etudiants, jeux, scores_jeux, sécurité, demandes de mot de passe
 --    2. Mise à niveau      : colonnes et index ajoutés aux bases déjà installées
---    3. Les 5 jeux         : une ligne par jeu dans `jeux`
+--    3. Les 15 jeux        : une ligne par jeu dans `jeux` (5 par filière : IGL, AGRO, MINE)
 --    4. Vrai ou Faux       : quiz_questions, quiz_parties, quiz_reponses + 15 questions
 --    5. Code Challenge     : cc_* + 10 questions + fenêtre d'ouverture
 --    6. Vues de classement : tableau_score, top_10_finalistes, tableau_score_finale
 --    7. Compte MySQL       : facultatif, à décommenter
+--
+--  Mise en ligne (serveur Apache + PHP 8 avec PDO MySQL et GD) :
+--    1. Envoyer le projet (git archive --format=zip -o hackathon.zip HEAD) ;
+--       « AllowOverride All » doit être actif pour le .htaccess.
+--    2. Importer ce script, puis créer le compte MySQL dédié (section 7).
+--    3. Copier includes/config.local.exemple.php en includes/config.local.php :
+--       hôte, base, compte MySQL et adresse publique du site (« url »).
+--    4. Activer HTTPS.
+--    5. S'inscrire avec jonathansidibe43@gmail.com, puis le nommer administrateur :
+--         UPDATE etudiants SET role = 'admin' WHERE email = 'jonathansidibe43@gmail.com';
+--    6. Régler la fenêtre d'ouverture de Code Challenge (table cc_config, section 5).
 -- ============================================================
 
 SET NAMES utf8mb4;
@@ -585,7 +596,7 @@ CREATE TABLE IF NOT EXISTS `cc_config` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-INSERT INTO `cc_config` (`id`, `ouverture`, `fermeture`) VALUES (1, '2026-11-01 00:00:00', '2026-12-31 23:59:59')
+INSERT INTO `cc_config` (`id`, `ouverture`, `fermeture`) VALUES (1, '2026-12-15 01:00:00', '2026-12-16 01:00:00')
   ON DUPLICATE KEY UPDATE `ouverture` = VALUES(`ouverture`), `fermeture` = VALUES(`fermeture`);
 
 -- Les 10 questions de pseudocode (trous notés {1}, {2}…).
