@@ -41,3 +41,12 @@
               radial-gradient(62% 66% at 50% 56%, rgb(var(--accent-rgb) / .4), transparent 72%),
               radial-gradient(86% 84% at 50% 50%, rgb(47 125 36 / .28), transparent 76%);
 }
+
+/* ==== Textes ≥ 14 px sous 1024 px (bloc généré par textes14.py) ====
+   Sur téléphone et tablette, aucun texte lisible ne descend sous 14 px.
+   Mêmes sélecteurs que plus haut, dans le même ordre : seule la taille
+   change, et seulement sous 1024 px ; le rendu desktop reste identique. */
+@media (max-width: 1023px) {
+  .logo--agro > span { font-size: max(14px, .78em); }
+  .logo--devsquad > span { font-size: max(14px, .58em); }
+}

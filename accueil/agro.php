@@ -122,6 +122,8 @@ try {
       <?php if ($etudiant): ?>
         <li><a href="dashboard.php"><small>09</small>Mon dashboard</a></li>
         <li><a href="deconnexion.php"><small>10</small>Déconnexion</a></li>
+      <?php else: ?>
+        <li><a href="connexion.php"><small>09</small>Connexion</a></li>
       <?php endif; ?>
     </ol>
     <p class="menu__foot">DevSquad Hackathon Agro · Jeux pédagogiques solo</p>
@@ -536,6 +538,10 @@ try {
               <details>
                 <summary>Où voir ses résultats ?</summary>
                 <p>Le dashboard affiche l’état de tes jeux et tes scores. Le classement présente les résultats des joueurs.</p>
+              </details>
+              <details>
+                <summary>Suis-je surveillé pendant l'épreuve ?</summary>
+                <p>Pendant l'épreuve, les sorties de page, copier-coller et autres actions suspectes sont enregistrés et transmis à l'organisateur. END, l'assistante de surveillance, te prévient à chaque incident. Un incident est un signal à vérifier, jamais une disqualification automatique : l'organisateur décide.</p>
               </details>
             </div>
           </div>

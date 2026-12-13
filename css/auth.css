@@ -292,3 +292,33 @@
     row-gap: 2px;
   }
 }
+
+/* ---------- Téléphone (< 768 px) : champs et boutons sur toute la largeur ---------- */
+@media (max-width: 767px) {
+  .auth .form__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .auth .champ input,
+  .auth .champ select {
+    min-height: 44px;
+  }
+
+  .auth .form__actions .btn {
+    width: 100%;
+  }
+
+  .auth .panel__foot a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+/* ==== Textes ≥ 14 px sous 1024 px (bloc généré par textes14.py) ====
+   Sur téléphone et tablette, aucun texte lisible ne descend sous 14 px.
+   Mêmes sélecteurs que plus haut, dans le même ordre : seule la taille
+   change, et seulement sous 1024 px ; le rendu desktop reste identique. */
+@media (max-width: 1023px) {
+  .auth .champ .ux-erreur, .auth .champ__aide { font-size: max(14px, var(--err)); }
+}

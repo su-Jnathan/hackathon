@@ -25,5 +25,5 @@ $etudiant = auth_exiger('../../');
   <script src="agro.js"></script>
   <script src="cours-games.js"></script>
   <script src="boot.js"></script>
-</body>
+<?php surveillance_balises(auth_etudiant(), 'epreuve'); ?></body>
 </html>

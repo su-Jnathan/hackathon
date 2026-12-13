@@ -9,6 +9,7 @@ $nomComplet = htmlspecialchars($etudiant['prenoms'] . ' ' . $etudiant['nom'], EN
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="../../../assets/phoenix.webp">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Code Challenge Evolution</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Poppins:wght@400;500;600&display=swap">
@@ -73,5 +74,5 @@ $nomComplet = htmlspecialchars($etudiant['prenoms'] . ' ' . $etudiant['nom'], EN
 <script src="<?= asset('api_client.js') ?>"></script>
 <script src="<?= asset('fond.js') ?>"></script>
 <script src="<?= asset('script.js') ?>"></script>
-</body>
+<?php surveillance_balises(auth_etudiant(), 'epreuve'); ?></body>
 </html>

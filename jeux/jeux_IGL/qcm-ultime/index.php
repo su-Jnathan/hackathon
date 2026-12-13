@@ -15,6 +15,7 @@ $etudiant = auth_exiger('../../../');
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
+<link rel="icon" href="../../../assets/phoenix.webp">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <meta name="description" content="QCM ultime d'informatique : 10 questions, 7 secondes chacune.">
@@ -111,5 +112,5 @@ $etudiant = auth_exiger('../../../');
 <script src="<?= asset('../../../js/ux.js') ?>"></script>
 <script src="<?= asset('../../../js/epreuve.js') ?>"></script>
 <script src="<?= asset('hackjeu.js') ?>"></script>
-</body>
+<?php surveillance_balises(auth_etudiant(), 'epreuve'); ?></body>
 </html>

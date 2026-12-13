@@ -1,6 +1,6 @@
 /* Jeu « Galerie Grisou » : réglages et déroulé, lancés par le moteur commun mine.js. */
 Mine.init({jeu:'grisou',niveau:'Galerie n°4 · Sécurité',titre:'Galerie <em>Grisou</em>',
-lead:'Un démineur dans la mine : dégage un maximum de cases sans toucher une des 6 poches de grisou. Les chiffres indiquent les poches voisines. Ton score dépend des cases dégagées. 7 secondes en tout.',regleTemps:'7 secondes en tout',
+lead:'Un démineur dans la mine : dégage un maximum de cases sans toucher une des 6 poches de grisou. Les chiffres indiquent les poches voisines. Ton score dépend des cases dégagées. 90 secondes en tout.',regleTemps:'90 secondes en tout',dureeMs:90000,
 play(ctx){
 const N=7,B=6,SAFE=N*N-B;let cells=[],first=true,rev=0,over=false;
 ctx.arena.innerHTML='<div class="grid" id="g" style="grid-template-columns:repeat(7,1fr);max-width:460px;margin:auto"></div><p class="msg"></p>';
@@ -15,4 +15,4 @@ if(c.bomb){c.b.textContent='💥';over=true;cells.forEach(x=>{if(x.bomb)x.b.text
 c.b.textContent=c.n||'';if(c.n)c.b.style.color=COL[c.n];else nb(c).forEach(open);
 ctx.setScore(rev>=SAFE?10:Math.min(9,Math.floor(10*rev/SAFE)));
 if(rev>=SAFE&&!over){over=true;ctx.stopTimer();msg.textContent='Galerie sécurisée !';setTimeout(()=>ctx.finish(),600)}}
-ctx.timer(Mine.DUREE,()=>{over=true;ctx.finish()})}});
+ctx.timer(90000,()=>{over=true;ctx.finish()})}});

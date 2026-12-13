@@ -189,8 +189,7 @@ app_titre('Mon', 'profil', 'Votre pseudo et votre photo apparaissent dans le cla
       <h2 class="pcarte__nom">
         <?= e(profil_nom($etudiant)) ?>
         <?php if ($qualifie): ?>
-          <span class="pcarte__badge" title="Dans le top 10, qualifié pour la finale" aria-label="Qualifié pour la finale">Qualifié
-          </span>
+          <span class="pcarte__badge" title="Dans le top 10, qualifié pour la finale">Qualifié</span>
         <?php endif; ?>
       </h2>
       <p class="pcarte__identifiant">@<?= e($identifiant) ?></p>

@@ -1,9 +1,10 @@
-/* Moteur commun des jeux « Hackathon Mine » : 7 s, une seule partie, score envoyé puis classement */
+/* Moteur commun des jeux « Hackathon Mine » : temps propre à chaque jeu (cfg.dureeMs),
+   une seule partie, score envoyé puis classement */
 (() => {
   'use strict';
   const BASE = 'php/';
   const CLASSEMENT = '../../classement-direct.php';
-  const DUREE = 7000;
+  const DUREE = 7000; // durée par défaut ; chaque jeu donne la sienne (cfg.dureeMs)
   const MAX = 10;
   const RANGS = [[2,'Apprenti mineur'],[5,'Mineur de fond'],[8,'Chef de galerie'],[10,'Maître géologue']];
 
@@ -24,6 +25,11 @@
       const flag = 'mine-joue-' + jeu;
       const app = $('#app');
       let actif = false, fini = false, score = 0, local = false, timerRaf = 0;
+      const dureeJeu = Number(cfg.dureeMs) || DUREE;
+      // Moins d'une minute : « 14.3 » ; au-delà : « 1:30 ».
+      const horloge = (ms) => (ms >= 60000
+        ? `${Math.floor(ms / 60000)}:${String(Math.floor((ms % 60000) / 1000)).padStart(2, '0')}`
+        : (ms / 1000).toFixed(1));
 
       app.innerHTML = `
         <span class="tag">${cfg.niveau}</span>
@@ -37,7 +43,7 @@
         <div class="card" id="intro"><button class="btn" id="go">Descendre dans la mine</button><p class="notice" id="note"></p></div>
         <div class="card hidden" id="stage">
           <div class="fuse" id="fuse"><i id="fuse-bar"></i></div>
-          <div class="clock"><span>${cfg.libelleTemps || 'Temps restant'}</span><b id="clock">7.0</b><span class="sc">Points <b id="pts">0</b>/${MAX}</span></div>
+          <div class="clock"><span>${cfg.libelleTemps || 'Temps restant'}</span><b id="clock">${horloge(dureeJeu)}</b><span class="sc">Points <b id="pts">0</b>/${MAX}</span></div>
           <div id="arena"></div>
         </div>
         <div class="card end hidden" id="end"></div>`;
@@ -61,8 +67,8 @@
           const tick = (now) => {
             const left = Math.max(0, ms - (now - t0));
             bar.style.transform = `scaleX(${left / ms})`;
-            clock.textContent = (left / 1000).toFixed(1);
-            fuse.classList.toggle('hot', left < 1500);
+            clock.textContent = horloge(left);
+            fuse.classList.toggle('hot', left < Math.min(5000, ms * 0.2)); // les dernières secondes
             if (left <= 0) { if (actif && !fini) onExpire(); return; }
             timerRaf = requestAnimationFrame(tick);
           };

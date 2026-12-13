@@ -80,6 +80,7 @@ require_once __DIR__ . '/../includes/auth.php';
       <li><a href="#prix"><small>06</small>Prix</a></li>
       <li><a href="#faq"><small>07</small>FAQ</a></li>
       <li><a href="#inscription"><small>08</small>Inscription</a></li>
+      <li><a href="connexion.php"><small>09</small>Connexion</a></li>
     </ol>
     <p class="menu__foot">Édition 2026 · 15 – 16 décembre</p>
   </div>
@@ -260,7 +261,7 @@ require_once __DIR__ . '/../includes/auth.php';
               <span class="line"><span>Descends à la mine,</span></span>
               <span class="line"><span><em>marquez des points</em></span></span>
             </h2>
-            <p class="lead" data-reveal style="--d:.2s">Cinq épreuves sur la mine et la géologie, à jouer seul, dans le silence. Chaque jeu dure 7 secondes, ne se joue qu'une seule fois, et ton score file directement au classement.</p>
+            <p class="lead" data-reveal style="--d:.2s">Cinq épreuves sur la mine et la géologie, à jouer seul, dans le silence. Chaque jeu se joue contre la montre, une seule fois, et ton score file directement au classement.</p>
           </div>
           <div class="cols-3" data-stagger style="row-gap:20px">
             <div class="cell" data-reveal>
@@ -296,7 +297,7 @@ require_once __DIR__ . '/../includes/auth.php';
             <div class="cell" data-reveal>
               <article class="game">
                 <div class="game__top">
-                  <span class="game__pts">10 pts · 7 s</span>
+                  <span class="game__pts">10 pts · 90 s</span>
                 </div>
                 <h3>Galerie Grisou</h3>
                 <p>Un démineur dans la mine : dégage un maximum de cases sans toucher une poche de grisou.</p>
@@ -306,7 +307,7 @@ require_once __DIR__ . '/../includes/auth.php';
             <div class="cell" data-reveal>
               <article class="game">
                 <div class="game__top">
-                  <span class="game__pts">10 pts · 7 s</span>
+                  <span class="game__pts">10 pts · 45 s</span>
                 </div>
                 <h3>Fouille au filon</h3>
                 <p>Un maximum de coups de pioche pour déterrer or et diamants cachés dans la roche.</p>
@@ -429,6 +430,10 @@ require_once __DIR__ . '/../includes/auth.php';
               <details>
                 <summary>Puis-je rejouer un défi ?</summary>
                 <p>Non : chaque jeu ne se joue qu'une fois et ton score est définitif. Prépare-toi bien.</p>
+              </details>
+              <details>
+                <summary>Suis-je surveillé pendant l'épreuve ?</summary>
+                <p>Pendant l'épreuve, les sorties de page, copier-coller et autres actions suspectes sont enregistrés et transmis à l'organisateur. END, l'assistante de surveillance, te prévient à chaque incident. Un incident est un signal à vérifier, jamais une disqualification automatique : l'organisateur décide.</p>
               </details>
             </div>
           </div>

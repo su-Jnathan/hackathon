@@ -432,3 +432,29 @@ a.adm-filtre {
   border-color: var(--orange);
   color: var(--orange);
 }
+
+/* ---------- Téléphone (< 768 px) : zones tactiles de 44 px ---------- */
+@media (max-width: 767px) {
+  .adm-filtre,
+  .adm-btn {
+    min-height: 44px;
+  }
+}
+
+/* ==== Textes ≥ 14 px sous 1024 px (bloc généré par textes14.py) ====
+   Sur téléphone et tablette, aucun texte lisible ne descend sous 14 px.
+   Mêmes sélecteurs que plus haut, dans le même ordre : seule la taille
+   change, et seulement sous 1024 px ; le rendu desktop reste identique. */
+@media (max-width: 1023px) {
+  .tdb-direct { font-size: 14px; }
+  .adm-live__titre { font-size: 14px; }
+  .adm-live__nb { font-size: 14px; }
+  .adm-live__vide { font-size: 14px; }
+  .adm-filtre { font-size: 14px; }
+  .adm-recherche { font-size: 14px; }
+  .adm-table { font-size: 14px; }
+  .adm-table th { font-size: 14px; }
+  .adm-sous { font-size: 14px; }
+  .adm-tag { font-size: 14px; }
+  .adm-btn { font-size: 14px; }
+}

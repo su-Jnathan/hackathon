@@ -37,7 +37,7 @@ html {
 
   display: flex;
   flex-direction: column;
-  min-height: 100vh;
+  min-height: 100vh; min-height: 100dvh;
   min-height: 100svh;
   font-size: 17px;
   background: var(--paper);
@@ -660,4 +660,50 @@ html {
   .qconfetti { display: none !important; }
   .qprogress > span { transition: none !important; }
   .qbtn, .qanswer, .qprogress > span, .qconfetti { transition: none !important; }
+}
+
+/* Téléphone (< 768 px) : zones tactiles de 44 px */
+@media (max-width: 767px) {
+  .qsound { min-width: 44px; min-height: 44px; padding-inline: 12px; }
+  .qsound__label { display: inline; }             /* sans icône, le libellé « Son » reste visible */
+  .qhead__back { display: inline-flex; align-items: center; min-height: 44px; }
+}
+
+/* ==== Textes ≥ 14 px sous 1024 px (bloc généré par textes14.py) ====
+   Sur téléphone et tablette, aucun texte lisible ne descend sous 14 px.
+   Mêmes sélecteurs que plus haut, dans le même ordre : seule la taille
+   change, et seulement sous 1024 px ; le rendu desktop reste identique. */
+@media (max-width: 1023px) {
+  .qhead__tag { font-size: 14px; }
+  .qsound { font-size: 14px; }
+  .qhead__back { font-size: 14px; }
+  .qtitle__or { font-size: max(14px, 0.14em); }
+  .qfacts span { font-size: 14px; }
+  .qhome__hint { font-size: 14px; }
+  .qkey, .qgame__hint kbd, .qanswer kbd { font-size: 14px; }
+  .qform__kicker { font-size: 14px; }
+  .qform__legal { font-size: 14px; }
+  .qslash { font-size: 14px; }
+  .qgame__theme { font-size: 14px; }
+  .qscore__max { font-size: 14px; }
+  .qscore__label { font-size: 14px; }
+  .qcombo { font-size: 14px; }
+  .qtimer__head { font-size: 14px; }
+  .qchip { font-size: 14px; }
+  .qanswer kbd { font-size: 14px; }
+  .qfeedback__answer { font-size: 14px; }
+  .qfeedback__time { font-size: 14px; }
+  .qgame__hint { font-size: 14px; }
+  .qresult__stats span { font-size: 14px; }
+  .qresult__saved { font-size: 14px; }
+  .qrecap__head h3 span { font-size: 14px; }
+  .qrecap__head p { font-size: 14px; }
+  .qrecap__meta { font-size: 14px; }
+  .qrecap__exp { font-size: 14px; }
+  .qrecap__status { font-size: 14px; }
+  .qfoot { font-size: 14px; }
+  @media (max-width: 560px) { .qhead__back { font-size: 14px; } }
+  @media (max-width: 560px) { .qresult__stats span { font-size: 14px; } }
+  @media (max-width: 560px) { .qrecap__exp { font-size: 14px; } }
+  @media (max-width: 560px) { .qrecap__status { font-size: 14px; } }
 }

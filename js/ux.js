@@ -131,6 +131,29 @@ window.Ux = (() => {
     });
   });
 
+  /* ---------- Menu burger de l'application (téléphone, < 768 px) ---------- */
+  const lateral = document.querySelector('.lateral');
+  const boutonMenu = document.getElementById('lateral-menu-btn');
+  if (lateral && boutonMenu) {
+    const basculer = (ouvert) => {
+      lateral.classList.toggle('is-ouvert', ouvert);
+      boutonMenu.setAttribute('aria-expanded', String(ouvert));
+      boutonMenu.textContent = ouvert ? 'Fermer' : 'Menu';
+    };
+    boutonMenu.addEventListener('click', () => basculer(!lateral.classList.contains('is-ouvert')));
+    document.addEventListener('keydown', (evenement) => {
+      if (evenement.key === 'Escape' && lateral.classList.contains('is-ouvert')) {
+        basculer(false);
+        boutonMenu.focus();
+      }
+    });
+    // Un lien choisi ferme le menu ; repasser en grand écran aussi.
+    lateral.querySelectorAll('.lateral__liens a').forEach((lien) => lien.addEventListener('click', () => basculer(false)));
+    window.matchMedia('(min-width: 768px)').addEventListener('change', (requete) => {
+      if (requete.matches) basculer(false);
+    });
+  }
+
   /* ---------- Annonce discrète pour les lecteurs d'écran ---------- */
   let zoneAnnonce = null;
   function annoncer(texte) {

@@ -2,7 +2,7 @@
 :root{--bg:#0e0a07;--stone:#1b140e;--stone2:#251a11;--text:#f3ece4;--muted:#b0a193;--line:#3b2b1c;--amber:#f7a928;--accent:#f77d27;--ok:#6ee7a0;--ko:#f87171;--display:"Black Ops One",Impact,sans-serif;--sans:"Poppins",system-ui,sans-serif;--mx:50vw;--my:20vh}
 *{box-sizing:border-box;margin:0}
 html{background:var(--bg)}
-body{min-height:100vh;color:var(--text);font-family:var(--sans);padding:0 16px 60px;position:relative;overflow-x:hidden;
+body{min-height:100vh; min-height:100dvh;color:var(--text);font-family:var(--sans);padding:0 16px 60px;position:relative;overflow-x:hidden;
  background:
   radial-gradient(420px 420px at var(--mx) var(--my),rgba(247,169,40,.16),transparent 70%),
   repeating-linear-gradient(180deg,#17100b 0 70px,#1d140d 70px 118px,#130d08 118px 190px,#201710 190px 214px,#150f0a 214px 300px,#1a120c 300px 322px)}
@@ -47,3 +47,16 @@ h1 em{color:var(--accent);font-style:normal}
 .end{text-align:center}.end .big{font-family:var(--display);font-size:3.6rem;color:var(--amber);line-height:1;margin:10px 0}
 .end .rank{font-size:1.05rem;color:var(--text);margin-bottom:6px}
 .hidden{display:none!important}
+
+/* Téléphone (< 768 px) : lien de retour de 44 px de haut */
+@media(max-width:767px){.top a{display:inline-flex;align-items:center;min-height:44px}}
+
+/* ==== Textes ≥ 14 px sous 1024 px (bloc généré par textes14.py) ====
+   Sur téléphone et tablette, aucun texte lisible ne descend sous 14 px.
+   Mêmes sélecteurs que plus haut, dans le même ordre : seule la taille
+   change, et seulement sous 1024 px ; le rendu desktop reste identique. */
+@media (max-width: 1023px) {
+  .brand i { font-size: 14px; }
+  .tag { font-size: 14px; }
+  .q-cat { font-size: 14px; }
+}

@@ -12,6 +12,7 @@ require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/formulaire.php';
 require_once __DIR__ . '/espace.php';
 require_once __DIR__ . '/chargement.php';
+require_once __DIR__ . '/surveillance.php';
 
 /** Au-delà de ce délai sans requête, un joueur n'est plus « en ligne ». */
 const AUTH_PRESENCE_MINUTES = 5;
@@ -70,13 +71,25 @@ function auth_etudiant(): ?array
     }
 
     try {
-        $stmt = db()->prepare(
-            'SELECT id_etudiant, nom, prenoms, pseudo, avatar, email, filiere, role,
-                    statut_competition, banni, derniere_activite, mot_de_passe
-             FROM etudiants WHERE id_etudiant = ? LIMIT 1'
-        );
-        $stmt->execute([$id]);
-        $etudiant = $stmt->fetch() ?: null;
+        $colonnes = 'id_etudiant, nom, prenoms, pseudo, avatar, email, filiere, role,
+                     statut_competition, banni, derniere_activite, mot_de_passe';
+        try {
+            $stmt = db()->prepare("SELECT $colonnes, en_pause, reglement_accepte_le FROM etudiants WHERE id_etudiant = ? LIMIT 1");
+            $stmt->execute([$id]);
+            $etudiant = $stmt->fetch() ?: null;
+        } catch (PDOException $e) {
+            // Base pas encore mise à niveau (colonnes de la surveillance absentes) :
+            // le site reste ouvert, sans pause ni règlement à accepter.
+            if ($e->getCode() !== '42S22') {
+                throw $e;
+            }
+            $stmt = db()->prepare("SELECT $colonnes FROM etudiants WHERE id_etudiant = ? LIMIT 1");
+            $stmt->execute([$id]);
+            $etudiant = $stmt->fetch() ?: null;
+            if ($etudiant !== null) {
+                $etudiant += ['en_pause' => 0, 'reglement_accepte_le' => 'non surveillé'];
+            }
+        }
         if ($etudiant !== null) {
             $etudiant['filiere'] = strtolower((string) $etudiant['filiere']);
         }
@@ -104,6 +117,13 @@ function auth_etudiant(): ?array
             $maj = db()->prepare('UPDATE etudiants SET derniere_activite = UTC_TIMESTAMP() WHERE id_etudiant = ?');
             $maj->execute([$id]);
         }
+
+        // Surveillance : IP, navigateur, sessions simultanées. Si le compte a
+        // été ouvert sur un autre appareil depuis, CETTE session est fermée.
+        if ($etudiant !== null && !surveillance_controler_session($etudiant)) {
+            $etudiant = null;
+            flash_poser('info', 'Votre compte a été ouvert sur un autre appareil : cette session a été fermée.');
+        }
     } catch (PDOException $e) {
         error_log('[auth] ' . $e->getMessage());
         $etudiant = null;
@@ -114,7 +134,39 @@ function auth_etudiant(): ?array
         unset($_SESSION['id_etudiant'], $_SESSION['empreinte']);
     }
 
+    if ($etudiant !== null) {
+        auth_bloquer_partie($etudiant);
+    }
+
     return $etudiant;
+}
+
+/**
+ * Appel d'API d'un jeu (requête autre que GET dans le dossier jeux/) :
+ * refusé si la session est en pause ou si le règlement de surveillance
+ * n'a pas été accepté. Les pages des jeux, elles, sont gardées par
+ * auth_exiger(). Les administrateurs (aperçu) ne sont pas concernés.
+ */
+function auth_bloquer_partie(array $etudiant): void
+{
+    // Jeu d'une autre filière : c'est le jeu lui-même qui refuse, avec son message.
+    $filiereJeu = filiere_du_script();
+    if (PHP_SAPI === 'cli' || ($etudiant['role'] ?? 'joueur') === 'admin' || $filiereJeu === null
+        || $filiereJeu !== ($etudiant['filiere'] ?? null)
+        || strtoupper((string) ($_SERVER['REQUEST_METHOD'] ?? 'GET')) === 'GET') {
+        return;
+    }
+    $message = (int) ($etudiant['en_pause'] ?? 0) === 1
+        ? 'Votre session est en pause : l’organisation va vous contacter.'
+        : (($etudiant['reglement_accepte_le'] ?? null) === null ? 'Acceptez d’abord le règlement de l’épreuve.' : '');
+    if ($message === '') {
+        return;
+    }
+    http_response_code(423);
+    header('Content-Type: application/json; charset=utf-8');
+    header('Cache-Control: no-store');
+    echo json_encode(['ok' => false, 'success' => false, 'message' => $message, 'error' => $message], JSON_UNESCAPED_UNICODE);
+    exit;
 }
 
 /** Identifiant de l'étudiant connecté, ou null. */
@@ -141,6 +193,7 @@ function auth_connecter(int $idEtudiant): void
 function auth_deconnecter(): void
 {
     auth_session();
+    surveillance_fin_session();
     $_SESSION = [];
 
     if (ini_get('session.use_cookies')) {
@@ -167,6 +220,20 @@ function auth_exiger(string $racine = ''): array
         if (!auth_filiere_autorisee($etudiant, true)) {
             header('Location: ' . $racine . 'dashboard.php');
             exit;
+        }
+
+        // Page d'un jeu : session en pause → tableau de bord ; règlement de
+        // surveillance pas encore accepté → page du règlement d'abord.
+        if (filiere_du_script() !== null && ($etudiant['role'] ?? 'joueur') !== 'admin') {
+            if ((int) ($etudiant['en_pause'] ?? 0) === 1) {
+                flash_poser('erreur', 'Votre session est en pause : l’organisation va vous contacter.');
+                header('Location: ' . $racine . 'dashboard.php');
+                exit;
+            }
+            if (($etudiant['reglement_accepte_le'] ?? null) === null) {
+                header('Location: ' . $racine . 'reglement.php?suite=' . rawurlencode((string) ($_SERVER['REQUEST_URI'] ?? '')));
+                exit;
+            }
         }
 
         return $etudiant;

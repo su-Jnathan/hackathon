@@ -47,3 +47,11 @@
 
 /* Ici la case centrale affiche le score : elle reste visible partout. */
 @media (max-width: 360px) { .streak { display: block; } }
+
+/* ==== Textes ≥ 14 px sous 1024 px (bloc généré par textes14.py) ====
+   Sur téléphone et tablette, aucun texte lisible ne descend sous 14 px.
+   Mêmes sélecteurs que plus haut, dans le même ordre : seule la taille
+   change, et seulement sous 1024 px ; le rendu desktop reste identique. */
+@media (max-width: 1023px) {
+  .corrections li { font-size: max(14px, clamp(.78rem, .6vw + .6rem, .92rem)); }
+}

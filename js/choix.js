@@ -27,8 +27,13 @@
     });
   });
 
-  // Retour arrière (page servie depuis le cache) : plus aucune carte choisie.
+  // Retour arrière (page servie depuis le cache) : plus aucune carte choisie,
+  // ni carte restée « au focus » après le toucher.
   window.addEventListener('pageshow', () => {
     cartes.forEach((carte) => carte.classList.remove('is-choisie'));
+    if (cartes.includes(document.activeElement)) document.activeElement.blur();
   });
+
+  // Safari iOS n'applique :active au toucher que si la page écoute touchstart.
+  document.addEventListener('touchstart', () => {}, { passive: true });
 })();

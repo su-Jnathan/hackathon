@@ -24,6 +24,21 @@ $avecIntro = !isset($_GET['choix']);
  * Photo : celle de FILIERES['…']['photo'] si le fichier existe ; sinon,
  * provisoirement, l'emblème de la filière (phénix, pousse, cristaux).
  */
+/**
+ * srcset d'une image matricielle : si une version légère « nom-420.ext »
+ * existe à côté (assets/phoenix-420.webp), le téléphone la charge à la place
+ * de la grande. Les SVG n'en ont pas besoin.
+ */
+function srcset_leger(string $chemin): string
+{
+    $leger = preg_replace('/\.(webp|jpe?g|png)$/i', '-420.$1', $chemin);
+    if ($leger === $chemin || !is_file(dirname(__DIR__) . '/' . $leger)) {
+        return '';
+    }
+    [$largeur] = getimagesize(dirname(__DIR__) . '/' . $chemin) ?: [0];
+    return asset($leger) . ' 420w' . ($largeur > 420 ? ', ' . asset($chemin) . ' ' . $largeur . 'w' : '');
+}
+
 $cartes = [];
 foreach (FILIERES as $slug => $infos) {
     $photo = (string) ($infos['photo'] ?? '');
@@ -37,6 +52,7 @@ foreach (FILIERES as $slug => $infos) {
         'photo' => $aPhoto,
         'embleme' => $infos['icone'],
         'accent' => $infos['accent'] ?? '#8CC63F',
+        'srcset' => srcset_leger($aPhoto ? $photo : $infos['icone']),
     ];
 }
 ?>
@@ -106,6 +122,10 @@ foreach (FILIERES as $slug => $infos) {
               <span class="carte__voile" aria-hidden="true"></span>
               <img class="carte__image"
                 src="<?= e(asset($carte['image'])) ?>"
+                <?php if ($carte['srcset'] !== ''): ?>
+                srcset="<?= e($carte['srcset']) ?>"
+                sizes="(max-width: 767px) 60vw, (max-width: 1023px) 25vw, 849px"
+                <?php endif; ?>
                 alt="<?= e($carte['photo'] ? 'Étudiants de la filière ' . $carte['complet'] : 'Emblème de la filière ' . $carte['complet']) ?>"
                 loading="lazy" decoding="async" width="600" height="800">
               <?php if (!$carte['photo']): ?>
@@ -124,6 +144,13 @@ foreach (FILIERES as $slug => $infos) {
         </li>
       <?php endforeach; ?>
     </ul>
+
+    <?php if ($memo !== null): ?>
+      <!-- Téléphone : « continuer » devient un bouton collé en bas de l'écran (css/choix.css) -->
+      <a class="choix__suite" href="<?= e($memo) ?>/" style="--accent: <?= e(filiere_info($memo, 'accent')) ?>">
+        Continuer en <?= e(filiere_nom($memo)) ?>
+      </a>
+    <?php endif; ?>
 
     <!-- ===== Pied de page ===== -->
     <footer class="choix__pied">

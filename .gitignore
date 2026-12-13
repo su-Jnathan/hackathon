@@ -12,3 +12,6 @@ db.opt
 
 # Identifiants MySQL propres à l'installation
 includes/config.local.php
+
+# Archives de déploiement (git archive … -o hackathon.zip) : jamais versionnées
+*.zip

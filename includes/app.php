@@ -110,12 +110,19 @@ function app_entete(string $titre, string $actif = '', array $styles = [], strin
     $photo = $etudiant ? profil_avatar($etudiant) : null;
     $filiere = filiere_courante() ?? 'igl';
     $marque = filiere_nom($filiere) . ' PLAY';
+    // Page servie plus bas que la racine de l'espace (/igl/admin/surveillance) :
+    // <base> garde valables les liens relatifs (css/…, jeux, profil…).
+    $chemin = (string) strtok(espace_page(), '?');
+    $base = str_contains($chemin, '/') ? espace_url($filiere) : null;
     ?><!DOCTYPE html>
 <html lang="fr">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <?php if ($base !== null): ?>
+  <base href="<?= e($base) ?>">
+  <?php endif; ?>
   <title><?= e($titre) ?> — <?= e($marque) ?></title>
   <meta name="theme-color" content="#0a0a0a">
   <link rel="icon" href="<?= e(asset(filiere_info($filiere, 'icone'))) ?>">
@@ -137,7 +144,7 @@ function app_entete(string $titre, string $actif = '', array $styles = [], strin
 
 <body data-filiere="<?= e($filiere) ?>">
   <?php chargement_ecran($filiere); ?>
-  <a class="sr-only" href="#contenu">Aller au contenu</a>
+  <a class="sr-only" href="<?= e($base !== null ? $chemin : '') ?>#contenu">Aller au contenu</a>
 
   <div class="app">
 
@@ -149,6 +156,11 @@ function app_entete(string $titre, string $actif = '', array $styles = [], strin
         <span class="logo__texte"><?= e(filiere_nom($filiere)) ?> <span>PLAY</span></span>
       </a>
 
+      <!-- Téléphone (< 768 px) : les liens passent dans un menu burger (js/ux.js) -->
+      <button class="lateral__menu-btn" id="lateral-menu-btn" type="button" aria-controls="lateral-liens"
+        aria-expanded="false">Menu</button>
+
+      <div class="lateral__liens" id="lateral-liens">
       <nav aria-label="Navigation principale">
         <ul class="menu">
           <?php foreach (APP_MENU as $cle => [$libelle, $lien]): ?>
@@ -172,6 +184,16 @@ function app_entete(string $titre, string $actif = '', array $styles = [], strin
                 <span>Jeux des filières</span>
               </a>
             </li>
+            <?php if (surveillance_est_organisateur($etudiant)): ?>
+            <?php $rouges = surveillance_nombre_rouges(); ?>
+            <li>
+              <a class="menu__lien<?= $actif === 'surveillance' ? ' is-actif' : '' ?>" href="admin/surveillance"
+                <?= $actif === 'surveillance' ? ' aria-current="page"' : '' ?>>
+                <span>Surveillance</span>
+                <b class="menu__badge" id="menu-surveillance" title="Joueurs signalés : 3 incidents ou plus, ou score au rouge"<?= $rouges === 0 ? ' hidden' : '' ?>><?= $rouges ?></b>
+              </a>
+            </li>
+            <?php endif; ?>
             <?php $enAttente = demandes_en_attente(); ?>
             <li>
               <a class="menu__lien<?= $actif === 'demandes' ? ' is-actif' : '' ?>" href="admin-demandes.php"
@@ -216,6 +238,7 @@ function app_entete(string $titre, string $actif = '', array $styles = [], strin
           </span>
         </a>
       <?php endif; ?>
+      </div>
     </aside>
 
     <!-- ===== Colonne centrale ===== -->
@@ -239,6 +262,8 @@ function app_pied(array $scripts = []): void
     ?>
   </div>
 
+  <?php // Mascotte de surveillance (joueurs seulement) ; accueil sur le dashboard.
+  surveillance_balises(auth_etudiant(), 'tableau', basename((string) ($_SERVER['SCRIPT_NAME'] ?? '')) === 'dashboard.php'); ?>
   <script src="<?= asset('js/ux.js') ?>" defer></script>
   <?php foreach ($scripts as $script): ?>
   <script src="<?= e(asset($script)) ?>" defer></script>

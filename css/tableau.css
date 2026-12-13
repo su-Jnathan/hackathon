@@ -333,3 +333,19 @@ a.tdb-filtre {
   display: inline-block;
   text-decoration: none;
 }
+
+/* ---------- Téléphone (< 768 px) : zones tactiles de 44 px ---------- */
+@media (max-width: 767px) {
+  .tdb-filtre {
+    min-height: 44px;
+  }
+}
+
+/* ==== Textes ≥ 14 px sous 1024 px (bloc généré par textes14.py) ====
+   Sur téléphone et tablette, aucun texte lisible ne descend sous 14 px.
+   Mêmes sélecteurs que plus haut, dans le même ordre : seule la taille
+   change, et seulement sous 1024 px ; le rendu desktop reste identique. */
+@media (max-width: 1023px) {
+  .tdb-table thead th { font-size: 14px; }
+  .tdb-coupe span { font-size: 14px; }
+}

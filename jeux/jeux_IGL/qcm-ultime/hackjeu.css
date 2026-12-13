@@ -475,3 +475,23 @@ html.temporarily-hidden body > *:not(#capture-shield) {
 /* Lien de retour vers le site (page d'accueil du jeu). */
 .lien-retour { color: #ff9447; text-decoration: none; border-bottom: 1px solid rgba(255, 148, 71, .4); }
 .lien-retour:hover { color: #ffb066; border-bottom-color: #ffb066; }
+
+/* ==== Textes ≥ 14 px sous 1024 px (bloc généré par textes14.py) ====
+   Sur téléphone et tablette, aucun texte lisible ne descend sous 14 px.
+   Mêmes sélecteurs que plus haut, dans le même ordre : seule la taille
+   change, et seulement sous 1024 px ; le rendu desktop reste identique. */
+@media (max-width: 1023px) {
+  .statusbar { font-size: 14px; }
+  .badge { font-size: max(14px, clamp(.58rem, 1.6vw, .72rem)); }
+  .boot { font-size: max(14px, clamp(.64rem, 1.6vw, .76rem)); }
+  .subtitle { font-size: max(14px, clamp(.86rem, 1.2vw + .5rem, 1.15rem)); }
+  .neon-btn { font-size: max(14px, clamp(.82rem, 1vw + .55rem, 1rem)); }
+  .hint { font-size: 14px; }
+  kbd { font-size: 14px; }
+  .progress-text em { font-size: max(14px, .7em); }
+  .streak { font-size: max(14px, clamp(.6rem, 1.4vw, .74rem)); }
+  .q-category { font-size: max(14px, clamp(.6rem, 1.4vw, .72rem)); }
+  .score-total { font-size: max(14px, .4em); }
+  .rank { font-size: max(14px, clamp(.66rem, 1.6vw, .8rem)); }
+  @media (max-width: 600px) { .statusbar { font-size: 14px; } }
+}

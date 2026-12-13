@@ -682,3 +682,32 @@ html.is-intro { overflow: hidden; }
 /* « Changer de filière » : lien discret du pied de page. */
 .footer__changer { flex-basis: 100%; font-size: 0.85rem; color: var(--faint); text-decoration: underline; text-underline-offset: 3px; }
 .footer__changer:hover { color: var(--accent); }
+
+/* ---------- Téléphone (< 768 px) : menu burger et zones tactiles ---------- */
+@media (max-width: 767px) {
+  /* Connexion, inscription, profil… passent dans le menu (bouton « Menu »). */
+  .nav__actions { display: none; }
+  .menu-btn {
+    display: grid; width: auto; min-width: 64px; height: 44px; margin-left: auto; margin-right: -8px; padding: 0 8px;
+    font-family: var(--sans); font-size: 15px; font-weight: 600; letter-spacing: 0.04em;
+  }
+  .nav .logo, .menu__top .logo, .footer .logo { min-height: 44px; justify-content: center; }
+  .menu__close { min-width: 44px; min-height: 44px; }
+  .menu__list a { min-height: 44px; align-items: center; }
+  .link-arrow { min-height: 44px; }
+  .socials a { min-width: 44px; height: 44px; }
+  .footer__links a, .footer__changer { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
+}
+/* Tablette (< 1024 px) : le bouton « Menu » est visible, son libellé reste lisible. */
+@media (max-width: 1023px) {
+  .menu-btn { font-family: var(--sans); font-size: 15px; font-weight: 600; }
+}
+
+/* ==== Textes ≥ 14 px sous 1024 px (bloc généré par textes14.py) ====
+   Sur téléphone et tablette, aucun texte lisible ne descend sous 14 px.
+   Mêmes sélecteurs que plus haut, dans le même ordre : seule la taille
+   change, et seulement sous 1024 px ; le rendu desktop reste identique. */
+@media (max-width: 1023px) {
+  @media (max-width: 699px) { .prize .prize__rank { font-size: 14px; } }
+  .footer__changer { font-size: 14px; }
+}

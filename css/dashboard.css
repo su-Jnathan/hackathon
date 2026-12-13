@@ -66,7 +66,7 @@ video {
 }
 
 body {
-  min-height: 100vh;
+  min-height: 100vh; min-height: 100dvh;
   padding: 0;
   display: grid;
   place-items: stretch;
@@ -241,6 +241,17 @@ svg {
   border-radius: 0 3px 3px 0;
   background: var(--orange);
   box-shadow: 0 0 10px rgb(var(--orange-rgb) / 0.8);
+}
+
+/* Enveloppe des liens : sans effet sur grand écran (ses enfants restent
+   ceux de la barre latérale), panneau déroulant sur téléphone. */
+.lateral__liens {
+  display: contents;
+}
+
+/* Bouton « Menu » : téléphone seulement */
+.lateral__menu-btn {
+  display: none;
 }
 
 /* Second groupe, plus discret */
@@ -796,118 +807,108 @@ svg {
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   body {
     padding: 0;
     place-items: stretch;
   }
 
   .app {
+    --barre-app: 60px;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: minmax(0, 1fr) auto;
+    grid-template-rows: auto minmax(0, 1fr);
     min-height: 0;
   }
 
   .centre {
-    order: 1;
     overflow-y: auto;
     padding: 14px;
   }
 
-  /* La barre latérale devient une barre d'icônes en bas */
+  /* La barre latérale devient une barre haute : logo à gauche, « Menu » à droite */
   .lateral {
-    order: 2;
+    position: relative;
+    z-index: 30;
     flex-direction: row;
     align-items: center;
-    justify-content: space-around;
-    gap: 0;
-    padding: 6px 4px;
+    justify-content: space-between;
+    gap: 12px;
+    height: var(--barre-app);
+    padding: 0 14px;
     border-right: 0;
-    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
     background: #0d0d0d;
   }
 
-  /* Texte masqué à l'écran mais lu par les lecteurs d'écran */
-  .logo__texte,
-  .lateral .menu__lien span {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-
-  /* La carte du joueur fait double emploi avec l'icône Profil */
-  .joueur {
-    display: none;
-  }
-
-  .lateral nav,
-  .lateral .menu {
-    display: flex;
-    flex: 1 1 0;
-    min-width: 0;
-    width: auto;
-    margin: 0;
-  }
-
-  .lateral nav:first-of-type {
-    flex-grow: 4;
-  }
-
-  .lateral nav.menu--secondaire {
-    flex-grow: 3;
-  }
-
-  .menu {
-    flex-direction: row;
-    gap: 0;
-    justify-content: space-around;
-  }
-
-  .menu > li,
-  .menu--secondaire > * {
-    flex: 1 1 0;
-    min-width: 0;
-  }
-
   .logo {
-    flex: none;
-    position: relative;
-    padding: 9px;
-  }
-
-  .menu__lien {
-    flex-direction: column;
-    justify-content: center;
-    width: 100%;
-    max-width: 46px;
-    height: 46px;
-    margin-inline: auto;
+    min-height: 44px;
     padding: 0;
   }
 
-  .menu__badge {
-    position: absolute;
-    top: 3px;
-    right: 2px;
+  .logo__phenix {
+    width: 34px;
   }
 
-  .menu__lien.is-actif::before {
-    top: auto;
-    left: 50%;
-    bottom: 4px;
-    translate: -50% 0;
-    width: 16px;
-    height: 3px;
-    border-radius: 3px;
+  .lateral__menu-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 88px;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: var(--r-element);
+    background: none;
+    color: var(--blanc, #ffffff);
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .lateral__menu-btn[aria-expanded="true"] {
+    border-color: var(--orange);
+    color: var(--orange);
+  }
+
+  /* Panneau des liens : fermé par défaut, plein écran sous la barre haute */
+  .lateral__liens {
+    position: fixed;
+    inset: var(--barre-app) 0 0 0;
+    display: none;
+    flex-direction: column;
+    gap: 18px;
+    padding: 16px 14px calc(16px + env(safe-area-inset-bottom, 0px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: #0d0d0d;
+  }
+
+  .lateral.is-ouvert .lateral__liens {
+    display: flex;
+  }
+
+  .menu,
+  .menu--secondaire {
+    gap: 4px;
+    margin-top: 0;
+  }
+
+  .menu--secondaire {
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+  }
+
+  .lateral .menu__lien,
+  .lateral .menu--secondaire .menu__lien {
+    height: auto;
+    min-height: 48px;
+    padding: 0 14px;
+    font-size: 16px;
   }
 
   .joueur {
-    padding: 0;
-    border: 0;
-    background: none;
+    min-height: 56px;
   }
 
   .rang-pastille {
@@ -944,4 +945,121 @@ button.menu__lien {
   font-family: inherit;
   text-align: left;
   cursor: pointer;
+}
+
+/* ---------- Téléphone (< 768 px) : zones tactiles de 44 px et carrousel lisible ---------- */
+@media (max-width: 767px) {
+  .recherche input,
+  .bouton-icone,
+  .btn-principal {
+    height: 44px;
+  }
+
+  .btn-jouer {
+    min-height: 44px;
+  }
+
+  /* Textes à 14 px et boutons à 44 px : la carte s'allonge au besoin. */
+  .jeux__grille {
+    grid-auto-rows: minmax(200px, auto);
+  }
+
+  .btn-texte,
+  .voir-tout {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  /* À la une : la hauteur suit le texte, les indicateurs passent dessous. */
+  .heros {
+    flex: 0 0 auto;
+    min-height: 240px;
+  }
+
+  /* Les diapositives s'empilent dans la même case : la plus haute donne la hauteur. */
+  .heros {
+    display: grid;
+  }
+
+  .heros__diapo {
+    position: relative;
+    grid-area: 1 / 1;
+  }
+
+  /* Le texte prend toute la largeur : l'illustration passe en fond, atténuée. */
+  .heros__image {
+    opacity: 0.35;
+  }
+
+  .heros__contenu {
+    position: relative;
+    inset: auto;
+    padding: 22px 18px 52px;
+  }
+
+  .heros__puces {
+    bottom: 10px;
+    gap: 28px;
+  }
+
+  /* Zone tactile de 44 × 44 px autour de chaque trait */
+  .puce::after {
+    inset: -21px -14px;
+  }
+
+  .puce.is-actif::after {
+    inset: -21px -7px;
+  }
+}
+
+/* ---------- Tablette (768 – 1023 px) : 3 cartes de jeu par rangée, la page défile ---------- */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .centre {
+    overflow-y: auto;
+  }
+
+  .heros {
+    flex: 0 0 auto;
+    min-height: 300px;
+  }
+
+  .jeux {
+    flex: 0 0 auto;
+  }
+
+  .jeux__grille {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: auto;
+  }
+
+  .carte {
+    max-height: none;
+  }
+}
+
+/* ==== Textes ≥ 14 px sous 1024 px (bloc généré par textes14.py) ====
+   Sur téléphone et tablette, aucun texte lisible ne descend sous 14 px.
+   Mêmes sélecteurs que plus haut, dans le même ordre : seule la taille
+   change, et seulement sous 1024 px ; le rendu desktop reste identique. */
+@media (max-width: 1023px) {
+  body { font-size: 14px; }
+  .voir-tout { font-size: 14px; }
+  .menu__lien { font-size: 14px; }
+  .menu--secondaire .menu__lien { font-size: 14px; }
+  .menu__badge { font-size: 14px; }
+  .joueur__nom { font-size: 14px; }
+  .joueur__etat { font-size: 14px; }
+  .avatar { font-size: 14px; }
+  .bouton-icone { font-size: 14px; }
+  .rang-pastille { font-size: 14px; }
+  .alerte-base { font-size: 14px; }
+  .heros__etiquette { font-size: 14px; }
+  .heros__texte { font-size: 14px; }
+  .btn-principal { font-size: 14px; }
+  .btn-texte { font-size: 14px; }
+  .carte__nom { font-size: 14px; }
+  .carte__meta { font-size: 14px; }
+  .badge { font-size: 14px; }
+  .btn-jouer { font-size: 14px; }
 }

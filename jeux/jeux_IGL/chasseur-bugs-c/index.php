@@ -41,7 +41,7 @@ $etudiant = auth_exiger('../../../');
         }
 
         .game-wrapper {
-            min-height: 100vh;
+            min-height: 100vh; min-height: 100dvh;
             padding: 120px 20px 80px;
             display: flex;
             flex-direction: column;
@@ -166,6 +166,17 @@ $etudiant = auth_exiger('../../../');
             width: 100%;
             max-width: 860px;
         }
+        .cb-note {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* Téléphone et tablette : aucun texte lisible sous 14 px. */
+        @media (max-width: 1023px) {
+            .cb-note {
+                font-size: 14px;
+            }
+        }
     </style>
 <?php chargement_tete('../../../'); ?>
 </head>
@@ -240,7 +251,7 @@ $etudiant = auth_exiger('../../../');
 
         <div class="game-footer-nav">
             <a class="link-arrow" href="../../../dashboard.php">Retour au dashboard</a>
-            <span style="color: var(--text-muted); font-size: 0.85rem;">
+            <span class="cb-note">
                 Candidat : <?= htmlspecialchars($etudiant['prenoms'] . ' ' . $etudiant['nom'], ENT_QUOTES, 'UTF-8') ?>
                 · Barème : 10 pts max
             </span>
@@ -251,6 +262,6 @@ $etudiant = auth_exiger('../../../');
     <script src="<?= asset('../../../js/ux.js') ?>"></script>
     <script src="<?= asset('../../../js/epreuve.js') ?>"></script>
     <script src="<?= asset('jeu.js') ?>"></script>
-</body>
+<?php surveillance_balises(auth_etudiant(), 'epreuve'); ?></body>
 
 </html>

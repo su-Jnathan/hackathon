@@ -129,6 +129,7 @@ function page_entete(string $titre, string $description = '', array $styles = []
         <li><a href="deconnexion"><small>11</small>Déconnexion</a></li>
       <?php else: ?>
         <li><a href="inscription"><small>08</small>Inscription</a></li>
+        <li><a href="connexion"><small>09</small>Connexion</a></li>
       <?php endif; ?>
     </ol>
     <p class="menu__foot">Édition 2026 · 15 – 16 décembre</p>
@@ -165,6 +166,8 @@ function page_pied(array $scripts = [], bool $pied = true): void
   </footer>
   <?php endif; ?>
 
+  <?php // Mascotte de surveillance sur les pages connectées (classement public, changement de filière…).
+  surveillance_balises(auth_etudiant(), 'tableau'); ?>
   <script src="<?= asset('js/ux.js') ?>" defer></script>
   <script src="<?= asset('js/main.js') ?>" defer></script>
   <?php foreach ($scripts as $script): ?>

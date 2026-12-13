@@ -15,6 +15,7 @@ Options -Indexes -Includes -MultiViews
   # racine. La filière se lit dans l'adresse (includes/espace.php).
   RewriteRule ^(igl|agro|mine)/?$ index.php [L]
   RewriteRule ^(igl|agro|mine)/classement/?$ classement-direct.php [L,QSA]
+  RewriteRule ^(?:(igl|agro|mine)/)?admin/surveillance/?$ admin-surveillance.php [L,QSA]
   RewriteRule ^(igl|agro|mine)/(inscription|connexion|deconnexion|dashboard|jeux|profil|parametres|admin|changer-filiere|mot-de-passe-oublie)/?$ $2.php [L,QSA]
   RewriteRule ^(igl|agro|mine)/(.+)$ $2 [L,QSA]
   # Page inconnue : 404.php (qui renvoie bien le code 404). Les fichiers

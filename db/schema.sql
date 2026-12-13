@@ -1,4 +1,3 @@
--- Active: 1795768748919@@127.0.0.1@3306@hackathon_uiya_l1
 -- ============================================================
 --  HACKATHON UIYA — Licence 1
 --  Script d'installation UNIQUE de la base `hackathon_uiya_l1`.
@@ -18,6 +17,7 @@
 --    4. Vrai ou Faux       : quiz_questions, quiz_parties, quiz_reponses + 15 questions
 --    5. Code Challenge     : cc_* + 10 questions + fenêtre d'ouverture
 --    6. Vues de classement : tableau_score, top_10_finalistes, tableau_score_finale
+--    6 bis. Surveillance   : fraud_events, fraud_scores, fraud_sessions, fraud_messages, admin_actions
 --    7. Compte MySQL       : facultatif, à décommenter
 --
 --  Mise en ligne (serveur Apache + PHP 8 avec PDO MySQL et GD) :
@@ -60,6 +60,8 @@ CREATE TABLE IF NOT EXISTS `etudiants` (
   `statut_competition` enum('En competition','Qualifie Finale','Elimine') COLLATE utf8mb4_unicode_ci DEFAULT 'En competition',
   `banni` tinyint(1) NOT NULL DEFAULT 0 COMMENT 'Compte suspendu par l''organisation',
   `banni_le` datetime DEFAULT NULL,
+  `en_pause` tinyint(1) NOT NULL DEFAULT 0 COMMENT 'Session mise en pause par l''organisation (surveillance) : aucune partie possible',
+  `reglement_accepte_le` datetime DEFAULT NULL COMMENT 'Règlement de surveillance accepté (UTC) ; NULL = à accepter avant une épreuve',
   `date_inscription` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   `derniere_activite` datetime DEFAULT NULL COMMENT 'Dernière requête du joueur : sert à savoir qui est en ligne',
   PRIMARY KEY (`id_etudiant`),
@@ -295,6 +297,19 @@ BEGIN
   UPDATE `jeux` SET `filiere` = LOWER(`filiere`) WHERE BINARY `filiere` <> LOWER(`filiere`);
   ALTER TABLE `etudiants` ALTER COLUMN `filiere` SET DEFAULT 'igl';
   ALTER TABLE `jeux` ALTER COLUMN `filiere` SET DEFAULT 'igl';
+
+  -- 2.x Surveillance anti-fraude : pause décidée par l'organisation, règlement accepté
+  IF NOT EXISTS (SELECT 1 FROM information_schema.COLUMNS
+                 WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'etudiants' AND COLUMN_NAME = 'en_pause') THEN
+    ALTER TABLE `etudiants`
+      ADD COLUMN `en_pause` tinyint(1) NOT NULL DEFAULT 0 AFTER `banni_le`;
+  END IF;
+
+  IF NOT EXISTS (SELECT 1 FROM information_schema.COLUMNS
+                 WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'etudiants' AND COLUMN_NAME = 'reglement_accepte_le') THEN
+    ALTER TABLE `etudiants`
+      ADD COLUMN `reglement_accepte_le` datetime DEFAULT NULL AFTER `en_pause`;
+  END IF;
 END$$
 DELIMITER ;
 CALL `maj_schema_hackathon`();
@@ -348,8 +363,8 @@ INSERT INTO `jeux` (`nom_jeu`, `description`, `concepteur`, `points_max`, `phase
   ('Quiz Géologie', '10 questions sur les roches, les minéraux et la mine. 7 secondes par question.', 'Géomine UIYA', 10, 'Qualifications', 1, 'jeux/jeu_MINE/quiz.php', 'mine'),
   ('Memory Minéraux', 'Associer 5 minerais à leur métal ou à leur formule, en 7 secondes.', 'Géomine UIYA', 10, 'Qualifications', 1, 'jeux/jeu_MINE/memory.php', 'mine'),
   ('Échelle de Mohs', '5 manches : classer 3 minéraux du plus tendre au plus dur, 7 secondes par manche.', 'Géomine UIYA', 10, 'Qualifications', 1, 'jeux/jeu_MINE/mohs.php', 'mine'),
-  ('Galerie Grisou', 'Un démineur dans la mine : dégager un maximum de cases sans toucher le grisou, en 7 secondes.', 'Géomine UIYA', 10, 'Qualifications', 1, 'jeux/jeu_MINE/grisou.php', 'mine'),
-  ('Fouille au filon', 'Un maximum de coups de pioche en 7 secondes pour trouver diamants et pépites.', 'Géomine UIYA', 10, 'Qualifications', 1, 'jeux/jeu_MINE/fouille.php', 'mine')
+  ('Galerie Grisou', 'Un démineur dans la mine : dégager un maximum de cases sans toucher le grisou, en 90 secondes.', 'Géomine UIYA', 10, 'Qualifications', 1, 'jeux/jeu_MINE/grisou.php', 'mine'),
+  ('Fouille au filon', 'Un maximum de coups de pioche en 45 secondes pour trouver diamants et pépites.', 'Géomine UIYA', 10, 'Qualifications', 1, 'jeux/jeu_MINE/fouille.php', 'mine')
 ON DUPLICATE KEY UPDATE
   `description`=VALUES(`description`), `concepteur`=VALUES(`concepteur`), `points_max`=VALUES(`points_max`),
   `phase`=VALUES(`phase`), `tentatives_max`=VALUES(`tentatives_max`), `chemin`=VALUES(`chemin`), `filiere`=VALUES(`filiere`);
@@ -727,6 +742,96 @@ FROM `cc_tentatives` t
 JOIN `etudiants` e ON e.`id_etudiant` = t.`id_etudiant`
 WHERE t.`statut` <> 'en_cours'
 ORDER BY t.`score` DESC, t.`bonnes_8_10` DESC, t.`temps_bonnes` ASC;
+
+
+-- ============================================================
+-- 6 bis. SURVEILLANCE ANTI-FRAUDE (includes/surveillance.php)
+--
+--    Score de risque de 0 à 100 calculé par le serveur seul ; poids et
+--    seuils dans includes/surveillance_config.php. Aucune sanction
+--    automatique : l'administration décide (admin-surveillance.php).
+--
+--    Ces données sont supprimées après la fin du hackathon et la
+--    publication des résultats : bouton « Supprimer les données de
+--    surveillance » de admin-surveillance.php.
+--    Heures en UTC (= heure de Côte d'Ivoire).
+-- ============================================================
+
+-- Chaque comportement relevé (navigateur ou serveur), avec les points ajoutés.
+CREATE TABLE IF NOT EXISTS `fraud_events` (
+  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+  `player_id` int(11) NOT NULL,
+  `session_id` char(64) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '' COMMENT 'Session PHP hachée (SHA-256)',
+  `type` varchar(40) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `details` text COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'JSON : durée, ancienne IP, navigateur…',
+  `ip` varchar(45) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '',
+  `points` smallint(6) NOT NULL DEFAULT 0,
+  `score_apres` smallint(6) NOT NULL DEFAULT 0,
+  `created_at` datetime NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `idx_joueur` (`player_id`, `id`),
+  KEY `idx_type` (`type`, `id`),
+  CONSTRAINT `fraud_events_joueur` FOREIGN KEY (`player_id`) REFERENCES `etudiants` (`id_etudiant`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Score courant (avant décroissance : −1 point toutes les 5 min depuis `dernier_incident`).
+CREATE TABLE IF NOT EXISTS `fraud_scores` (
+  `player_id` int(11) NOT NULL,
+  `score` smallint(6) NOT NULL DEFAULT 0,
+  `level` enum('vert','orange','rouge') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'vert',
+  `updated_at` datetime NOT NULL,
+  `dernier_incident` datetime DEFAULT NULL,
+  `alerte_non_lue` bigint(20) UNSIGNED DEFAULT NULL COMMENT 'Alerte rouge pas encore vue par le joueur',
+  PRIMARY KEY (`player_id`),
+  CONSTRAINT `fraud_scores_joueur` FOREIGN KEY (`player_id`) REFERENCES `etudiants` (`id_etudiant`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Sessions ouvertes : IP et appareil de chacune (historique de la fiche joueur).
+CREATE TABLE IF NOT EXISTS `fraud_sessions` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `player_id` int(11) NOT NULL,
+  `session_id` char(64) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `ip` varchar(45) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '',
+  `user_agent` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '',
+  `empreinte` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'JSON : langue, écran, fuseau horaire',
+  `created_at` datetime NOT NULL,
+  `last_seen` datetime NOT NULL,
+  `revoquee` tinyint(1) NOT NULL DEFAULT 0,
+  `fin` datetime DEFAULT NULL,
+  `motif_fin` varchar(40) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_session` (`session_id`),
+  KEY `idx_joueur` (`player_id`, `last_seen`),
+  CONSTRAINT `fraud_sessions_joueur` FOREIGN KEY (`player_id`) REFERENCES `etudiants` (`id_etudiant`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Messages de l'organisation, remis au joueur par la mascotte.
+CREATE TABLE IF NOT EXISTS `fraud_messages` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `player_id` int(11) NOT NULL,
+  `admin_id` int(11) DEFAULT NULL,
+  `message` varchar(300) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `created_at` datetime NOT NULL,
+  `lu_le` datetime DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `idx_joueur` (`player_id`, `lu_le`),
+  CONSTRAINT `fraud_messages_joueur` FOREIGN KEY (`player_id`) REFERENCES `etudiants` (`id_etudiant`) ON DELETE CASCADE,
+  CONSTRAINT `fraud_messages_admin` FOREIGN KEY (`admin_id`) REFERENCES `etudiants` (`id_etudiant`) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Journal des décisions : ignorer, message, pause, disqualification…
+CREATE TABLE IF NOT EXISTS `admin_actions` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `admin_id` int(11) DEFAULT NULL,
+  `player_id` int(11) DEFAULT NULL,
+  `action` varchar(30) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `motif` varchar(500) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '',
+  `created_at` datetime NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `idx_joueur` (`player_id`, `id`),
+  CONSTRAINT `admin_actions_admin` FOREIGN KEY (`admin_id`) REFERENCES `etudiants` (`id_etudiant`) ON DELETE SET NULL,
+  CONSTRAINT `admin_actions_joueur` FOREIGN KEY (`player_id`) REFERENCES `etudiants` (`id_etudiant`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 
 -- ============================================================

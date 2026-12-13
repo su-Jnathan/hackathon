@@ -15,7 +15,7 @@ video {
 
 /* ---------- Ossature d'une page intérieure ---------- */
 .page {
-  min-height: calc(100vh - var(--nav-h) - 160px);
+  min-height: calc(100vh - var(--nav-h) - 160px); min-height: calc(100dvh - var(--nav-h) - 160px);
   padding: calc(var(--nav-h) + clamp(40px, 7vw, 96px)) var(--hero-x) clamp(60px, 9vw, 120px);
 }
 
@@ -419,4 +419,12 @@ video {
   .board td:nth-child(3) {
     display: none;
   }
+}
+
+/* ==== Textes ≥ 14 px sous 1024 px (bloc généré par textes14.py) ====
+   Sur téléphone et tablette, aucun texte lisible ne descend sous 14 px.
+   Mêmes sélecteurs que plus haut, dans le même ordre : seule la taille
+   change, et seulement sous 1024 px ; le rendu desktop reste identique. */
+@media (max-width: 1023px) {
+  .avatar--mini { font-size: 14px; }
 }

@@ -119,6 +119,8 @@ try {
       <?php if ($etudiant): ?>
         <li><a href="dashboard.php"><small>09</small>Mon dashboard</a></li>
         <li><a href="deconnexion.php"><small>10</small>Déconnexion</a></li>
+      <?php else: ?>
+        <li><a href="connexion.php"><small>09</small>Connexion</a></li>
       <?php endif; ?>
     </ol>
     <p class="menu__foot">Édition 2026 · 15 – 16 décembre</p>
@@ -633,6 +635,10 @@ try {
               <details>
                 <summary>Puis-je rejouer un défi ?</summary>
                 <p>Non : chaque jeu ne se joue qu'une fois et ton score est définitif. Prépare-toi bien.</p>
+              </details>
+              <details>
+                <summary>Suis-je surveillé pendant l'épreuve ?</summary>
+                <p>Pendant l'épreuve, les sorties de page, copier-coller et autres actions suspectes sont enregistrés et transmis à l'organisateur. END, l'assistante de surveillance, te prévient à chaque incident. Un incident est un signal à vérifier, jamais une disqualification automatique : l'organisateur décide.</p>
               </details>
             </div>
           </div>

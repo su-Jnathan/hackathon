@@ -9,7 +9,7 @@
 }
 *{box-sizing:border-box;margin:0}
 html{background:var(--bg)}
-body{min-height:100vh;color:var(--text);font-family:var(--sans);padding:0 16px 70px;position:relative;overflow-x:hidden;
+body{min-height:100vh; min-height:100dvh;color:var(--text);font-family:var(--sans);padding:0 16px 70px;position:relative;overflow-x:hidden;
   background:
     radial-gradient(420px 420px at var(--mx) var(--my),rgba(155,225,93,.13),transparent 70%),
     radial-gradient(900px 500px at 85% -10%,rgba(232,180,60,.10),transparent 70%),
@@ -63,3 +63,20 @@ h1 em{color:var(--green-2);font-style:normal}
 .end .big{font-family:var(--display);font-size:3.6rem;color:var(--sun);line-height:1;margin:10px 0}
 .end .rank{font-size:1.05rem;color:var(--green-2);margin-bottom:6px}
 .hidden{display:none!important}
+
+/* Téléphone (< 768 px) : lien de retour de 44 px de haut */
+@media(max-width:767px){.top a{display:inline-flex;align-items:center;min-height:44px}}
+
+/* ==== Textes ≥ 14 px sous 1024 px (bloc généré par textes14.py) ====
+   Sur téléphone et tablette, aucun texte lisible ne descend sous 14 px.
+   Mêmes sélecteurs que plus haut, dans le même ordre : seule la taille
+   change, et seulement sous 1024 px ; le rendu desktop reste identique. */
+@media (max-width: 1023px) {
+  .brand__name { font-size: 14px; }
+  .brand i { font-size: 14px; }
+  .tag { font-size: 14px; }
+  @media(max-width:480px) { .clock>span:first-child { font-size: 14px; } }
+  @media(max-width:480px) { .clock .sc { font-size: 14px; } }
+  @media(max-width:540px) { .brand__name { font-size: 14px; } }
+  .q-cat { font-size: 14px; }
+}

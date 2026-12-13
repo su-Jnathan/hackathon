@@ -1,11 +1,21 @@
 /* ============================================================
    choix.css — écran « Choisis ta filière » (accueil/choix.php).
 
-   Une frise de cartes en parallélogramme (côtés penchés de 20°), en
-   zigzag : image en haut puis texte (cartes impaires), texte puis image
-   en bas (cartes paires). Les bords penchés de deux cartes voisines sont
-   parallèles, séparés par une bande de fond sombre ; le texte occupe
-   l'espace libre et ne touche jamais une image.
+   Écrit en mobile-first : les règles de base visent le téléphone, puis
+   chaque palier en min-width ajoute la mise en page des écrans plus larges.
+
+     base (< 480 px)   une colonne, cartes empilées, image à 32dvh
+     ≥ 480 px          téléphone : cartes à 92 % de la largeur, image à 38dvh
+     ≥ 768 px          tablette : 3 cartes côte à côte, texte dessous,
+                       défilement horizontal (scroll-snap) si elles ne tiennent pas
+     ≥ 1024 px         laptop : frise en zigzag, côtés penchés de 16°
+     ≥ 1440 px         grand écran : frise en zigzag, côtés penchés de 20°
+     paysage bas       (max-height: 500px) : cartes côte à côte, défilement horizontal
+
+   La frise en zigzag : image en haut puis texte (cartes impaires), texte
+   puis image en bas (cartes paires). Les bords penchés de deux cartes
+   voisines sont parallèles, séparés par une bande de fond sombre ; le
+   texte occupe l'espace libre et ne touche jamais une image.
 
    Couleur : chaque carte reçoit --accent (couleur de sa filière, définie
    une seule fois dans FILIERES, includes/db.php).
@@ -20,32 +30,25 @@
   --gris-clair: #c4c4c4;        /* sous-titre */
   --gris-fonce: #8f8f8f;        /* pied de page : 4,6:1 */
 
-  /* Géométrie de la frise (desktop) */
-  --l-frise: min(90vw, 1500px);                   /* largeur utile : toute la page, marges de 5vw */
-  --h-image: clamp(480px, 60vh, 680px);           /* hauteur de l'image */
-  --h-texte: calc(var(--h-image) * 0.32);         /* zigzag : la carte basse descend d'≈ 1/3 */
-  --pente: 0.364;                                 /* tan(20°) */
-  --decal: calc(var(--h-image) * var(--pente));   /* déport horizontal des côtés penchés */
-  --bande: 60px;                                  /* bande sombre entre deux cartes, mesurée à l'horizontale
-                                                     (≈ 56 px perpendiculairement aux bords penchés) */
-  --marge-texte: 24px;                            /* écart minimal entre un texte et une image */
-  /* Déport dû au zigzag : une carte basse est plus bas de --h-texte, donc ses
-     bords penchés sont décalés de --h-texte × pente vers la gauche. */
-  --zigzag: calc(var(--h-texte) * var(--pente));
+  /* Géométrie d'une carte (valeurs du téléphone, redéfinies à chaque palier) */
+  --h-image: 32dvh;                                /* hauteur de l'image */
+  --pente: 0.105;                                  /* tan(6°) */
+  --decal: calc(var(--h-image) * var(--pente));    /* déport horizontal des côtés penchés */
+  --embleme: 22.5%;                                /* marges de l'illustration : elle occupe 55 % de la largeur */
+  --marge-texte: 16px;                             /* écart entre l'image et son texte */
 
   background: var(--fond);
   color: var(--texte);
   font-family: "Poppins", "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
-/* ---------- Ossature : en-tête, frise, pied de page ---------- */
+/* ---------- Ossature : en-tête, frise, bouton « continuer », pied de page ---------- */
 .choix {
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  gap: clamp(8px, 0.9vh, 16px);
-  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
   min-height: 100dvh;
-  padding: clamp(12px, 1.6vh, 32px) 5vw clamp(8px, 1.2vh, 18px);
+  padding: 24px 16px 16px;                         /* marges latérales de 16 px */
 }
 
 .choix__tete {
@@ -54,20 +57,23 @@
 
 .choix__titre {
   margin: 0;
-  font-size: clamp(40px, 4vw, 64px);
+  font-size: 32px;
   font-weight: 700;
   line-height: 1.15;
   letter-spacing: -0.01em;
 }
 
 .choix__lead {
-  margin: 6px 0 0;
+  margin: 8px 0 0;
   color: var(--gris-clair);
-  font-size: clamp(0.95rem, 1.2vw, 1.05rem);
+  font-size: 15px;
   line-height: 1.55;
 }
 
+/* « Dernière filière choisie : continuer en … » dans l'en-tête : sur
+   téléphone, c'est le bouton collé en bas (.choix__suite) qui le remplace. */
 .choix__memo {
+  display: none;
   margin: 6px 0 0;
   color: var(--gris);
   font-size: 0.9rem;
@@ -81,47 +87,53 @@
   text-underline-offset: 3px;
 }
 
+/* Bouton « Continuer en … » : pleine largeur, collé en bas de l'écran. */
+.choix__suite {
+  position: sticky;
+  z-index: 5;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  margin: 0 -16px;                                 /* bord à bord, par-dessus les marges */
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+  background: var(--accent);
+  color: #111111;                                  /* ≥ 5,7:1 sur les trois couleurs de filière */
+  font-size: 17px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.choix__suite:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: -6px;
+}
+
 .choix__pied {
   display: flex;
   justify-content: space-between;
+  margin-top: auto;
   color: var(--gris-fonce);
-  font-size: 0.75rem;
+  font-size: 14px;
   letter-spacing: 0.02em;
 }
 
-/* ---------- La frise ---------- */
+/* ---------- La frise : une colonne de cartes sur téléphone ---------- */
 .frise {
   display: flex;
-  align-items: flex-start;
-  align-self: center;
-  justify-content: safe center;
+  flex-direction: column;
+  gap: 32px;                                       /* espace entre deux cartes */
   width: 100%;
-  max-width: 1500px;
-  margin: 0 auto;
-  padding: 8px 0 4px;            /* place pour la carte soulevée au survol */
+  margin: 0;
+  padding: 0;
   list-style: none;
-  /* Largeur d'une carte : de quoi remplir toute la frise, bandes comprises
-     (--n = nombre de cartes, posé par accueil/choix.php). Déclarée ici, où
-     --n est connu. */
-  --l-carte: calc((var(--l-frise) - (var(--n, 3) - 1) * (var(--bande) - var(--decal))) / var(--n, 3));
 }
 
 .frise__item {
   position: relative;
-  flex: none;
-  width: var(--l-carte);
-}
-
-/* Bords penchés parallèles, séparés par la même bande sombre partout :
-   les boîtes se recouvrent, jamais les parallélogrammes. Le déport du
-   zigzag est compensé dans un sens (carte basse) puis dans l'autre. */
-.frise__item--bas {
-  margin-left: calc(var(--bande) - var(--decal) - var(--zigzag));
-}
-
-.frise__item:not(.frise__item--bas) + .frise__item:not(.frise__item--bas),
-.frise__item--bas + .frise__item {
-  margin-left: calc(var(--bande) - var(--decal) + var(--zigzag));
+  min-width: 0;
 }
 
 .frise__item:hover,
@@ -129,35 +141,20 @@
   z-index: 2;
 }
 
-/* Plus de 4 filières : défilement horizontal, carte par carte. */
-.frise--defile {
-  --l-carte: calc(var(--l-frise) * 0.3);       /* plus de 4 cartes : 30 % chacune, et on défile */
-  justify-content: flex-start;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-color: #555 transparent;
-}
-
-.frise--defile .frise__item {
-  scroll-snap-align: start;
-}
-
 /* ---------- Une carte : toute la carte est le lien ---------- */
 .carte {
   display: flex;
-  flex-direction: column;                     /* image en haut, texte dessous */
-  height: calc(var(--h-image) + var(--h-texte));
+  flex-direction: column;                          /* image en haut, texte dessous */
+  gap: var(--marge-texte);
   color: inherit;
   text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
   transition: transform 0.3s ease;
-}
-
-.frise__item--bas .carte {
-  flex-direction: column-reverse;             /* texte en haut, image en bas */
 }
 
 .carte__visuel {
   position: relative;
+  display: block;
   flex: none;
   height: var(--h-image);
   /* Fond : la couleur de la filière à 25 % en haut, vers le gris sombre en bas. */
@@ -168,7 +165,7 @@
   clip-path: polygon(var(--decal) 0, 100% 0, calc(100% - var(--decal)) 100%, 0 100%);
 }
 
-/* Voile de survol : couleur pleine de la filière à 85 %. */
+/* Voile de l'état coloré : couleur pleine de la filière à 85 %. */
 .carte__voile {
   position: absolute;
   inset: 0;
@@ -181,6 +178,7 @@
   position: relative;
   display: block;
   width: 100%;
+  max-width: 100%;
   height: 100%;
   object-fit: cover;
   transition: filter 0.3s ease, transform 0.6s ease;
@@ -189,7 +187,7 @@
 /* --- Illustration (phénix, pousse, cristaux), en attendant les photos --- */
 .carte--embleme .carte__image {
   object-fit: contain;
-  padding: 0 22.5%;                           /* l'illustration occupe 55 % de la largeur */
+  padding: 0 var(--embleme);
   /* Gris, plus un halo lumineux de la couleur de la filière. */
   filter: grayscale(100%) brightness(1.15) drop-shadow(0 0 30px var(--accent));
 }
@@ -198,7 +196,7 @@
    (masque) et fondue sur ses gris (mode « color » : garde le relief). */
 .carte__teinte {
   position: absolute;
-  inset: 0 22.5%;
+  inset: 0 var(--embleme);
   background: var(--accent);
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
@@ -210,7 +208,7 @@
   transition: opacity 0.3s ease;
 }
 
-/* --- Vraie photo : noir et blanc, voile multiplié par-dessus au survol --- */
+/* --- Vraie photo : noir et blanc, voile multiplié par-dessus à l'état coloré --- */
 .carte--photo .carte__image {
   filter: grayscale(100%) contrast(1.05);
 }
@@ -221,7 +219,7 @@
   mix-blend-mode: multiply;
 }
 
-/* Flèche blanche, visible au survol */
+/* Flèche blanche, visible à l'état coloré */
 .carte__fleche {
   position: absolute;
   z-index: 2;
@@ -236,34 +234,19 @@
   transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
-/* ---------- Texte ---------- */
-/* Texte sous l'image : aligné sur le coin bas-gauche de la carte. À droite,
-   il s'arrête avant le bord penché de la voisine (dont l'image descend). */
+/* ---------- Texte : sous l'image, aligné à gauche ---------- */
 .carte__texte {
   display: flex;
   flex: none;
   flex-direction: column;
-  justify-content: flex-start;                /* loin de l'image, au-dessus */
+  justify-content: flex-start;
   gap: 8px;
-  height: var(--h-texte);
-  padding-top: var(--marge-texte);
-  padding-right: calc(var(--decal) + var(--zigzag) - var(--bande) + var(--marge-texte));
 }
 
-/* Texte au-dessus de l'image : aligné sur le coin haut-gauche de l'image,
-   ou un peu plus loin si l'image de la voisine de gauche l'exige. */
-.frise__item--bas .carte__texte {
-  justify-content: flex-end;                  /* loin de l'image, en dessous */
-  padding-top: 0;
-  padding-bottom: var(--marge-texte);
-  padding-right: 0;
-  padding-left: max(var(--decal), calc(var(--decal) + var(--zigzag) - var(--bande) + var(--marge-texte)));
-}
-
-/* Nom de la filière, dans sa couleur, sous un trait de 32 × 3 px. */
+/* Nom de la filière, dans sa couleur, sous un trait coloré. */
 .carte__nom {
   color: var(--accent);
-  font-size: clamp(28px, 2.4vw, 40px);        /* gras : « grand texte » au sens WCAG */
+  font-size: 28px;                                 /* gras : « grand texte » au sens WCAG */
   font-weight: 700;
   line-height: 1.2;
 }
@@ -278,52 +261,50 @@
 }
 
 .carte__description {
-  max-width: 300px;
+  max-width: 40ch;
   color: var(--gris);
-  font-size: clamp(15px, 1vw, 18px);
+  font-size: 15px;
   line-height: 1.6;
 }
 
-/* ---------- Survol, focus clavier, carte choisie, dernière filière ---------- */
-.carte:hover,
+/* ---------- État coloré ----------
+   Souris : au survol. Écran tactile (pas de survol) : au toucher (:active)
+   et au focus. Toujours : focus clavier, carte choisie, dernière filière. */
 .carte:focus-visible,
+.carte:active,
 .carte.is-choisie,
 .carte.is-memo {
   transform: translateY(-6px);
 }
 
-.carte:hover .carte__voile,
 .carte:focus-visible .carte__voile,
+.carte:active .carte__voile,
 .carte.is-choisie .carte__voile,
 .carte.is-memo .carte__voile {
   opacity: 1;
 }
 
 /* L'illustration devient blanche (et la teinte s'efface). */
-.carte--embleme:hover .carte__image,
 .carte--embleme:focus-visible .carte__image,
+.carte--embleme:active .carte__image,
 .carte--embleme.is-choisie .carte__image,
 .carte--embleme.is-memo .carte__image {
   filter: brightness(0) invert(1) drop-shadow(0 0 22px rgba(255, 255, 255, 0.35));
 }
 
-.carte:hover .carte__teinte,
 .carte:focus-visible .carte__teinte,
+.carte:active .carte__teinte,
 .carte.is-choisie .carte__teinte,
 .carte.is-memo .carte__teinte {
   opacity: 0;
 }
 
-.carte:hover .carte__fleche,
 .carte:focus-visible .carte__fleche,
+.carte:active .carte__fleche,
 .carte.is-choisie .carte__fleche,
 .carte.is-memo .carte__fleche {
   opacity: 1;
   transform: translate(-50%, 0);
-}
-
-.carte--photo:hover .carte__image {
-  transform: scale(1.04);
 }
 
 .carte:focus-visible {
@@ -332,46 +313,391 @@
   border-radius: 4px;
 }
 
-/* ---------- Sous 1024 px : cartes empilées, 90 % de la largeur, sans zigzag ---------- */
-@media (max-width: 1023px) {
+@media (hover: none) {
+  .carte:focus {
+    transform: translateY(-6px);
+  }
+
+  .carte:focus .carte__voile {
+    opacity: 1;
+  }
+
+  .carte--embleme:focus .carte__image {
+    filter: brightness(0) invert(1) drop-shadow(0 0 22px rgba(255, 255, 255, 0.35));
+  }
+
+  .carte:focus .carte__teinte {
+    opacity: 0;
+  }
+
+  .carte:focus .carte__fleche {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@media (hover: hover) {
+  .carte:hover {
+    transform: translateY(-6px);
+  }
+
+  .carte:hover .carte__voile {
+    opacity: 1;
+  }
+
+  .carte--embleme:hover .carte__image {
+    filter: brightness(0) invert(1) drop-shadow(0 0 22px rgba(255, 255, 255, 0.35));
+  }
+
+  .carte:hover .carte__teinte {
+    opacity: 0;
+  }
+
+  .carte:hover .carte__fleche {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  .carte--photo:hover .carte__image {
+    transform: scale(1.04);
+  }
+}
+
+/* ============================================================
+   ≥ 480 px — téléphone : cartes à 92 % de la largeur de l'écran
+   ============================================================ */
+@media (min-width: 480px) {
   .choix-page {
-    --h-image: 50vh;
-    --pente: 0.14;                              /* inclinaison réduite (≈ 8°) */
+    --h-image: 38dvh;
+  }
+
+  .choix {
+    padding: 28px 4vw 16px;                        /* 100 % − 2 × 4vw = 92 % */
+  }
+
+  .choix__titre {
+    font-size: clamp(34px, 7vw, 44px);
+  }
+
+  .choix__lead {
+    font-size: 16px;
+  }
+
+  .choix__suite {
+    margin: 0 -4vw;
+    padding-right: 4vw;
+    padding-left: 4vw;
+  }
+}
+
+/* ============================================================
+   ≥ 768 px — tablette : 3 cartes côte à côte, alignées en haut,
+   texte sous chaque image ; défilement horizontal si elles ne tiennent pas
+   ============================================================ */
+@media (min-width: 768px) {
+  .choix-page {
+    --h-image: 40vh;
+    --pente: 0.176;                                /* tan(10°) */
+    --embleme: 20%;                                /* l'illustration occupe 60 % de la carte */
+  }
+
+  .choix {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: clamp(8px, 0.9vh, 16px);
+    padding: clamp(12px, 1.6vh, 32px) 5vw clamp(8px, 1.2vh, 18px);
+  }
+
+  .choix__titre {
+    font-size: clamp(36px, 5vw, 48px);
+  }
+
+  .choix__lead {
+    margin-top: 6px;
+    font-size: clamp(0.95rem, 1.2vw, 1.05rem);
+  }
+
+  .choix__memo {
+    display: block;
+  }
+
+  .choix__suite {
+    display: none;
+  }
+
+  .choix__pied {
+    margin-top: 0;
   }
 
   .frise {
-    flex-direction: column;
+    --gouttiere: 24px;
+    flex-direction: row;
+    align-items: flex-start;
+    align-self: center;
+    gap: var(--gouttiere);
+    /* La bande défile jusqu'aux bords de l'écran : la carte suivante dépasse
+       à droite, sans être coupée net par la marge. */
+    width: auto;
+    margin-inline: -5vw;
+    padding: 12px 5vw 8px;                         /* place pour la carte soulevée */
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 5vw;
+    scrollbar-color: #555555 transparent;
+    scrollbar-width: thin;
+  }
+
+  /* Trois cartes par ligne, mais jamais moins de 220 px : sinon on défile,
+     et la carte suivante dépasse pour montrer qu'il y a une suite. */
+  .frise__item {
+    flex: 0 0 max(220px, calc((100% - 2 * var(--gouttiere)) / 3));
+    scroll-snap-align: start;
+  }
+
+  .carte__nom {
+    font-size: clamp(24px, 3vw, 30px);
+  }
+}
+
+/* ============================================================
+   ≥ 1024 px — laptop : frise en zigzag, côtés penchés de 16°
+   ============================================================ */
+@media (min-width: 1024px) {
+  .choix-page {
+    --l-frise: min(90vw, 1500px);                  /* largeur utile : toute la page, marges de 5vw */
+    --h-image: 52vh;
+    --h-texte: max(calc(var(--h-image) * 0.32), 150px); /* zigzag : la carte basse descend d'≈ 1/3 */
+    --pente: 0.287;                                /* tan(16°) */
+    --bande: 36px;                                 /* bande sombre entre deux cartes, à l'horizontale */
+    --embleme: 22.5%;
+    --marge-texte: 24px;                           /* écart minimal entre un texte et une image */
+    /* Déport dû au zigzag : une carte basse est plus bas de --h-texte, donc ses
+       bords penchés sont décalés de --h-texte × pente vers la gauche. */
+    --zigzag: calc(var(--h-texte) * var(--pente));
+  }
+
+  .choix__titre {
+    font-size: clamp(36px, 4vw, 56px);
+  }
+
+  .choix__pied {
+    font-size: 0.75rem;
+  }
+
+  .frise {
+    justify-content: safe center;
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+    gap: 0;
+    scroll-padding-inline: 0;
+    padding: 8px 0 4px;                            /* place pour la carte soulevée au survol */
+    overflow-x: visible;
+    scroll-snap-type: none;
+    /* Largeur d'une carte : de quoi remplir toute la frise, bandes comprises
+       (--n = nombre de cartes, posé par accueil/choix.php). Déclarée ici, où
+       --n est connu. */
+    --l-carte: calc((var(--l-frise) - (var(--n, 3) - 1) * (var(--bande) - var(--decal))) / var(--n, 3));
+  }
+
+  .frise__item {
+    flex: none;
+    width: var(--l-carte);
+  }
+
+  /* Bords penchés parallèles, séparés par la même bande sombre partout :
+     les boîtes se recouvrent, jamais les parallélogrammes. Le déport du
+     zigzag est compensé dans un sens (carte basse) puis dans l'autre. */
+  .frise__item--bas {
+    margin-left: calc(var(--bande) - var(--decal) - var(--zigzag));
+  }
+
+  .frise__item:not(.frise__item--bas) + .frise__item:not(.frise__item--bas),
+  .frise__item--bas + .frise__item {
+    margin-left: calc(var(--bande) - var(--decal) + var(--zigzag));
+  }
+
+  /* Plus de 4 filières : défilement horizontal, carte par carte. */
+  .frise--defile {
+    --l-carte: calc(var(--l-frise) * 0.3);         /* 30 % chacune, et on défile */
+    justify-content: flex-start;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+
+  .frise--defile .frise__item {
+    scroll-snap-align: start;
+  }
+
+  .carte {
+    gap: 0;
+    height: calc(var(--h-image) + var(--h-texte));
+  }
+
+  .frise__item--bas .carte {
+    flex-direction: column-reverse;                /* texte en haut, image en bas */
+  }
+
+  /* Texte sous l'image : aligné sur le coin bas-gauche de la carte. À droite,
+     il s'arrête avant le bord penché de la voisine (dont l'image descend). */
+  .carte__texte {
+    height: var(--h-texte);
+    padding-top: var(--marge-texte);
+    padding-right: calc(var(--decal) + var(--zigzag) - var(--bande) + var(--marge-texte));
+  }
+
+  /* Texte au-dessus de l'image : aligné sur le coin haut-gauche de l'image,
+     ou un peu plus loin si l'image de la voisine de gauche l'exige. */
+  .frise__item--bas .carte__texte {
+    justify-content: flex-end;                     /* loin de l'image, en dessous */
+    padding-top: 0;
+    padding-bottom: var(--marge-texte);
+    padding-right: 0;
+    padding-left: max(var(--decal), calc(var(--decal) + var(--zigzag) - var(--bande) + var(--marge-texte)));
+  }
+
+  .carte__nom {
+    font-size: clamp(28px, 2.4vw, 40px);
+  }
+
+  .carte__description {
+    max-width: 300px;
+    font-size: clamp(15px, 1vw, 18px);
+  }
+}
+
+/* ============================================================
+   ≥ 1440 px — grand écran : 3 parallélogrammes penchés de 20°, à 60vh
+   ============================================================ */
+@media (min-width: 1440px) {
+  .choix-page {
+    --h-image: clamp(480px, 60vh, 680px);
+    --h-texte: calc(var(--h-image) * 0.32);
+    --pente: 0.364;                                /* tan(20°) */
+    --bande: 60px;                                 /* ≈ 56 px perpendiculairement aux bords penchés */
+  }
+
+  .choix__titre {
+    font-size: clamp(40px, 4vw, 64px);
+  }
+}
+
+/* ============================================================
+   Téléphone en paysage (hauteur ≤ 500 px) : cartes côte à côte,
+   défilement horizontal, titre réduit pour leur laisser la place
+   ============================================================ */
+@media (max-height: 500px) and (orientation: landscape) {
+  .choix-page {
+    --h-carte: 70dvh;
+    --pente: 0.176;                                /* tan(10°) */
+    --embleme: 20%;
+    --marge-texte: 10px;
+  }
+
+  /* Toute la page tient dans la hauteur de l'écran : la frise prend ce que
+     l'en-tête et le pied laissent, et les cartes s'y ajustent (70dvh au plus). */
+  .choix {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: 8px;
+    height: 100dvh;
+    min-height: 0;
+    padding: 10px 5vw 6px;
+  }
+
+  .choix__titre {
+    font-size: 24px;
+  }
+
+  .choix__lead {
+    margin-top: 2px;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .choix__memo {
+    display: block;
+    margin-top: 2px;
+  }
+
+  .choix__suite {
+    display: none;
+  }
+
+  .choix__pied {
+    margin-top: 0;
+    font-size: 14px;
+  }
+
+  .frise,
+  .frise--defile {
+    --gouttiere: 16px;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: flex-start;
+    align-self: stretch;
     align-items: stretch;
-    gap: 36px;
+    gap: var(--gouttiere);
+    width: auto;
+    max-width: none;
+    margin: 0 -5vw;
+    padding: 8px 5vw 4px;
+    overflow-x: auto;
+    scroll-padding-inline: 5vw;
+    scroll-snap-type: x mandatory;
   }
 
   .frise__item,
   .frise__item--bas,
   .frise__item:not(.frise__item--bas) + .frise__item:not(.frise__item--bas),
   .frise__item--bas + .frise__item {
-    width: 100%;                                /* = 90 % de l'écran (marges de 5vw) */
+    flex: 0 0 clamp(220px, 34vw, 320px);
+    width: auto;
     margin-left: 0;
+    scroll-snap-align: start;
   }
 
+  /* Carte entière à 70dvh : l'image prend ce que le texte laisse. */
   .carte,
   .frise__item--bas .carte {
-    flex-direction: column;                     /* image puis texte, pour toutes */
+    flex-direction: column;
     gap: var(--marge-texte);
+    height: min(var(--h-carte), 100%);
+  }
+
+  .carte__visuel {
+    flex: 1 1 auto;
     height: auto;
+    min-height: 0;
+    --decal: calc(var(--h-carte) * 0.6 * var(--pente));
   }
 
   .carte__texte,
   .frise__item--bas .carte__texte {
     justify-content: flex-start;
+    gap: 4px;
     height: auto;
     padding: 0;
   }
 
-  .frise--defile {
-    overflow-x: visible;
+  .carte__nom {
+    font-size: 20px;
+  }
+
+  .carte__nom::before {
+    width: 36px;
+    height: 3px;
+    margin-bottom: 6px;
+  }
+
+  .carte__description {
+    max-width: none;
+    font-size: 14px;
+    line-height: 1.45;
   }
 }
 
+/* ---------- Mouvement réduit : ni translation, ni transition ---------- */
 @media (prefers-reduced-motion: reduce) {
   .carte,
   .carte__image,
@@ -382,10 +708,20 @@
   }
 
   .carte:hover,
+  .carte:focus,
   .carte:focus-visible,
+  .carte:active,
   .carte.is-choisie,
   .carte.is-memo,
   .carte--photo:hover .carte__image {
     transform: none;
+  }
+
+  .carte .carte__fleche {
+    transform: translate(-50%, 0);
+  }
+
+  .frise {
+    scroll-behavior: auto;
   }
 }

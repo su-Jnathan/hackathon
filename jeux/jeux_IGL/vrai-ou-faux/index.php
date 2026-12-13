@@ -284,5 +284,5 @@ quiz_page_headers();
   </noscript>
 
   <script src="<?= asset('js/quiz.js') ?>" defer></script>
-</body>
+<?php surveillance_balises(auth_etudiant(), 'epreuve'); ?></body>
 </html>

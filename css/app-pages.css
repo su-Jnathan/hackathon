@@ -391,6 +391,7 @@
 
 .pcarte__nom {
   display: flex;
+  flex-wrap: wrap;                                 /* nom long : l'étiquette passe à la ligne */
   align-items: center;
   gap: 8px;
   margin-top: 16px;
@@ -400,25 +401,28 @@
   overflow-wrap: anywhere;
 }
 
-/* Pastille des qualifiés, à la place du badge « compte vérifié » */
+/* Étiquette « Qualifié » des joueurs du top 10 : sa largeur suit le texte,
+   qui ne se coupe jamais (le nom, lui, peut se couper). */
 .pcarte__badge {
-  display: grid;
-  place-items: center;
+  display: inline-flex;
+  align-items: center;
   flex: none;
-  width: 19px;
-  height: 19px;
-  border-radius: 50%;
+  padding: 3px 10px;
+  border-radius: 999px;
   background: var(--degrade);
+  color: var(--encre);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow-wrap: normal;
 }
 
-.pcarte__badge svg {
-  width: 11px;
-  height: 11px;
-  fill: none;
-  stroke: var(--encre);
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+@media (max-width: 1023px) {
+  .pcarte__badge {
+    font-size: 14px;
+  }
 }
 
 .pcarte__identifiant {
@@ -554,20 +558,35 @@
   display: none;
 }
 
-/* Flèche ronde, comme sur la maquette */
+/* Bouton « Précédent » / « Suivant » : une étiquette arrondie à la largeur
+   de son texte, affichée seulement si la rangée déborde (js/dashboard.js). */
 .rangee__fleche {
   position: absolute;
   top: 34%;
   z-index: 2;
   display: grid;
   place-items: center;
-  width: 34px;
+  min-width: 34px;
   height: 34px;
+  padding: 0 14px;
   border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 50%;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
   background: rgba(10, 10, 10, 0.88);
   color: var(--gris-clair);
   transition: background var(--transition), color var(--transition), transform var(--transition);
+}
+
+.rangee__fleche[hidden] {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .rangee__fleche {
+    font-size: 14px;
+  }
 }
 
 .rangee__fleche:hover {
@@ -727,4 +746,82 @@
   .centre--page {
     padding: 16px 14px 24px;
   }
+}
+
+/* ---------- Téléphone (< 768 px) : champs et boutons pleine largeur, 44 px ---------- */
+@media (max-width: 767px) {
+  .champ input,
+  .champ select,
+  .btn,
+  .pcarte__action {
+    min-height: 44px;
+  }
+
+  .champ input:not([type="file"]),
+  .champ select {
+    font-size: 16px;                               /* pas de zoom automatique sur iPhone */
+  }
+
+  .actions .btn,
+  form .btn {
+    width: 100%;
+  }
+
+  .case {
+    min-height: 44px;
+  }
+
+  .case input {
+    width: 20px;
+    height: 20px;
+  }
+
+  .pcarte__liens a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 767px) {
+  .vignette .btn-jouer {
+    min-height: 44px;
+  }
+
+  /* Au doigt, la rangée se fait glisser : les flèches deviennent inutiles. */
+  .rangee__fleche {
+    display: none;
+  }
+}
+
+/* ==== Textes ≥ 14 px sous 1024 px (bloc généré par textes14.py) ====
+   Sur téléphone et tablette, aucun texte lisible ne descend sous 14 px.
+   Mêmes sélecteurs que plus haut, dans le même ordre : seule la taille
+   change, et seulement sous 1024 px ; le rendu desktop reste identique. */
+@media (max-width: 1023px) {
+  .tete__sous { font-size: 14px; }
+  .message { font-size: 14px; }
+  .panneau__aide { font-size: 14px; }
+  .panneau__pied { font-size: 14px; }
+  .champ label { font-size: 14px; }
+  .champ input[type="file"] { font-size: 14px; }
+  .champ__aide { font-size: 14px; }
+  .case { font-size: 14px; }
+  .btn { font-size: 14px; }
+  .fiche dt { font-size: 14px; }
+  .fiche dd { font-size: 14px; }
+  .pcarte__liens a { font-size: 14px; }
+  .pcarte__action { font-size: 14px; }
+  .pcarte__identifiant { font-size: 14px; }
+  .pcarte__bio { font-size: 14px; }
+  .pcarte__stats p { font-size: 14px; }
+  .chiffres span { font-size: 14px; }
+  .jeux__compte { font-size: 14px; }
+  .vignette__fait { font-size: 14px; }
+  .vignette__nom { font-size: 14px; }
+  .vignette__meta { font-size: 14px; }
+  .jeux__note { font-size: 14px; }
+  .vide { font-size: 14px; }
+  .centre--page .tdb-nom { font-size: 14px; }
+  .centre--page .tdb-legende, .centre--page .tdb-chiffres div span { font-size: 14px; }
 }

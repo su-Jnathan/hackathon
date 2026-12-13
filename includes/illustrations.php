@@ -157,7 +157,7 @@ const JEUX_FICHES = [
         'classe' => 'difficile',
         'titre' => 'Galerie',
         'accent' => 'Grisou',
-        'resume' => 'Dégager un maximum de cases sans toucher le grisou, en 7 secondes.',
+        'resume' => 'Dégager un maximum de cases sans toucher le grisou, en 90 secondes.',
         'accroche' => 'Six poches de grisou dans la galerie. Dégage un maximum de cases sans tout faire sauter.',
     ],
     'Fouille au filon' => [
@@ -167,7 +167,7 @@ const JEUX_FICHES = [
         'classe' => 'facile',
         'titre' => 'Fouille',
         'accent' => 'au filon',
-        'resume' => 'Un maximum de coups de pioche en 7 secondes pour trouver diamants et pépites.',
+        'resume' => 'Un maximum de coups de pioche en 45 secondes pour trouver diamants et pépites.',
         'accroche' => 'Sept secondes, une pioche, un trésor caché. Les chiffres te guident vers le filon.',
     ],
 ];
