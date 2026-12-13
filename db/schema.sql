@@ -692,6 +692,7 @@ Afficher total / {5}', 5, 30, '[["0"],[">="],["1"],["note"],["3"]]', 'valide') O
 
 -- Classement des qualifications : total des points de chaque étudiant sur les
 -- jeux de SA filière. Toujours filtrer par filière (WHERE filiere = 'igl'…).
+-- Les administrateurs n'y figurent pas (ni rang, ni total, ni nombre d'inscrits).
 CREATE OR REPLACE VIEW `tableau_score` AS
 SELECT
   e.`id_etudiant`,
@@ -709,6 +710,7 @@ FROM `etudiants` e
 LEFT JOIN `scores_jeux` s ON s.`id_etudiant` = e.`id_etudiant`
      AND s.`id_jeu` IN (SELECT j.`id_jeu` FROM `jeux` j WHERE j.`filiere` = e.`filiere`)
 WHERE e.`banni` = 0
+  AND e.`role` = 'joueur'
 GROUP BY e.`id_etudiant`, e.`nom`, e.`prenoms`, e.`pseudo`, e.`avatar`,
          e.`filiere`, e.`statut_competition`, e.`derniere_activite`
 ORDER BY `total_points` DESC, `jeux_joues` DESC, `candidat` ASC;
@@ -731,6 +733,7 @@ SELECT
 FROM `etudiants` e
 INNER JOIN `scores_jeux` s ON s.`id_etudiant` = e.`id_etudiant`
 INNER JOIN `jeux` j ON j.`id_jeu` = s.`id_jeu` AND j.`phase` = 'Finale'
+WHERE e.`role` = 'joueur'
 GROUP BY e.`id_etudiant`, e.`nom`, e.`prenoms`, e.`pseudo`, e.`avatar`, e.`filiere`
 ORDER BY `total_points` DESC, e.`nom` ASC;
 
